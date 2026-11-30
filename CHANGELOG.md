@@ -1,0 +1,162 @@
+# Journal des changements — The Fractured Timeline
+
+(Mis à jour à chaque modification : la version la plus récente est en haut.)
+
+## v24 — Les potions ne sont plus perdues quand on meurt contre un boss
+- À l'entrée de la salle du boss, le jeu mémorise en silence toutes les potions (soins et autres consommables). Si le héros meurt et que la salle du boss recommence, les potions sont remises exactement comme à la première entrée : c'est comme si rien ne s'était passé.
+- Ça marche aussi si on quitte le donjon en plein combat contre le boss puis qu'on le reprend (grâce au point de reprise) : on retrouve les potions du moment où on est entré dans la salle. Aucun message, aucune icône.
+- Une fois le boss vaincu, les potions utilisées pendant le combat gagnant restent consommées. Le point de mémorisation est effacé avec la fin du donjon, et il est gardé séparément pour chaque donjon.
+- Seuls les consommables sont restaurés (armes, armures, anneaux et progression ne changent pas).
+- Contrôle : scénario simulé (3 soins et 2 autres potions, tout utilisé pendant le combat, mort, deuxième tentative, quitter puis reprendre, autre donjon, victoire) conforme à ce qui est décrit. Non essayé avec un vrai rechargement de page sur téléphone.
+
+## v23 — Points de reprise invisibles
+- Le jeu mémorise automatiquement la salle atteinte dans chaque donjon, sans aucun message ni icône à l'écran. En quittant puis en relançant un donjon (retour à la timeline, fermeture du jeu, plantage), on repart de la dernière salle atteinte au lieu de tout recommencer.
+- La reprise saute l'introduction du donjon et réapparaît directement dans la salle. Si la dernière salle atteinte est celle du boss, on reprend à l'entrée de la salle du boss, avec sa cinématique.
+- Un point de reprise par donjon : en commencer un autre ne fait pas perdre le premier. La sauvegarde garde toujours la salle la plus avancée (mourir et recommencer une salle antérieure ne la fait pas reculer).
+- Le point de reprise est effacé quand le donjon est terminé ; le rejouer repart de la première salle avec son introduction. « Recommencer la timeline » efface aussi les points de reprise.
+- Comme avant, la vie, l'endurance et l'état de la salle sont remis à neuf à chaque entrée de salle ; seul le progrès est conservé. Les anciennes sauvegardes restent compatibles.
+- Contrôle : scénario simulé (nouveau donjon, salle 2, retour en arrière, quitter et reprendre, autre donjon, salle du boss, fin du donjon, rejeu) conforme à ce qui est décrit ci-dessus ; reprise dans les salles 2 à 5 jouée sans erreur. Non essayé avec un vrai rechargement de page sur téléphone (la sauvegarde utilise le même stockage que le reste de la progression).
+
+## v22 — Combat du héros refondu : Frappe forte et Boule d'énergie
+- Frappe (ancienne attaque légère) : elle inflige maintenant les dégâts de l'ancienne attaque lourde (x2), reste gratuite et garde le combo en deux coups. Sa portée est légèrement augmentée.
+- Boule (remplace l'attaque lourde) : le héros lance une boule d'énergie, comme les lanceurs ennemis. Elle coûte 25 d'endurance, qui revient avec le temps (même barre qu'avant). Dégâts x1,6, léger éclatement autour de la cible (50 % de dégâts aux ennemis à moins de 46 px). Elle détruit aussi les projectiles ennemis qu'elle croise (sauf ceux des pièges d'énigme).
+- Visée automatique : la boule part toujours vers le monstre ou le boss le plus proche, quelle que soit la direction ou la distance (les téléporteurs en train de disparaître sont ignorés). Sans ennemi, elle part dans la direction du héros. Le point touché à l'écran n'a plus d'effet sur la boule.
+- Aucune indication à l'écran : pas de viseur, de ligne, de message d'endurance ni de conseil ajouté ; on voit seulement la boule partir, voler et toucher. Si l'endurance est insuffisante, le bouton ne fait simplement rien.
+- Animations refaites : Frappe 1 (taillade de haut en bas, plus ample), Frappe 2 (revers montant avec lueur), lancer de boule (mains ramenées, charge, puis poussée vers l'avant) ; l'ancienne animation lourde est supprimée. Nouveau son pour la boule.
+- Boutons : « Frappe » et « Boule » (au lieu de « Lourde »). PC : clic = Frappe, clic droit ou F = Boule. Le README est mis à jour.
+- Les coups normaux ne provoquent plus de gros effet « coup lourd » (secousse et gros chiffres) : seulement les critiques et le bonus de potion, pour ne pas en abuser.
+- Contrôle : coût, trajectoire, dégâts, visée sur le plus proche (même derrière le héros), destruction des projectiles ennemis, endurance insuffisante sans aucun texte, et 63 salles de test (21 donjons, salles 1, 3 et 5) avec lancers et frappes en continu sans erreur ; images des animations regardées. L'équilibrage (les combats sont environ deux fois plus rapides avec la Frappe forte) n'a pas été joué à la main sur téléphone.
+
+## v21 — Variété d'ennemis : chargeur, téléporteur, soigneur, protecteur
+- Quatre nouveaux comportements s'ajoutent aux deux d'origine (corps-à-corps et lanceur). Chacun a une aura colorée sous les pieds et une petite icône à côté de sa barre de vie.
+- Chargeur (rouge) : une ligne rouge au sol annonce sa charge (0,85 s), puis il fonce en ligne droite à grande vitesse. Après la charge, ou s'il percute un mur, il est étourdi et prend 50 % de dégâts en plus.
+- Téléporteur (violet) : il disparaît (intouchable), un cercle violet montre où il va réapparaître, puis il tire une salve. Il se téléporte aussi quand on s'approche trop.
+- Soigneur (vert) : il reste à distance et soigne 35 % des PV de l'allié le plus blessé, avec un trait vert visible pendant l'incantation (0,7 s). Le frapper pendant l'incantation l'interrompt. Seul, il tire un projectile faible.
+- Protecteur (bleu, plus grand, très résistant) : les ennemis dans son cercle bleu subissent 60 % de dégâts en moins. Il se place entre le joueur et ses alliés. Il faut l'éliminer en premier.
+- Apparition progressive : donjon 1 chargeurs ; à partir du donjon 3 ils se mêlent à des téléporteurs ; à partir du 5 soigneurs ; à partir du 7 protecteurs. De 0 à 3 ennemis spéciaux par salle, toujours accompagnés d'ennemis normaux.
+- Quatre nouvelles astuces expliquent ces ennemis.
+- Contrôle : simulation de toutes les salles de monstres des 21 donjons (900 images de jeu sur plusieurs) sans erreur ni ennemi hors de la salle ; chargements, téléportations, bouclier, soin, étourdissement et interruption vérifiés par test ; image de contrôle des quatre types regardée. L'équilibrage (vitesse, dégâts, nombre) n'a pas été joué à la main sur téléphone.
+
+## v20 — Décoration refaite pour chacun des 21 donjons
+- Nouveau fichier decor.js : chaque donjon a maintenant son propre sol, ses propres murs et ses propres accessoires, au lieu des 8 décors génériques partagés (forêt, eau, feu, gothique, cristal, désert, ciel, mécanique, vide) qui ne changeaient que de couleur.
+- Sols propres à chaque lieu : mousse et racines (Forêt), dalles immergées et reflets d'eau (Temple), basalte fissuré de lave (Forge), damier de marbre éclairé de vitraux (Cathédrale), labyrinthe incrusté (Labyrinthe), ronces et pétales (Jardin), sable ridé et dalles ensablées (Désert), marbre dans les nuages (Forteresse), plaques rivetées et bandes de danger (Machines), fond marin lumineux (Abysses), planches de scène et tapis rouge (Théâtre), cadran d'horloge et rouages (Prison du Temps), dalles brisées sur le vide (Monde Déchiré), cendres et traces de pas (Mer des Cendres), écailles de dragon et pièces d'or (Sanctuaire), miroirs en facettes (Miroir des Ombres), dalles de crypte et brume (Cimetière), chair et veines (Royaume du Sang), vide étoilé (Monde Sans Gravité), horloge figée (Hors du Temps), néant fissuré (Néant Originel). Détails éparpillés propres à chacun (feuilles, coquillages, scories, confettis, os, pièces, éclats…).
+- Murs propres à chaque lieu (écorce, briques coralliennes, forge, arcatures gothiques, panneaux, haie d'épines, grès à hiéroglyphes, nuages, tuyauterie, roche abyssale, rideaux, mécanisme d'horloge, roche brisée, charbon, caverne, miroirs, niches de crypte, chair, voûte flottante, néant) sur les 4 côtés, avec un encadrement de porte.
+- Environ 60 accessoires muraux (arbres à visage, champignons lumineux, colonnes de corail, fourneaux, enclumes, vitraux, candélabres, escaliers inversés, rosiers, obélisques, sarcophages, bannières, pistons, méduses, masques de théâtre, sabliers, barreaux, crânes de dragon, tas d'or, statues colossales, tombes, mains de pierre, cœurs, côtes, éclats du vide…), 5 par donjon, qui se répètent avec des variations.
+- Torches : un style par donjon (torche, brasero, lanterne, cristal, chandelier, orbe), couleur de flamme et de lumière propre au donjon, au lieu de la même flamme orange partout. Les lueurs dynamiques sont recalées sur les supports.
+- Particules d'ambiance par donjon : lucioles, bulles, braises, feux follets, éclats, pétales, sable, plumes, étincelles, confettis, cendres, brume, gouttes de sang, poussière, vide (certaines tombent au lieu de monter).
+- Cinématiques 3D : brouillard et ciel aux couleurs du donjon, et éléments 3D propres à chaque donjon ajoutés au décor du thème (champignons, coraux, fourneaux, bougies, miroirs, épines, stèles, colonnes blanches, pistons, orbes, rideaux, sabliers, blocs flottants, troncs calcinés, tas d'or, stèles de miroir, tombes, piliers de chair, colonnes flottantes, horloges, éclats du vide).
+- Bug corrigé : la texture de sol (groundTex) utilisait une variable masquée et donnait la même texture noire partout ; elle est maintenant différente par donjon et appliquée plus légèrement.
+- Les bords sombres de la pièce sont adoucis pour laisser voir les murs décorés.
+- Contrôle : les 21 donjons se génèrent sans erreur (sol, murs, particules, décor 3D), l'entrée dans chaque donjon puis plusieurs images de jeu se déroulent sans erreur, dans les fichiers séparés comme dans index.html. Vu en images : les décors de chaque donjon ont été regardés ; l'équilibre à l'œil sur un vrai téléphone reste à valider.
+
+## v19 — Cinématique de mort des boss améliorée, consignes d'énigmes alignées sur les vraies règles
+- Mort des boss : vérifiée pour les 21 boss en conditions réelles (déclenchement, impossible à passer, retour normal au jeu avec le coffre).
+- Mort des boss, améliorations : réticule « POINT FAIBLE » qui se resserre sur la cible, le boss se jette sur le héros avant son saut puis recule sous le coup, lignes de vitesse pendant le saut, éclair du coup d'épée, gerbe d'étincelles, zoom serré à l'impact puis élargissement à l'explosion, poussière à la réception du salto, bruits de fissures et montée sonore avant l'explosion.
+- Énigmes : les 42 consignes ont été réécrites d'après le fonctionnement réel de chaque énigme (lu dans le code), avec les valeurs exactes affichées (nombre de runes, durée, somme ou produit cible, nombre de sceaux à activer, temps de mémorisation). « Nord » devient « vers la porte » (c'est la direction réelle de l'aiguille à 0).
+- Énigmes, deux défauts corrigés : les séquences « en paires » n'étaient montrées qu'à moitié (elles sont maintenant montrées en entier) ; les modes « dans l'ordre » affichent désormais les numéros sur les runes (relais, extérieur vers centre, balayage ordonné).
+- Contrôle : les 42 énigmes ont été résolues par simulation (solution calculée), aucune n'est bloquée.
+
+## v18 — Mort cinématique des boss, kill cam non passable, liste du reste à faire
+- Quand on tue un boss : cinématique 3D. Le héros court, saute sur le boss, plante son épée dans son point faible (qui luit avant le coup), fait un salto arrière au ralenti pendant que le boss se fissure, puis le boss explose. Titre avec le nom du boss et son point faible.
+- Personnalisée pour chacun des 21 boss : point faible propre (Cœur de bois, Œil central, Noyau en fusion, Joyau de la mitre, Gemme du front, Bouton de rose, Masque vierge, Faille du plastron, Engrenage maître, Œil du dévoreur, Nœud des fils, Cadran du temps, Faille centrale, Braise-mère, Gorge du dragon, Rune du reflet, Halo mourant, Cœur écarlate, Halo brisé, Page blanche, Singularité) et style d'explosion propre (éclats de bois, gerbe d'eau, flammes, rayons de lumière, éclats de cristal, pétales, sable, engrenages, implosion, cendres, sang, plumes).
+- La cinématique de mort du héros (kill cam) et la cinématique de mort des boss ne peuvent plus être passées en touchant l'écran ; le message « Toucher pour passer » n'y est plus affiché.
+- Nouveau fichier RESTE_A_FAIRE.md : ce qui n'est pas fait, ce qui reste à vérifier et les limites connues.
+
+## v17 — Sons et musique
+- Nouveaux effets sonores réalistes (bruit filtré + graves synthétisés + réverbération) : coups d'épée légers et lourds, impacts sur monstres (petits/gros), dégâts reçus, mort des monstres, esquive, pas du héros, potion de soin, ouverture du coffre (grincement, déclic, carillon), niveau gagné, ouverture de porte.
+- Énigmes : chaque rune a sa note (gamme musicale), son d'erreur, fanfare de réussite.
+- Monstres : grognement avant l'attaque, éclair des lanceurs, élan des corps-à-corps.
+- Boss : montée avant l'attaque, puis son propre impact selon l'attaque (onde, projectiles, charge, invocation), rugissement de changement de phase, mort en plusieurs temps.
+- Kill cam : battements de cœur, impact grave avec sifflement aigu, le son devient étouffé puis revient.
+- Ambiances par famille de donjon (vent et feuilles, eau et bulles, forge, voix spectrales, ronces, os, braises, vide) avec événements aléatoires.
+- Musique : fondu à l'entrée d'une salle ; percussions et ostinato qui s'ajoutent quand des monstres sont présents.
+- Clic discret sur les boutons de l'interface.
+- Les anciens bips simples sont remplacés partout. Vérifié par mesure (niveaux, absence de saturation, aucune erreur) ; l'équilibre à l'oreille reste à valider sur téléphone.
+
+## v16 — Refonte graphique du héros et des monstres (boss inchangés)
+- Héros 2D redessiné : membres effilés avec dégradés et éclairage, armure (plastron, épaulière, genouillères, bottes), cape à plis et ourlet doré, capuche avec visage dans l'ombre et yeux lumineux, ceinture, bourse, fourreau, foulard. Les contours noirs épais sont remplacés par des contours fins.
+- Armes redessinées (Épée, Dague, Hache, Lance) : lames avec dégradé métallique, gouttière et reflet, garde dorée, poignée cuir.
+- Monstres : 8 familles (bête, créature des eaux, golem, spectre, plante épineuse, mort-vivant, diablotin, créature du vide), chacune en version corps-à-corps et lanceur de sorts, teintées selon le donjon (42 variantes), dessinées en 128 px avec volumes, éclairage et yeux lumineux. Affichés plus grands en jeu.
+- Cinématiques : héros 3D refait (plastron, épaulières, bras blindés, cape en bandes dentelées, capuche, armes détaillées) ; monstres 3D pour chaque famille dans la kill cam ; caméra recadrée pour montrer le héros et le tueur ensemble.
+- Mesure : les nouveaux modèles n'alourdissent pas les cinématiques (le décor reste le poste le plus coûteux).
+
+## v15 — Kill cam et cadre d'énigme (version finale)
+- Kill cam 3D : à la mort, une cinématique montre le tueur (boss, monstre au corps-à-corps, lanceur de sorts ou piège d'énigme) refaire l'attaque fatale (fente, salve de projectiles, onde de choc) ; impact, flash, secousse, le héros est projeté et s'effondre, la caméra tourne autour de lui, vignette rouge et message « Terrassé par … », puis la salle reprend. Touche l'écran pour passer.
+- Cadre d'énigme : affiché en grand au centre pendant 5 secondes, puis il se déplace en glissant vers le coin supérieur droit en prenant une forme carrée (texte adapté), pour ne plus cacher le centre de la pièce.
+- Non inclus dans cette version : bestiaire, succès, Timeline +, réglages de confort (non réalisés).
+
+## v13 — Énigmes : consignes d'origine et moteur des 42 énigmes
+- Intégration des 42 énigmes nommées (deux par donjon) de la version fournie : chaque énigme reprend son nom, sa consigne et sa règle de résolution d'origine (séquences croissantes/décroissantes/miroir, relais, extérieur vers centre, cadrans à cibles, sommes/produits, etc.), donc consigne et règle correspondent.
+- Le nom et la consigne de l'énigme s'affichent dans le cadre en haut au centre de la pièce (avec la somme ou le produit cible quand il y en a un), à la place de l'ancien texte générique et du texte vertical près de la porte.
+- Les 42 énigmes ont été construites et exécutées en test sans erreur ; leur résolvabilité complète n'a pas été vérifiée une par une.
+
+## v12 — Lore, défilement de la timeline, cinématique de recommencement
+- Lore complet : prologue (affiché au premier lancement), chronique de chacun des 21 lieux, 3 fragments de mémoire par donjon (un par coffre), histoire de chaque boss révélée à sa défaite, épitaphe affichée à sa mort, épilogue après le boss final.
+- Nouveau bouton « Journal » sur la timeline : prologue, ères, chroniques, fragments trouvés (les autres restent masqués) et histoires des boss vaincus.
+- Le cadre du coffre affiche désormais le fragment de mémoire (première ouverture) avec une durée de lecture adaptée.
+- Timeline : défilement horizontal complet (glisser au doigt ou à la souris, molette, flèches ‹ ›, mini-carte cliquable avec curseur et repères d'avancement). En-tête corrigé en paysage (titre et niveau sur une ligne).
+- Cinématique « Recommencer la timeline » : le temps se rembobine, les éclats de lumière se rassemblent en un fil, titre « La timeline recommence », puis retour à la timeline (touche pour passer).
+
+## v11 — Animations des boss, coffre, consignes
+- Boss : système d'animation refait de zéro, par ressorts (rebond naturel). Anticipation avant chaque attaque (se dresse ou s'accroupit selon le boss, vortex qui se resserre, étincelles qui convergent, télégraphes au sol pour anneau/éventail/charge), frappe avec écrasement ou fente, onde de choc et poussière, récupération.
+- Boss : charge penchée dans le sens de la course avec images rémanentes et poussière ; rugissement de changement de phase avec ondes ; recul au coup reçu ; mort en désintégration (le corps se disloque de haut en bas, sombre et s'efface).
+- Coffre : tremblement, ouverture du couvercle avec rebond, faisceau de lumière et rayons, orbe qui s'élève, étincelles ; le butin apparaît ligne par ligne.
+- Le cadre du coffre disparaît maintenant dès qu'on quitte la salle.
+- Consignes d'énigmes : explications complètes réécrites pour correspondre exactement au fonctionnement actuel de chacune des 9 mécaniques (le texte d'origine de la v9 n'a pas pu être repris : premier ZIP indisponible).
+
+## v10.2 — Explication complète des énigmes, animations refaites
+- Énigmes : un cadre en haut au centre affiche la consigne et l'explication complète de l'épreuve (les astuces d'énigme ne se superposent plus).
+- Héros : nouvelle course (buste penché vers l'avant, double rebond, foulée plus ample, bras fléchis), repos avec transfert de poids et regard qui bouge, fente en avant sur chaque attaque (légère, combo, lourde) et sur l'esquive, recul au coup reçu, chute avec glissement à la mort.
+- Monstres : repos plus vivant, déplacement par petits bonds avec écrasement à l'atterrissage, ombre qui rétrécit quand ils sautent.
+
+## v10.1 — Optimisation et consigne des énigmes
+- Performance : résolution du canvas plafonnée à ×1,5 (adaptée à l'écran), texture du sol et grain « cuits » une seule fois dans le décor au lieu d'être recalculés à chaque image, carte de lumière redessinée seulement sur la zone de chaque lumière (12 projectiles lumineux max), particules plafonnées, HUD rafraîchi 1 image sur 3, vignette CSS supprimée.
+- Énigmes : la consigne reste en haut au centre de la pièce (comme avant).
+
+## v10 — Corrections d'affichage et réalisme
+- Fiche de donjon : mise en page compacte en paysage (les boutons Entrer/Fermer ne sortent plus de l'écran) ; boîtes de dialogue plus compactes.
+- Suppression des scanlines, du halo chromatique et de la pulsation de teinte (moirés à l'écran) ; vignette douce conservée. Liseré jaune de l'aire de jeu retiré.
+- Résolution du canvas adaptée à l'écran (×2 à ×2,5), jeu et cinématiques ; hauteur d'écran dynamique (barre du navigateur mobile).
+- Boutons et joystick réduits en paysage ; le joystick s'adapte à sa taille.
+- Éclairage dynamique par carte de lumière : lanterne du héros vacillante, torches, porte, ennemis, runes, projectiles, boss (rouge pendant l'attaque), coffre ouvert.
+- Tri en profondeur du héros, des monstres, du boss et du coffre ; ombres douces à deux couches.
+- Texture de sol procédurale propre à chaque donjon et léger grain de film.
+- Mouvement du héros avec inertie (accélération/freinage), poussière en courant, héros agrandi d'environ 20 %.
+- Non corrigé : bandes latérales sur écrans très larges ; cinématiques 3D sans éclairage dynamique.
+
+## v9 — Fin du jeu, boss final ×20, héros 3D, icônes uniques, plein écran
+- Cinématique de fin de jeu (3D, ~19 s) après la défaite du Premier et le Dernier : la chaîne du temps se reconstitue, texte narratif, titre « FIN ».
+- Boss final ≈ 20× plus dur qu'un boss normal : points de vie ×8 (en plus du ×2,5 commun), dégâts ×2,5 (en plus du ×2), enchaînements plus rapides (×0,6) et double attaque à partir de la phase 2 (la seconde est annoncée à l'écran, toutes restent télégraphiées).
+- Personnage principal modélisé en 3D dans toutes les cinématiques (entrée, boss, sortie, fin), avec les mêmes animations que le jeu (course, repos, victoire) et l'arme équipée.
+- Chaque objet (arme, armure, relique) a maintenant sa propre image, unique : forme, détails et gemme varient selon l'objet ; motif du donjon en fond ; potions distinctes.
+- Option « Plein écran » (timeline et réglages), avec verrouillage paysage quand le navigateur le permet.
+- Le zip et index.html sont mis à jour à chaque version.
+
+## v8 — Animations monstres/boss, boss 3D, vraie timeline, difficulté ×5
+- Monstres : nouveaux états animés (apparition, attente, déplacement, préparation d'attaque, attaque, récupération, dégâts, mort avec dissolution). Les « fonceurs » reculent puis chargent, les lanceurs de sorts tirent en éventail après une charge visible.
+- Boss : animations par type (arbre qui ondule, kraken aux tentacules, robes qui flottent, ailes qui battent, noyau qui pulse), télégraphe rouge avant chaque attaque (trait d'avertissement pour les charges), changement de phase (secousse, flash, projectiles effacés, invulnérabilité brève), réaction aux coups, effondrement à la mort.
+- Cinématiques : les 21 boss sont maintenant de vrais modèles 3D (arbre, kraken, golem, robes, ailés, bêtes, noyaux du vide), avec leurs détails propres.
+- Timeline : frise chronologique horizontale (défilement latéral), axe lumineux qui avance, 10 « ères » avec fourche à deux donjons, fissure rouge entre les ères verrouillées, nœud final « La fin du temps ».
+- Difficulté ≈ ×5 pour monstres et boss : points de vie ×2,5 et dégâts ×2, boss plus rapides à enchaîner (délai ×0,75).
+- Énigme des cadrans : les flèches doivent désormais être orientées « vers la porte » (la salle est en paysage).
+- Ajout de ce journal.
+
+## v7 — Paysage, nouveau héros, cinématiques 3D
+- Jeu en mode paysage (porte à droite, départ à gauche) ; joystick et visée adaptés.
+- Nouveau personnage principal dessiné en temps réel avec squelette 2D : repos (respiration), marche, course, esquive, attaques légère/combo/lourde, dégâts, mort, victoire, interaction, potion ; cape, foulard et cheveux animés.
+- Les attaques touchent au bon moment de l'animation.
+- Cinématiques 3D (moteur de rendu perspective) : entrée de donjon, introduction de chaque boss (mouvements de caméra différents), et cinématique de sortie du donjon.
+
+## v6 — Décor, timeline, audio
+- Décors thématiques par donjon, bannières, lumières, ombres, particules.
+- Timeline à fiches (portrait de chaque boss), fiche de donjon.
+- Audio : correction des grésillements (attaque douce des sons, limite de voix, réverbération allégée sur mobile, compresseur).
+
+## v5 — Boss, puzzles, musique orchestrale
+- 21 boss d'apparence différente ; 42 énigmes uniques (9 mécaniques) ; musique orchestrale à 12 instruments ; limites des murs respectées.
+
+## v1 à v4
+- Base du jeu : timeline à 21 nœuds, 5 salles par donjon, combats, coffres, inventaire, astuces automatiques et déblocage après 5 minutes, coffre du boss, effets de coups.
+
+
+v7 — Ajout d’un post-traitement visuel cinématique : color grading, vignette, scanlines discrètes et halo animé. Overlay activé en jeu et masqué sur la timeline.

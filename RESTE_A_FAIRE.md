@@ -1,0 +1,47 @@
+# The Fractured Timeline — Ce qu'il reste à faire
+
+État : v24. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+
+## 1. Demandé mais pas réalisé
+- **Bestiaire** : fiche de chaque monstre et boss rencontré, nombre de victoires.
+- **Succès** : liste de succès avec notification à l'obtention.
+- **Timeline +** (nouvelle partie plus difficile) avec **fin alternative**.
+- **Réglages de confort** : taille des boutons, sensibilité du joystick, vibrations, qualité graphique, daltonisme.
+- **Export / import de sauvegarde** (la sauvegarde est liée à l'adresse du site : elle est perdue si on change d'appareil ou de navigateur).
+- **Tutoriel** au premier lancement (déplacement, frappe, esquive, coffres, énigmes).
+
+## 2. PWA (application installable) — rien n'est fait
+À créer : `manifest.webmanifest`, `sw.js` (service worker), icônes (192, 512, maskable, 180 iPhone).
+À ajouter au code : balises dans `index.html`, message « tourne ton téléphone » en portrait, pause automatique quand l'application passe en arrière-plan (jeu et son), CSS contre le « tirer pour rafraîchir ».
+Hors code : hébergement HTTPS (un service worker ne fonctionne pas en ouvrant le fichier directement), tests sur vrais Android et iPhone, mode avion.
+Point d'attention : le dossier `assets/` n'est pas fourni ; le cache hors ligne ne doit lister que des fichiers existants.
+
+## 3. Améliorations possibles
+- **Effets de combat** : étincelles d'impact, traînée d'épée, éclats à la mort des monstres.
+- **Animation des monstres** : séparer les parties (bras, mâchoire, tentacules, ailes) au lieu d'un seul dessin déformé.
+- **Variété d'ennemis** : chargeur, téléporteur, soigneur et protecteur sont faits (v21). Idées restantes : invocateur, kamikaze, tireur d'élite, ennemi qui se divise ; ennemis spéciaux dans les invocations de boss ; sprites propres à chaque type (ils réutilisent ceux du corps-à-corps et du lanceur, distingués par l'aura et l'icône).
+- **Progression** : arbre de talents, compétences actives, forge ou boutique.
+- **Interface** : boutons, barre de vie et menus à harmoniser avec une charte visuelle.
+- **Sons** : voix des boss, musiques d'ambiance supplémentaires.
+- **Images externes** : le jeu sait charger des images depuis `assets/` ; aucune n'est fournie. Elles pourraient remplacer les dessins générés par le code.
+- **Autres langues** : tous les textes sont en français dans le code.
+
+## 3 bis. Énigmes : règles identiques sous des noms différents
+Plusieurs énigmes ont exactement la même règle (seuls le nom et les nombres changent). À rendre vraiment distinctes si tu le souhaites :
+- « L'Écho des anciens », « Le Sablier inversé », « Le Reflet sans visage » et « La Mémoire du temps » : reproduire la séquence montrée. Les modes « décroissant » et « miroir » n'inversent pas réellement l'ordre, et le mode « adaptatif » ne change pas la séquence après une erreur.
+- « Les Gouttes suspendues » et « L'Horloge des âmes » ; « Les Lances du zénith » et « Le Dernier battement » ; « Les Rouages solidaires », « Les Roues funéraires » et « L'Origine alignée » ; « Le Chemin des dalles » et « Le Cœur de la timeline ».
+
+## 4. À vérifier (non testé)
+- **Aucun test sur vrai téléphone** : fluidité, mémoire, rendu, sons (équilibre à l'oreille).
+- **Équilibrage** : les 21 boss, le rythme de l'équipement et la difficulté n'ont pas été joués de bout en bout.
+- **Énigmes** : les 42 sont résolubles (vérifié par simulation) et leurs consignes décrivent leur vraie règle. Non testé à la main sur téléphone (déplacements, frappes).
+- **Cinématiques de fin de boss** : testées pour les 21 boss sans erreur technique ; le rendu visuel n'a été regardé que sur quelques boss.
+
+## 5. Limites connues
+- Décors (v20) : vus en images sur ordinateur, jamais sur un vrai téléphone ; les accessoires muraux sont petits (bande de 44 px) pour ne pas gêner le jeu. Les murs ne changent pas d'une salle à l'autre à l'intérieur d'un même donjon (5 salles identiques côté décor).
+- Kill cam : si un projectile n'a pas d'étiquette de source, elle suppose qu'il vient du boss quand il est vivant, sinon d'un lanceur : le tueur montré peut être le mauvais dans de rares cas.
+- Les graphismes sont dessinés par le code (vectoriel) : riches, mais ni photoréalistes ni dessinés à la main.
+- Le décor des cinématiques 3D reste le poste le plus coûteux en performances.
+
+## 6. Déjà fait (pour mémoire)
+Ennemis spéciaux (v21), décors uniques des 21 donjons (v20), lore, journal, 42 énigmes avec consignes d'origine, kill cam et cinématique de mort des boss non passables, cinématique de recommencement, défilement horizontal de la timeline, animations des boss, coffre animé, héros et monstres redessinés (2D et 3D), sons et musique réactive.

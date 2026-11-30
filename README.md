@@ -1,1 +1,28 @@
-# The-Fractured-Timeline
+# THE FRACTURED TIMELINE (version web mobile)
+Ouvrir index.html (fichier autonome, tout est dedans). Les sources modulaires sont dans js/ et css/ (ouvrir index_modulaire.html). Il faut d abord EXTRAIRE le zip : ne pas ouvrir index.html depuis l aperçu du zip.
+Mobile : joystick gauche, ⚔️ Frappe (dégâts forts, gratuite), 💥 Boule (projectile à tête chercheuse sur le monstre le plus proche, 25 d'endurance), 💨 esquive, E interaction.
+PC : ZQSD, clic = Frappe, clic droit/F = Boule, Espace esquive, E, Échap.
+Contenu : timeline 20 donjons en 10 paires + boss ultime à 4 phases ; 5 salles par donjon (monstres, puzzle, monstres, puzzle, boss) ; mort = la salle recommence ; sauvegarde JSON (localStorage + copie de secours).
+Assets : emojis, dessin canvas et sons WebAudio générés (aucun fichier externe, aucune licence requise).
+Limites : version condensée, non testée sur appareil réel ; pas de spritesheets ni de musiques composées.
+Dessins : générés par code (silhouettes organiques, dégradés, lueurs), sans emoji. Assets externes optionnels : voir assets/LISEZ_MOI.txt.
+v5 : inventaire (armes, armures, reliques, potions), astuces toutes les 30-45 s + déblocage après 5 min, coffre du boss, coups cinématiques, musique à plusieurs couches, 5 puzzles par donjon (105 configurations toutes différentes).
+v6 : 21 boss d'apparence différente, murs respectés par les ennemis, 2 salles-énigmes uniques par donjon (42 puzzles, 9 mécaniques), musique orchestrale (cordes, harpe, flûte, hautbois, cor, cuivres, chœur, célesta, timbales, cymbales), ambiance cinématique (bannières, lumières, ombres, particules).
+
+
+Effets visuels v7 : post-traitement cinématique activé pendant les donjons : color grading renforcé, vignette dynamique, scanlines très discrètes et halo chromatique animé. Les effets sont superposés au canvas sans bloquer les commandes tactiles ou clavier.
+
+v10 : lumière dynamique, sol texturé, grain, inertie du héros, scanlines supprimées, fiches compactes en paysage, résolution adaptée à l'écran.
+v11 : animations des boss et du coffre refaites, consignes d'énigmes complètes.
+v12 : lore et journal, défilement horizontal de la timeline, cinématique de recommencement.
+v13 : 42 énigmes avec consignes d'origine affichées en haut au centre.
+v15 (finale) : kill cam 3D à la mort, cadre d'énigme qui se range en carré dans le coin.
+v16 : héros et monstres redessinés (2D et 3D), boss inchangés.
+v17 : sons réalistes, ambiances par donjon, musique réactive.
+v18 : mort cinématique des boss, kill cam non passable. Voir RESTE_A_FAIRE.md.
+v19 : mort des boss améliorée, consignes d'énigmes alignées sur les vraies règles.
+v20 : décoration refaite pour chacun des 21 donjons (sol, murs, accessoires, torches, particules, décor 3D des cinématiques). Nouveau fichier js/decor.js.
+v21 : ennemis spéciaux (chargeur, téléporteur, soigneur, protecteur).
+v22 : combat refondu (Frappe forte + Boule automatique à l'endurance).
+v23 : points de reprise invisibles dans chaque donjon.
+v24 : potions restaurées quand on meurt contre un boss.
