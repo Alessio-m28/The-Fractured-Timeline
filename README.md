@@ -1,7 +1,7 @@
 # THE FRACTURED TIMELINE (version web mobile)
-Ouvrir index.html (fichier autonome, tout est dedans). Les sources modulaires sont dans js/ et css/ (ouvrir index_modulaire.html). Il faut d abord EXTRAIRE le zip : ne pas ouvrir index.html depuis l aperçu du zip.
-Mobile : joystick gauche, ⚔️ Frappe (dégâts forts, gratuite), 💥 Boule (projectile à tête chercheuse sur le monstre le plus proche, 25 d'endurance), 💨 esquive, E interaction.
-PC : ZQSD, clic = Frappe, clic droit/F = Boule, Espace esquive, E, Échap.
+Ouvrir index.html (fichier autonome, tout est dedans). Les sources modulaires sont à plat à côté d'index.html, sans sous-dossiers (ouvrir index_modulaire.html ; python3 build.py régénère index.html). Il faut d abord EXTRAIRE le zip : ne pas ouvrir index.html depuis l aperçu du zip.
+Le jeu détecte l'appareil. Téléphone/tablette : joystick gauche, ⚔️ Frappe (dégâts forts, gratuite), 💥 Boule (projectile à tête chercheuse sur le monstre le plus proche, 25 d'endurance), 💨 esquive, E interaction.
+PC (joystick et boutons cachés) : W A S D ou flèches pour bouger, clic gauche = Frappe (épée), clic droit = Boule, Q ou Espace = esquive, E = interagir, H = soin, I = inventaire, Échap = pause.
 Contenu : timeline 20 donjons en 10 paires + boss ultime à 4 phases ; 5 salles par donjon (monstres, puzzle, monstres, puzzle, boss) ; mort = la salle recommence ; sauvegarde JSON (localStorage + copie de secours).
 Assets : emojis, dessin canvas et sons WebAudio générés (aucun fichier externe, aucune licence requise).
 Limites : version condensée, non testée sur appareil réel ; pas de spritesheets ni de musiques composées.
@@ -26,3 +26,4 @@ v21 : ennemis spéciaux (chargeur, téléporteur, soigneur, protecteur).
 v22 : combat refondu (Frappe forte + Boule automatique à l'endurance).
 v23 : points de reprise invisibles dans chaque donjon.
 v24 : potions restaurées quand on meurt contre un boss.
+v25 : bouton « Équiper le meilleur » dans l'inventaire, cinématiques d'arrivée et de mort uniques pour chacun des 21 boss (nouveau fichier bosscin.js), commandes PC / téléphone détectées automatiquement, fichiers à plat, evaluation.html (% de finition).

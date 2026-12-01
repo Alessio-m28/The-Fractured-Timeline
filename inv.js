@@ -35,13 +35,27 @@ function ico(it){const key='i'+it.id+(it.cat=='c'?it.k:'');if(IC[key])return IC[
   else{x.fillStyle='#d9b45a';x.beginPath();x.moveTo(27,6);x.lineTo(37,6);x.lineTo(34,14);x.lineTo(30,14);x.closePath();x.fill();x.stroke();x.fillStyle=mt;x.beginPath();x.moveTo(32,14);x.quadraticCurveTo(52,36,32,58);x.quadraticCurveTo(12,36,32,14);x.fill();x.stroke();x.strokeStyle='rgba(255,255,255,.7)';x.beginPath();x.moveTo(26,26);x.quadraticCurveTo(22,36,28,46);x.stroke();gem(32,38,3+rd()*2)}}
  else{x.fillStyle=it.k=='heal'?'#e84a5a':'#e8b84a';x.beginPath();x.moveTo(26,10);x.lineTo(38,10);x.lineTo(38,22);x.quadraticCurveTo(54,30,50,44);x.quadraticCurveTo(48,58,32,58);x.quadraticCurveTo(16,58,14,44);x.quadraticCurveTo(10,30,26,22);x.closePath();x.fill();x.stroke();x.fillStyle='#8a5a2a';x.beginPath();x.moveTo(25,10);x.quadraticCurveTo(32,3,39,10);x.closePath();x.fill();x.stroke();x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=2;x.beginPath();x.moveTo(22,38);x.quadraticCurveTo(22,46,28,50);x.stroke();if(it.k=='heal'){x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.moveTo(32,32);x.lineTo(32,44);x.moveTo(26,38);x.lineTo(38,38);x.stroke()}else{x.fillStyle='#fff7c0';for(const[a,b2] of[[28,34],[36,40],[31,47]]){blob(x,a,b2,2.2,5,.2,rd);x.fill()}}}
  return IC[key]=c.toDataURL()}
+
+/* v25 : Équiper le meilleur — arme, armure et 2 reliques */
+const bW=()=>8+S.lvl*3,
+ wSc=it=>{const w=WT[it.k]||BASE;return(bW()+(it.st.dmg||0))*w.dm/w.cd*(1+(w.rg-1)*.15)},
+ aSc=it=>(it.st.hp||0)+(it.st.def||0)*8,
+ rSc=it=>{const mh=maxHp(),a=bW()+bonus('dmg');return(it.st.dmg||0)/a*100+(it.st.crit||0)+(it.st.spd||0)*.6+(it.st.hp||0)/mh*60+(it.st.def||0)*8/mh*60},
+ bestOf=(cat,f,n)=>S.inv.filter(i=>i.cat==cat).sort((a,b)=>f(b)-f(a)||b.r-a.r||b.id-a.id).slice(0,n);
+function equipBest(){const o=JSON.stringify(S.eq),w=bestOf('w',wSc,1)[0],a=bestOf('a',aSc,1)[0],r=bestOf('r',rSc,2);
+ if(w)S.eq.w=w.id;if(a)S.eq.a=a.id;
+ if(r[0])S.eq.r1=r[0].id;if(r[1])S.eq.r2=r[1].id;else if(r[0])S.eq.r2=null;
+ if(G&&G.p)G.p.hp=Math.min(G.p.hp,maxHp());
+ const ch=JSON.stringify(S.eq)!=o;Save.write(S);return ch}
+let bmsg='';
 let tab='w',sel=null;
 const eqSlot=it=>it.cat=='r'?(!S.eq.r1?'r1':!S.eq.r2?'r2':'r1'):it.cat;
-function openInv(){const d=document.getElementById('dlg');d.hidden=false;if(G)G.paused=true;sel=null;d.onclick=ie;rinv()}
+function openInv(){const d=document.getElementById('dlg');d.hidden=false;if(G)G.paused=true;sel=null;bmsg='';d.onclick=ie;rinv()}
 function ie(e){const a=e.target.closest('[data-a]');if(!a)return;e.stopPropagation();const t=a.dataset.a,d=document.getElementById('dlg');
- if(t=='close'){d.hidden=true;d.onclick=null;if(G)G.paused=false;return}
- if(t=='tab'){tab=a.dataset.t;sel=null}
- else if(t=='sel'&&a.dataset.i){sel=+a.dataset.i;tab=IT(sel).cat}
+ if(t=='best'){bmsg=equipBest()?'Meilleur équipement équipé.':'Tu portes déjà le meilleur équipement.';sel=null}
+ else if(t=='close'){bmsg='';d.hidden=true;d.onclick=null;if(G)G.paused=false;return}
+ if(t=='tab'){bmsg='';tab=a.dataset.t;sel=null}
+ else if(t=='sel'&&a.dataset.i){bmsg='';sel=+a.dataset.i;tab=IT(sel).cat}
  else if(t=='eq'){const it=IT(sel),cur=Object.keys(S.eq).find(k=>S.eq[k]==it.id);if(cur)S.eq[cur]=null;else S.eq[eqSlot(it)]=it.id;Save.write(S)}
  else if(t=='del'){const it=IT(sel);Object.keys(S.eq).forEach(k=>{if(S.eq[k]==it.id)S.eq[k]=null});S.inv.splice(S.inv.indexOf(it),1);sel=null;Save.write(S)}
  else if(t=='use'){if(useC(IT(sel)))sel=null}
@@ -49,7 +63,7 @@ function ie(e){const a=e.target.closest('[data-a]');if(!a)return;e.stopPropagati
 function rinv(){const d=document.getElementById('dlg'),cur=sel&&IT(sel),E=['w','a','r1','r2'],LB={w:'Arme',a:'Armure',r1:'Relique',r2:'Relique'},eqd=it=>Object.values(S.eq).includes(it.id);
  const bg=it=>'border-color:'+RC[it.r]+';background-image:url('+ico(it)+')';
  let h='<div class="box ib"><div class=eqrow>'+E.map(k=>{const it=IT(S.eq[k]);return'<div class=sl data-a=sel data-i='+(it?it.id:'')+' style="'+(it?bg(it):'')+'">'+(it?'':'<small>'+LB[k]+'</small>')+'</div>'}).join('')+'</div>';
- h+='<div class=stt>Dégâts '+Math.round(dmgP()*wm().dm)+' · Défense '+bonus('def')+' · PV '+maxHp()+' · Vitesse +'+bonus('spd')+'% · Critique '+Math.round(8+S.lvl*.4+bonus('crit'))+'%</div><div class=tabs>';
+ h+='<div class=stt>Dégâts '+Math.round(dmgP()*wm().dm)+' · Défense '+bonus('def')+' · PV '+maxHp()+' · Vitesse +'+bonus('spd')+'% · Critique '+Math.round(8+S.lvl*.4+bonus('crit'))+'%</div><div class=bst><button data-a=best>Équiper le meilleur</button>'+(bmsg?'<small>'+bmsg+'</small>':'')+'</div><div class=tabs>';
  h+=[['w','Armes'],['a','Armures'],['r','Reliques'],['c','Potions']].map(t=>'<button data-a=tab data-t='+t[0]+(tab==t[0]?' class=on':'')+'>'+t[1]+'</button>').join('')+'</div><div class=grid>';
  h+=(S.inv.filter(i=>i.cat==tab).sort((a,b)=>b.r-a.r).map(it=>'<div class=gs data-a=sel data-i='+it.id+' style="'+bg(it)+(sel==it.id?';box-shadow:0 0 12px '+RC[it.r]:'')+'">'+(it.cat=='c'?'<b>x'+it.q+'</b>':'')+(eqd(it)?'<i>E</i>':'')+'</div>').join('')||'<small>Aucun objet</small>')+'</div><div class=det>';
  if(cur){const o=IT(S.eq[eqSlot(cur)]),e2=eqd(cur);h+='<b style="color:'+RC[cur.r]+'">'+cur.n+'</b> <small>'+RAR[cur.r]+'</small><br>';

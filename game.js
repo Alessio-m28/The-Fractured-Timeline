@@ -140,7 +140,7 @@ function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}const p=G.p,o=G.room;G.t+=dt;G.sh=Ma
  if(G.dead>0){hUpd(p.h,dt,0,0,1);G.dead-=dt;if(G.dead<=0)startRoom(G.r);return}
  if(G.win>0){G.win-=dt;if(G.win<=0)finish();return}
  if(!G.bossDead)help(dt);
- const jx=joy.x+(keys.d||keys.arrowright?1:0)-(keys.q||keys.arrowleft?1:0),jy=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.z||keys.arrowup?1:0);let mx=jy,my=-jx;
+ const jx=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),jy=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);let mx=jy,my=-jx;
  let l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l;l=1}if(l>.15){p.fx=mx/l;p.fy=my/l}
  let sp=150*(1+bonus('spd')/100);if(p.dash>0){p.dash-=dt;mx=p.fx;my=p.fy;sp=380;G.pt.push({x:p.x,y:p.y+4,vx:0,vy:0,l:.28,c:'#8cf'})}
  const tvx=mx*sp,tvy=my*sp;if(p.dash>0){p.mvx=tvx;p.mvy=tvy}else{const k=Math.min(1,dt*(l>.15?9:13));p.mvx=(p.mvx||0)+(tvx-(p.mvx||0))*k;p.mvy=(p.mvy||0)+(tvy-(p.mvy||0))*k}

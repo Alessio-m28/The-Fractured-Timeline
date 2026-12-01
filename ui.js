@@ -30,8 +30,12 @@ jy.addEventListener('pointerdown',e=>{A.init();jid=e.pointerId;jy.setPointerCapt
 jy.addEventListener('pointermove',e=>{if(e.pointerId==jid)jm(e)});
 const ju=e=>{if(e.pointerId==jid){jid=null;joy.x=joy.y=0;kn.style.transform=''}};jy.addEventListener('pointerup',ju);jy.addEventListener('pointercancel',ju);
 C.addEventListener('pointerdown',e=>{A.init();if(G&&G.cin){if(G.cin.k!='kill'&&G.cin.k!='bkill')G.cin.sk=1;return}if(G&&!G.paused)aimAt(e.clientX,e.clientY,e.button==2)});C.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(k==' '){inp.dash=1;e.preventDefault()}if(k=='e')inp.use=1;if(k=='h')inp.q=1;if(k=='i'&&G)openInv();if(k=='f'){inp.tx=null;inp.h=1}if(k=='escape'&&G)panel(true)});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(k==' '||k=='q'){inp.dash=1;e.preventDefault();if(!e.repeat)setMode('pc')}if(k=='w'||k=='a'||k=='s'||k=='d'||k.startsWith('arrow'))setMode('pc');if(k=='e')inp.use=1;if(k=='h')inp.q=1;if(k=='i'&&G)openInv();if(k=='f'){inp.tx=null;inp.h=1}if(k=='escape'&&G)panel(true)});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+/* v25 : détection de l'appareil — PC = clavier + souris, téléphone/tablette = joystick + boutons */
+function setMode(m){const h=document.documentElement;if(h.classList.contains(m))return;h.classList.remove('pc','touch');h.classList.add(m);if(m=='pc'){joy.x=joy.y=0}}
+setMode((matchMedia('(hover:none) and (pointer:coarse)').matches||(navigator.maxTouchPoints>0&&!matchMedia('(hover:hover) and (pointer:fine)').matches))?'touch':'pc');
+addEventListener('pointerdown',e=>{if(e.pointerType=='touch')setMode('touch')},true);
 showTL();
 
 function toggleFS(){const d=document.documentElement,fs=document.fullscreenElement||document.webkitFullscreenElement;if(fs){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}

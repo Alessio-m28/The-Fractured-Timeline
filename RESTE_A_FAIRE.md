@@ -1,6 +1,6 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v24. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v25. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
 
 ## 1. Demandé mais pas réalisé
 - **Bestiaire** : fiche de chaque monstre et boss rencontré, nombre de victoires.
@@ -23,6 +23,7 @@ Point d'attention : le dossier `assets/` n'est pas fourni ; le cache hors ligne 
 - **Progression** : arbre de talents, compétences actives, forge ou boutique.
 - **Interface** : boutons, barre de vie et menus à harmoniser avec une charte visuelle.
 - **Sons** : voix des boss, musiques d'ambiance supplémentaires.
+- **Réglage des commandes PC** : touches non configurables (W A S D, Q/Espace, E fixes) ; pas de manette.
 - **Images externes** : le jeu sait charger des images depuis `assets/` ; aucune n'est fournie. Elles pourraient remplacer les dessins générés par le code.
 - **Autres langues** : tous les textes sont en français dans le code.
 
@@ -35,7 +36,8 @@ Plusieurs énigmes ont exactement la même règle (seuls le nom et les nombres c
 - **Aucun test sur vrai téléphone** : fluidité, mémoire, rendu, sons (équilibre à l'oreille).
 - **Équilibrage** : les 21 boss, le rythme de l'équipement et la difficulté n'ont pas été joués de bout en bout.
 - **Énigmes** : les 42 sont résolubles (vérifié par simulation) et leurs consignes décrivent leur vraie règle. Non testé à la main sur téléphone (déplacements, frappes).
-- **Cinématiques de fin de boss** : testées pour les 21 boss sans erreur technique ; le rendu visuel n'a été regardé que sur quelques boss.
+- **Cinématiques d'arrivée et de mort des boss (v25)** : jouées en entier pour les 21 boss sans erreur et toutes différentes ; le rendu a été regardé sur planches d'images pour une partie des boss seulement (cadrage, lisibilité du texte, intensité des flashs à juger à l'œil sur téléphone).
+- **Commandes PC (v25)** : clavier et souris testés par simulation (déplacements, esquive Q/Espace, clic gauche/droit) ; pas essayé avec une vraie souris ni un vrai clavier AZERTY.
 
 ## 5. Limites connues
 - Décors (v20) : vus en images sur ordinateur, jamais sur un vrai téléphone ; les accessoires muraux sont petits (bande de 44 px) pour ne pas gêner le jeu. Les murs ne changent pas d'une salle à l'autre à l'intérieur d'un même donjon (5 salles identiques côté décor).

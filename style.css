@@ -106,3 +106,5 @@ html,body{margin:0;height:100%;height:100dvh;background:#0b0816;color:#f1e6c8;fo
 .hs{cursor:grab}
 .tlh .tt{white-space:nowrap}.tlh .tl2{white-space:nowrap}
 @media (max-height:500px){.tlh .tt{font-size:15px}.tlh button{padding:5px 9px;font-size:13px}}
+.bst{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:2px 0 4px}.bst button{background:#4a3a12;border-color:#e8c872}.bst small{opacity:.85;font-size:12px}
+html.pc #joy,html.pc #btns{display:none}
