@@ -1,6 +1,6 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v25. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v27. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
 
 ## 1. Demandé mais pas réalisé
 - **Bestiaire** : fiche de chaque monstre et boss rencontré, nombre de victoires.
@@ -47,3 +47,5 @@ Plusieurs énigmes ont exactement la même règle (seuls le nom et les nombres c
 
 ## 6. Déjà fait (pour mémoire)
 Ennemis spéciaux (v21), décors uniques des 21 donjons (v20), lore, journal, 42 énigmes avec consignes d'origine, kill cam et cinématique de mort des boss non passables, cinématique de recommencement, défilement horizontal de la timeline, animations des boss, coffre animé, héros et monstres redessinés (2D et 3D), sons et musique réactive.
+- **Graphismes et commandes tactiles (v26)** : à valider sur un vrai téléphone (fluidité avec la netteté maximale, confort du pouce, taille des boutons) ; pas de réglage de la position des boutons ni de la netteté dans les options.
+- **Succès (v27)** : faits (34). À valider en jouant : difficulté des plus longs (niveau 20, 1000 ennemis, 42 énigmes) ; pas de récompenses liées aux succès, pas de succès secrets.
