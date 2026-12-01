@@ -9,7 +9,7 @@ function genEquip(d,tier,cat){cat=cat||pk(['w','a','r']);const b=2+d*.7+tier*2.5
  else{nm=pk(['Anneau','Amulette','Talisman','Pendentif']);k=nm;const a=pk(['dmg','hp','spd','crit']);st[a]=a=='dmg'?Math.round(b*rn())+1:a=='hp'?Math.round(b*4*rn()):a=='spd'?Math.round(3+tier*1.5):Math.round(3+tier*2);if(tier>=3){const c=pk(['def','hp','crit'].filter(x=>x!=a));st[c]=c=='def'?Math.round(b*.5)+1:c=='hp'?Math.round(b*3):Math.round(2+tier)}}
  const it={id:S.nid++,cat,k,n:nm+' '+th,r:tier,st,q:1,d};S.inv.push(it);Save.write(S);return it}
 function addC(k,q){const i=S.inv.find(x=>x.cat=='c'&&x.k==k);if(i)i.q+=q;else S.inv.push({id:S.nid++,cat:'c',k,n:CN[k],r:k=='heal'?1:3,st:{},q})}
-function useC(it){if(!it||!G||G.dead||G.win)return false;const p=G.p;if(it.k=='heal'){if(p.hp>=maxHp())return false;p.hp=Math.min(maxHp(),p.hp+maxHp()*.4)}else{p.bf=20;p.en=100}hSet(p.h,'use');it.q--;if(it.q<=0)S.inv.splice(S.inv.indexOf(it),1);Save.write(S);A.fx('heal');return true}
+function useC(it){if(!it||!G||G.dead||G.win)return false;const p=G.p;if(it.k=='heal'){if(p.hp>=maxHp())return false;p.hp=Math.min(maxHp(),p.hp+maxHp()*.4);AC.inc('heals')}else{p.bf=20;p.en=100}hSet(p.h,'use');it.q--;if(it.q<=0)S.inv.splice(S.inv.indexOf(it),1);Save.write(S);A.fx('heal');return true}
 function quick(){useC(S.inv.find(x=>x.cat=='c'&&x.k=='heal'))}
 (function(){if(S.items&&S.items.length){S.items.forEach(o=>S.inv.push({id:S.nid++,cat:'r',k:'Talisman',n:o.n,r:Math.max(0,RAR.indexOf(o.r)),st:{dmg:2},q:1}));S.items=[]}
  if(!S.eq.w||!IT(S.eq.w)){let w=S.inv.find(i=>i.cat=='w');if(!w){w={id:S.nid++,cat:'w',k:'Épée',n:'Épée usée',r:0,st:{dmg:2},q:1};S.inv.push(w)}S.eq.w=w.id}Save.write(S)})();
@@ -42,7 +42,7 @@ const bW=()=>8+S.lvl*3,
  aSc=it=>(it.st.hp||0)+(it.st.def||0)*8,
  rSc=it=>{const mh=maxHp(),a=bW()+bonus('dmg');return(it.st.dmg||0)/a*100+(it.st.crit||0)+(it.st.spd||0)*.6+(it.st.hp||0)/mh*60+(it.st.def||0)*8/mh*60},
  bestOf=(cat,f,n)=>S.inv.filter(i=>i.cat==cat).sort((a,b)=>f(b)-f(a)||b.r-a.r||b.id-a.id).slice(0,n);
-function equipBest(){const o=JSON.stringify(S.eq),w=bestOf('w',wSc,1)[0],a=bestOf('a',aSc,1)[0],r=bestOf('r',rSc,2);
+function equipBest(){AC.inc('best');const o=JSON.stringify(S.eq),w=bestOf('w',wSc,1)[0],a=bestOf('a',aSc,1)[0],r=bestOf('r',rSc,2);
  if(w)S.eq.w=w.id;if(a)S.eq.a=a.id;
  if(r[0])S.eq.r1=r[0].id;if(r[1])S.eq.r2=r[1].id;else if(r[0])S.eq.r2=null;
  if(G&&G.p)G.p.hp=Math.min(G.p.hp,maxHp());

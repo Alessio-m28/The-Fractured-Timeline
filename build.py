@@ -2,7 +2,7 @@
 """Régénère index.html (autonome) à partir de css/style.css et js/*.js. Usage: python3 build.py"""
 import re,sys,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-ORDER=['data','save','audio','art','decor','hero','inv','game','cine3d','bosscin','ui']
+ORDER=['data','save','audio','art','decor','hero','inv','succes','game','postfx','cine3d','bosscin','ui']
 ref='/mnt/user-data/uploads/index.html'
 head=None
 if os.path.exists('head.html'): head=open('head.html',encoding='utf8').read()

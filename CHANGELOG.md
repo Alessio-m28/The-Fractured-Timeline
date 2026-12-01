@@ -2,6 +2,29 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v27 — Les succès
+- 34 succès, rangés en 7 catégories : Progression (6), Combat (7), Boss (5), Exploration (4), Énigmes (4), Héros (5) et Équipement (3). Trois niveaux de médaille (bronze, argent, or).
+- Exemples : Premier pas (terminer un donjon), Voyageur du temps (5 donjons), Maître du Fil (les 20 donjons), La Fin du Temps (boss final), Légion à toi seul (1000 ennemis), Plus personne debout (les 21 boss), Intouchable (vaincre un boss sans avoir été touché dans sa salle), Trésor complet (les 42 coffres), Maître des énigmes (les 42 énigmes), Légende (niveau 20), Bien équipé (utiliser « Équiper le meilleur »), Éclat suprême (porter un objet de la plus haute rareté).
+- Quand un succès se débloque, une bannière descend en haut de l'écran avec une note sonore (sur PC comme sur téléphone). Si plus de 3 succès se débloquent d'un coup (par exemple pour une partie déjà bien avancée), ils sont regroupés en une seule bannière.
+- La liste se trouve dans le bouton « Succès » de la timeline et dans le menu pause. Elle montre pour chaque succès la barre de progression (par exemple 37 / 50), ou la date de déblocage. Un compteur global indique le total débloqué.
+- Les succès déjà mérités par une partie en cours sont donnés tout de suite (donjons terminés, coffres ouverts, niveau atteint). Les compteurs (ennemis vaincus, boules lancées, esquives, potions, morts, boss vaincus, énigmes résolues) commencent à partir de cette version.
+- Sauvegarde : ils sont enregistrés dans la sauvegarde (clés ach et stats), les anciennes sauvegardes fonctionnent sans rien changer. « Recommencer la timeline » garde les succès débloqués et les compteurs.
+- Nouveau fichier succes.js ; branchements dans game.js, inv.js, ui.js et save.js (ennemi vaincu, boss vaincu, coup reçu dans la salle du boss, mort du héros, boule, esquive, soin, équiper le meilleur).
+- Contrôle : essais simulés dans un navigateur avec un écran tactile (844 x 390) : déblocage de chaque type de succès avec les vraies fonctions du jeu (combat, boss intouchable et non intouchable, fin de donjon, mort, énigme, coffres, niveau, équipement), ancienne sauvegarde sans les nouvelles clés, regroupement des bannières, liste et boutons, conservation au « Recommencer la timeline ». Les 21 donjons se jouent toujours en entier. Pas essayé sur un vrai téléphone. Le seuil de niveau 20 et les 1000 ennemis n'ont pas été joués jusqu'au bout (équilibrage à valider en jouant).
+
+## v26 — Graphismes plus nets et plus lumineux, nouvelle disposition des commandes tactiles
+- Image plus nette : le jeu est dessiné à la résolution réelle de l'écran (jusqu'à 2 fois plus de points qu'avant sur les écrans de téléphone, au lieu d'un maximum de 1,5 fois). Si l'appareil ramait (images trop lentes pendant environ 2 secondes), la netteté redescend d'un cran toute seule, sans jamais remonter.
+- Halo lumineux (bloom) : les torches, les lanternes, les sorts, les éclairs et les zones très claires diffusent maintenant une lueur douce. Seules les zones vraiment claires brillent, le reste de l'image n'est pas délavé.
+- Vignette : un léger assombrissement des bords donne de la profondeur à toutes les salles.
+- Nouveau fichier postfx.js qui contient ces effets (le reste du dessin n'a pas changé).
+- Joystick (téléphone) : il reste fixe en bas à gauche, mais dès qu'on appuie n'importe où sur la moitié gauche de l'écran, il vient se placer sous le doigt. Si on appuie directement sur le joystick, il ne bouge pas. Au relâchement, il retourne à sa place. Sur la moitié gauche, un appui ne déclenche plus d'attaque.
+- Boutons (téléphone) : regroupés dans le coin bas droit autour de Frappe (gros bouton au milieu) : Esquive au-dessus, Boule à gauche, E en diagonale (en haut à gauche). Le bouton Soin est juste à gauche du groupe. Sur PC rien ne change (clavier et souris, pas de boutons à l'écran).
+- Contrôle : les 21 donjons se jouent en entier sans erreur (arrivée, combat, mort du boss), les cinématiques sont toujours différentes d'un boss à l'autre, le joystick suit le doigt, revient à sa place et les boutons répondent (essais simulés dans un navigateur avec écran tactile, en 844 x 390). Comparaison d'images avant / après faite sur 4 donjons. Pas essayé sur un vrai téléphone : la fluidité avec la netteté maximale et le confort du pouce sont à vérifier à la main.
+
+## v25.1 — La musique s'arrête quand on sort du jeu
+- Quand on quitte le jeu (on passe sur une autre appli, un autre onglet, on verrouille l'écran, on ferme la page, ou la fenêtre perd le focus sur PC), tout le son est mis en pause : musique, ambiance et effets. Il reprend là où il s'était arrêté quand on revient. Rien d'autre n'a changé.
+- Contrôle : simulé dans un navigateur (page cachée puis revenue, fenêtre qui perd puis retrouve le focus) ; pas essayé sur un vrai téléphone.
+
 ## v25 — Bouton « Équiper le meilleur », cinématiques uniques pour chaque boss, commandes PC / téléphone, fichiers à plat
 - Inventaire : nouveau bouton « Équiper le meilleur » sous les statistiques. Il équipe d'un coup la meilleure arme, la meilleure armure et les deux meilleures reliques (les anneaux, amulettes, talismans et pendentifs). Un petit message indique si quelque chose a changé ou si tu portes déjà le meilleur. Sans objet dans une catégorie, l'équipement actuel n'est pas touché.
 - Comment « meilleur » est calculé : arme = dégâts de l'arme x puissance du type (la Hache cogne fort mais lentement, la Dague est rapide), divisés par son délai, avec un léger bonus de portée ; armure = PV + 8 par point de défense ; relique = valeur en % de puissance (dégâts, critique, vitesse, PV et défense ramenés à la même échelle). À égalité, la rareté la plus haute puis l'objet le plus récent gagne. Les PV actuels du héros sont ramenés au maximum si l'équipement change en plein donjon.
