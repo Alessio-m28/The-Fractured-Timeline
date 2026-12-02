@@ -4,7 +4,7 @@
 
 ## v29 — 63 armes exclusives à la boutique, plus fortes que celles des coffres
 - Les armes de la boutique ne sont plus des Épées, Dagues, Haches et Lances comme dans les coffres : 63 armes nouvelles, 9 types qui n'existent nulle part ailleurs, 7 armes par type. Katana (rapide), Rapière (très rapide, longue portée), Cimeterre, Glaive, Masse d'armes, Marteau de guerre (lent, très puissant), Faux (grande portée), Hallebarde (portée maximale) et Trident. Chaque type a son délai, sa portée et sa puissance propres.
-- Chaque arme a son nom (par exemple Katana des Bambous, Rapière du Marquis d'Or, Faux de l'Éclipse, Trident du Grand Déluge, Hallebarde de l'Aube Éternelle) et sa couleur : acier, jade, givre, or, rubis, améthyste, soleil. Les deux dernières couleurs brillent. Les armes les plus hautes ajoutent du critique et de la vitesse.
+- Chaque arme a son nom (par exemple Katana des Bambous, Rapière du Marquis d'Or, Faux de l'Éclipse, Trident du Grand Déluge, Hallebarde de l'Aube Éternelle) et sa couleur : acier, jade, givre, or, rubis, améthyste, soleil. Les deux dernières couleurs brillent. Les armes les plus hautes ajoutent le critique et la vitesse.
 - Chaque type a son propre dessin, dans la main du héros et sur l'icône (aucun n'est une épée recolorée).
 - Plus fortes que tout ce qui tombe des coffres : la meilleure arme de coffre possible fait 68 dégâts (79 dégâts par seconde en comptant son type). Les 63 armes de la boutique font de 71 à 173 dégâts (de 85 à 173 par seconde) : la plus faible bat déjà la meilleure arme de coffre, dans les deux mesures. Vérifié par calcul sur les 63 armes et sur 25 000 tirages de coffres.
 - Les coffres ne changent pas : leur table de butin est intacte, vérifié sur 25 000 tirages (seuls Épée, Dague, Hache et Lance sortent, jamais une arme de la boutique).
@@ -19,31 +19,6 @@
 - Les pièces (●) se gagnent : ennemi vaincu (3 + 1,5 par numéro de donjon), énigme résolue (40 + 12 par numéro de donjon), coffre ouvert (30 + 10 par numéro de donjon), boss vaincu (100 + 40 par numéro de donjon, à chaque victoire) et succès (50 en bronze, 150 en argent, 400 en or). Le total s'affiche en haut à gauche en jeu et dans l'en-tête de la timeline.
 - Mesure faite en simulation d'une partie complète (21 donjons, tous les ennemis, 42 énigmes, 63 coffres, 21 boss, sans aucun achat) : environ 33 000 pièces, dont 17 succès seulement. Ce chiffre n'a pas été vérifié en jouant à la main.
 - « Recommencer la timeline » garde l'argent et les succès ; le reste repart de zéro.
-
-**Boutique (timeline uniquement)**
-- Bouton « Boutique » dans l'en-tête de la timeline. Elle n'est pas accessible dans les donjons (ni par le menu pause, ni par l'inventaire).
-- 63 objets en vente, classés en 4 onglets : 24 armes (Épée, Dague, Hache, Lance x 6 raretés), 24 armures (Cotte, Plastron, Manteau, Harnais x 6 raretés), 12 reliques (Anneau, Amulette, Talisman, Pendentif x 3 raretés) et 3 potions (soin, 5 soins, élixir de vigueur).
-- Prix exorbitants : de 150 pièces (Commun) à environ 16 000 pièces (Mythique), 150 pour une potion de soin. Les puissances sont celles des coffres de la même rareté.
-- L'objet le plus cher, la Lame du Premier et du Dernier (+91 dégâts, 30 000 pièces), ne peut s'acheter qu'après avoir terminé le jeu (le bouton indique « Terminer le jeu » tant que ce n'est pas fait).
-- Un objet déjà possédé est marqué « Possédé » ; si on le jette, on peut le racheter.
-
-**La place du marché**
-- Une nouvelle salle (la 5e) s'ajoute avant le boss de chacun des 21 donjons. Le boss est maintenant en 6e salle (« Salle x/6 » en haut à gauche ; la salle du marché s'affiche « La place du marché »). Porte toujours ouverte, pas d'ennemis, un étal avec ses 3 objets exposés et un marchand.
-- On s'approche de l'étal et on touche E : une fenêtre propose 3 objets de la boutique à 50-75 % du prix (un pourcentage différent par objet, prix d'origine barré). Un seul exemplaire de chaque objet.
-- 21 marchés x 3 places = 63 : tout le catalogue de la boutique est réparti dans les marchés, aucun objet n'apparaît deux fois, et la répartition est mélangée avec une graine propre à la timeline : après « Recommencer la timeline », l'ordre est différent (par exemple, l'objet le plus cher se retrouve dans un autre donjon à chaque graine : vérifié sur 6 graines).
-- Anciennes sauvegardes : une progression qui était dans l'ancienne salle de boss reprend à la place du marché, juste avant le boss. Les coffres de boss déjà ouverts restent ouverts.
-- Le succès « Trésor complet » demandait 42 coffres alors qu'il y en a 63 (3 par donjon) : il est corrigé (63).
-
-**Bugs corrigés**
-1. Inventaire (message rouge « Cannot read properties of undefined (reading 'cat') » qui restait affiché) : cause = un attribut non protégé sur les emplacements vides du haut de l'inventaire ; cliquer sur un emplacement vide (par exemple la 2e relique quand une seule est équipée) faisait planter l'inventaire. Corrigé, avec des protections si un objet est introuvable. Le bandeau rouge ne bloque plus les touches et disparaît tout seul après 5 secondes.
-2. Zoom de l'écran en tapant vite sur Frappe (iPhone) : cause = le zoom par double appui d'iOS, qui ignore l'interdiction de zoomer de la page. Corrigé : les doubles appuis rapides sur les commandes sont annulés, le pincement et les gestes de zoom sont bloqués, la page est verrouillée à l'échelle 1, et si un zoom arrive quand même, il est remis à 1 automatiquement.
-3. Musique inaudible (iPhone) : cause probable = iOS ne débloque le son qu'au relâchement du doigt (touchend / clic) et jamais à l'appui seul (pointerdown), seul événement utilisé jusqu'ici ; en plus l'état « interrupted » d'iOS n'était pas géré et la v25.1 coupait le son quand la fenêtre perdait le focus. Corrigé : déblocage du son à chaque relâchement ou clic, déclaration de la session audio en lecture (contourne le mode silencieux sur iOS récent), reprise de tous les états non actifs, et la coupure sur perte de focus est retirée (la coupure en changeant d'appli ou d'onglet reste).
-
-**Contrôles**
-- Les 21 donjons se jouent en entier avec la nouvelle salle (ennemis, énigmes, coffres, marché, boss, coffre du boss), 63 coffres et 42 énigmes comptés, aucune erreur ; cinématiques de boss toujours toutes différentes ; ancienne sauvegarde chargée ; recommencer la timeline donne une nouvelle graine.
-- Le bug d'inventaire a été reproduit sur l'ancienne version (même message d'erreur que sur ta capture) puis vérifié corrigé.
-- Zoom et son : vérifiés par simulation dans un navigateur de bureau (événements annulés, déblocage au touchend). Je n'ai pas d'iPhone : ces deux corrections sont à confirmer sur ton téléphone.
-
 ## v27 — Les succès
 - 34 succès, rangés en 7 catégories : Progression (6), Combat (7), Boss (5), Exploration (4), Énigmes (4), Héros (5) et Équipement (3). Trois niveaux de médaille (bronze, argent, or).
 - Exemples : Premier pas (terminer un donjon), Voyageur du temps (5 donjons), Maître du Fil (les 20 donjons), La Fin du Temps (boss final), Légion à toi seul (1000 ennemis), Plus personne debout (les 21 boss), Intouchable (vaincre un boss sans avoir été touché dans sa salle), Trésor complet (les 42 coffres), Maître des énigmes (les 42 énigmes), Légende (niveau 20), Bien équipé (utiliser « Équiper le meilleur »), Éclat suprême (porter un objet de la plus haute rareté).

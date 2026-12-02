@@ -841,26 +841,6 @@ const WSET=[];
   const st={dmg};if(CR[v])st.crit=CR[v];if(SP[v])st.spd=SP[v];
   WSET.push({kind:kd,vi:v,n:WNAMES[kd][v],r:RV[v],st,price:Math.round(PB[v]*TF[ti]/50)*50})}});
 })();
-
-/* ---- dessin (repère : l'arme part de la main vers +x). Sert au héros ET aux icônes. ---- */
-const WPAL=[['#f2f6ff','#aab8cf','#5b6a86'],['#e9fff0','#8fd0a4','#3f7a55'],['#e6f4ff','#7fb6e8','#2f5f9a'],['#fff1d6','#e4b45a','#8a5a1c'],['#ffe3e3','#e87474','#8a2430'],['#f3e6ff','#b48ae8','#5a2f9a'],['#ffffff','#ffe9a0','#ff9a3c']];
-function wsDraw(c,k,v){const P=WPAL[v||0],OL='rgba(4,7,14,.9)';c.save();c.lineCap='round';c.lineJoin='round';
- const mg=(x0,y0,x1,y1)=>{const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,P[0]);g.addColorStop(.5,P[1]);g.addColorStop(1,P[2]);return g};
- const fin=(g)=>{c.fillStyle=g;c.fill();c.strokeStyle=OL;c.lineWidth=.9;c.stroke()};
- const shaft=(a,b,w)=>{c.strokeStyle='#5a3a1c';c.lineWidth=w||3;c.beginPath();c.moveTo(a,0);c.lineTo(b,0);c.stroke();c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=.7;c.beginPath();c.moveTo(a,1);c.lineTo(b,1);c.stroke()};
- const grip=(a,b)=>{c.strokeStyle='#4a2c16';c.lineWidth=3;c.beginPath();c.moveTo(a,0);c.lineTo(b,0);c.stroke();c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=.7;for(let i=a+1;i<b;i+=1.6){c.beginPath();c.moveTo(i,-1.4);c.lineTo(i+.8,1.4);c.stroke()}c.fillStyle='#e6c466';c.beginPath();c.arc(a-.4,0,1.9,0,7);c.fill()};
- const gold=(w,x)=>{c.fillStyle='#d9b45a';c.beginPath();c.ellipse(x,0,1.6,w,0,0,7);c.fill();c.strokeStyle=OL;c.lineWidth=.7;c.stroke()};
- if(v>=5){c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(24,0,1,24,0,26);g.addColorStop(0,P[1]);g.addColorStop(1,'rgba(0,0,0,0)');c.globalAlpha=v==6?.55:.35;c.fillStyle=g;c.fillRect(-4,-28,60,56);c.restore()}
- if(k=='Katana'){grip(-6,3);gold(4.6,4.4);c.beginPath();c.moveTo(5,-1.7);c.quadraticCurveTo(20,-3.4,36,3.4);c.lineTo(34.5,1.2);c.quadraticCurveTo(20,1.9,5,1.7);c.closePath();fin(mg(0,-3,0,3));c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=.6;c.beginPath();c.moveTo(7,.4);c.quadraticCurveTo(20,-.4,32,2.5);c.stroke()}
- else if(k=='Rapière'){grip(-5,2);c.strokeStyle='#d9b45a';c.lineWidth=1.6;c.beginPath();c.arc(3,0,4.6,-1.7,1.7);c.moveTo(3,-4.6);c.lineTo(3,4.6);c.stroke();c.beginPath();c.moveTo(4,-1.1);c.lineTo(42,0);c.lineTo(4,1.1);c.closePath();fin(mg(0,-1,0,1));c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=.5;c.beginPath();c.moveTo(6,-.3);c.lineTo(38,0);c.stroke()}
- else if(k=='Cimeterre'){grip(-5,2);gold(4.2,3.6);c.beginPath();c.moveTo(4,-2.2);c.quadraticCurveTo(18,-10,34,-1.5);c.quadraticCurveTo(37,1.8,31,3.6);c.quadraticCurveTo(18,-2,4,2.4);c.closePath();fin(mg(0,-8,0,3));c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=.6;c.beginPath();c.moveTo(7,-2);c.quadraticCurveTo(18,-7,31,-1.5);c.stroke()}
- else if(k=='Glaive'){shaft(-8,27,2.8);gold(3.6,26.5);c.beginPath();c.moveTo(27,-1.8);c.quadraticCurveTo(40,-9,50,-2);c.quadraticCurveTo(52,0,48,1.6);c.lineTo(30,3.2);c.closePath();fin(mg(0,-8,0,3));c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=.6;c.beginPath();c.moveTo(31,-1.4);c.quadraticCurveTo(41,-6,48,-1.8);c.stroke()}
- else if(k=="Masse d'armes"){shaft(-7,22,3);const g=c.createRadialGradient(25,-1.5,1,26,0,6.5);g.addColorStop(0,P[0]);g.addColorStop(.6,P[1]);g.addColorStop(1,P[2]);for(let i=0;i<8;i++){const a=i*.785;c.beginPath();c.moveTo(26+Math.cos(a-.22)*5,Math.sin(a-.22)*5);c.lineTo(26+Math.cos(a)*10,Math.sin(a)*10);c.lineTo(26+Math.cos(a+.22)*5,Math.sin(a+.22)*5);c.closePath();fin(P[2])}c.beginPath();c.arc(26,0,5.4,0,7);fin(g)}
- else if(k=='Marteau de guerre'){shaft(-7,26,3.2);c.beginPath();c.moveTo(24,-2);c.lineTo(15,0);c.lineTo(24,2);c.closePath();fin(P[2]);c.beginPath();c.rect(23,-7.6,11,15.2);fin(mg(23,-8,34,8));c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=.7;c.beginPath();c.moveTo(25,-6);c.lineTo(32.5,-6);c.stroke();gold(7.8,23)}
- else if(k=='Faux'){shaft(-9,34,2.8);c.beginPath();c.moveTo(31,-1.2);c.quadraticCurveTo(36,-19,16,-19);c.quadraticCurveTo(28,-13,27,-1.2);c.closePath();fin(mg(14,-19,34,-1));c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=.6;c.beginPath();c.moveTo(29,-3);c.quadraticCurveTo(30,-14,19,-18);c.stroke()}
- else if(k=='Hallebarde'){shaft(-8,38,3);c.beginPath();c.moveTo(26,-1);c.quadraticCurveTo(29,-15,40,-10);c.quadraticCurveTo(35,-5,37,0);c.closePath();fin(mg(24,-14,40,0));c.beginPath();c.moveTo(36,-2);c.lineTo(51,0);c.lineTo(36,2);c.closePath();fin(mg(0,-2,0,2));c.beginPath();c.moveTo(28,1);c.quadraticCurveTo(31,9,23,10);c.quadraticCurveTo(26,5,26,1);c.closePath();fin(P[2])}
- else if(k=='Trident'){shaft(-8,33,2.8);c.beginPath();c.moveTo(32,-1.3);c.lineTo(48,0);c.lineTo(32,1.3);c.closePath();fin(mg(0,-1,0,1));for(const s of[-1,1]){c.beginPath();c.moveTo(31,s*1.1);c.quadraticCurveTo(32,s*10,45,s*10);c.quadraticCurveTo(37,s*6.5,35,s*1.1);c.closePath();fin(mg(30,s*10,46,0))}gold(5.6,31)}
- c.restore()}
 /* succes.js */
 /* v27 : succès — 34 succès débloqués pendant la partie, sauvegardés avec le reste (S.ach = déblocages, S.stats = compteurs) */
 const AC={
@@ -922,80 +902,6 @@ function showAch(){const d=$('#dlg');d.hidden=false;AC.chk();const ok=AC.L.filte
  let h='<div class="box jr ach"><h3>Succès</h3><p class=tot>'+ok+' / '+AC.L.length+' débloqués ('+Math.round(ok/AC.L.length*100)+' %) · ● '+fmt(S.gold||0)+' pièces</p><div class=tbar><u style="width:'+ok/AC.L.length*100+'%"></u></div>',cat='';
  for(const a of AC.L){if(a.c!=cat){cat=a.c;h+='<h4>'+cat+'</h4>'}const p=a.p(),u=!!S.ach[a.id],pc=Math.min(1,p[0]/p[1]);
   h+='<div class="ar'+(u?' ok':'')+'"><i class="ic t'+a.t+'">'+(u?'★':'☆')+'</i><div><b>'+a.n+'</b><span>'+a.d+'</span>'+(u?'<em>Débloqué le '+new Date(S.ach[a.id]).toLocaleDateString('fr-FR')+' · +'+a.g+' pièces</em>':'<span class=pb><u style="width:'+pc*100+'%"></u></span><em>'+Math.min(p[0],p[1])+' / '+p[1]+' · récompense : '+a.g+' pièces</em>')+'</div></div>'}
- h+='<button id=acx>Fermer</button></div>';d.innerHTML=h;const cl=()=>{d.hidden=true;d.onclick=null;if(G)G.paused=false};d.onclick=e=>{if(e.target===d)cl()};$('#acx').onclick=cl}
-/* shop.js */
-/* v28 : argent, boutique (timeline) et place du marché (avant chaque boss).
-   Le catalogue compte exactement 63 objets = 21 donjons x 3 places de marché : chaque objet apparaît dans UN seul marché par timeline,
-   et la répartition est mélangée avec une graine propre à la timeline (S.seed) : elle change à chaque « Recommencer la timeline ». */
-const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
-function giveGold(n){n=Math.round(n);S.gold=(S.gold||0)+n;AC.dirty=1;return n}
-
-/* ---- catalogue ---- */
-const SHA=['Cotte','Plastron','Manteau','Harnais'],SHR=['Anneau','Amulette','Talisman','Pendentif'],SHP=[150,400,1100,2800,6500,14000],SH_FIN=30000;
-const SHOPC=[];
-(function(){
- const th=d=>DUN[d][0].replace(/^Le /,'du ').replace(/^La /,'de la ').replace(/^L'/,"de l'").replace(/^Les /,'des '),r10=p=>Math.round(p/10)*10;
- const add=c=>{c.k=SHOPC.length;c.ik=2000+c.k;SHOPC.push(c);return c};
- WSET.forEach(w=>add({cat:'w',kind:w.kind,vi:w.vi,n:w.n,r:w.r,d:(w.vi*3+Object.keys(WS).indexOf(w.kind))%21,st:w.st,price:w.price}));
- SHA.forEach((kd,ki)=>[0,1,2,3,4,5].forEach(t=>{const d=Math.min(20,t*4+ki),b=2+d*.7+t*2.5,f=(ki-1.5)*.15;add({cat:'a',kind:kd,n:kd+' '+th(d),r:t,d,st:{def:Math.round(b*.8*(1+f))+1,hp:Math.round(b*3*(1-f))},price:r10(SHP[t]*(1+ki*.05))})}));
- SHR.forEach((kd,ki)=>[1,3,5].forEach(t=>{const d=Math.min(20,t*4+ki),b=2+d*.7+t*2.5,st={};
-  if(ki==0)st.dmg=Math.round(b)+1;else if(ki==1)st.hp=Math.round(b*4);else if(ki==2)st.crit=3+t*2;else st.spd=Math.round(3+t*1.5);
-  if(t>=3){if(ki==0)st.def=Math.round(b*.5)+1;else if(ki==1)st.crit=2+t;else if(ki==2)st.hp=Math.round(b*3);else st.def=Math.round(b*.5)+1}
-  add({cat:'r',kind:kd,n:kd+' '+th(d),r:t,d,st,price:r10(SHP[t]*.8*(1+ki*.05))})}));
- add({cat:'c',kind:'heal',n:'Potion de soin',r:1,d:0,st:{},q:1,price:150});
- add({cat:'c',kind:'heal',n:'5 potions de soin',r:2,d:0,st:{},q:5,price:600});
- add({cat:'c',kind:'vig',n:'Élixir de vigueur',r:3,d:0,st:{},q:1,price:450});
- /* l'objet le plus cher : il faut avoir terminé le jeu pour l'acheter */
- const u=SHOPC.find(c=>c.cat=='w'&&c.kind=='Katana'&&c.vi==6);u.fin=1;u.d=20;u.price=SH_FIN;
-})();
-const shIt=c=>({id:c.ik,ik:c.ik,cat:c.cat,k:c.kind,vi:c.vi,n:c.n,r:c.r,d:c.d,st:c.st,q:c.q||1});
-const shOwned=c=>c.cat!='c'&&S.inv.some(i=>i.ik==c.ik);
-const shLock=c=>c.fin&&!S.done.includes(20)?'Terminer le jeu':'';
-function shGive(c){if(c.cat=='c')addC(c.kind,c.q||1);else S.inv.push({id:S.nid++,ik:c.ik,cat:c.cat,k:c.kind,vi:c.vi,n:c.n,r:c.r,st:Object.assign({},c.st),q:1,d:c.d});Save.write(S)}
-const shStr=c=>c.cat=='c'?(c.kind=='heal'?'Rend 40 % de ta vie.':'Dégâts +50 % pendant 20 s, énergie remplie.'):Object.entries(c.st).map(([k,v])=>'+'+v+PC(k)+' '+SN[k]).join(', ')+(c.cat=='w'?' · portée x'+wtOf(c.kind).rg+', délai x'+wtOf(c.kind).cd+', puissance x'+wtOf(c.kind).dm:'');
-
-/* ---- répartition dans les marchés : permutation mélangée par la graine de la timeline ---- */
-let MKC={sd:0};
-function mkSeed(){if(S.mkv!=29){S.mkv=29;S.mk={};S.seed=Math.floor(Math.random()*2147483000)+1;Save.write(S)}if(!S.seed){S.seed=Math.floor(Math.random()*2147483000)+1;Save.write(S)}return S.seed}
-function mkOffers(d){const sd=mkSeed();if(MKC.sd!=sd){const r=rng(sd),a=SHOPC.map((c,i)=>c.cat=='w'?i:-1).filter(i=>i>=0);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}const r2=rng(sd*7+3);MKC={sd,a,disc:a.map(()=>Math.round((.5+r2()*.25)*100)/100)}}
- return[0,1,2].map(s=>{const c=SHOPC[MKC.a[d*3+s]],ds=MKC.disc[d*3+s];return{c,slot:s,disc:ds,price:Math.round(c.price*ds/10)*10}})}
-const mkSold=(d,s)=>!!(S.mk&&S.mk[d]&&S.mk[d][s]);
-
-/* ---- fenêtres ---- */
-let shTab='w';
-const shRow=(c,btn,ex)=>{const it=shIt(c);return'<div class=sr><div class=si style="border-color:'+RC[c.r]+';background-image:url('+ico(it)+')"></div><div class=sd><b style="color:'+RC[c.r]+'">'+c.n+'</b> <small>'+RAR[c.r]+'</small><span>'+shStr(c)+'</span>'+(ex||'')+'</div>'+btn+'</div>'};
-function shBtn(c,price,disabledWhy,attr){const g=S.gold||0;if(disabledWhy)return'<button disabled>'+disabledWhy+'</button>';return'<button '+attr+(g<price?' disabled':'')+'>'+fmt(price)+' ●</button>'}
-function shScroll(d,f){const b=d.querySelector('.box'),t=b?b.scrollTop:0;f();const n=d.querySelector('.box');if(n)n.scrollTop=t}
-
-function showShop(msg){if(G)return;const d=document.getElementById('dlg');d.hidden=false;
- shScroll(d,()=>{const L=SHOPC.filter(c=>c.cat==shTab).sort((a,b)=>a.price-b.price);
-  d.innerHTML='<div class="box jr shp"><h3>Boutique</h3><p class=tot>● '+fmt(S.gold||0)+' pièces'+(msg?' · '+msg:'')+'</p><div class=tabs>'+[['w','Armes'],['a','Armures'],['r','Reliques'],['c','Potions']].map(t=>'<button data-t='+t[0]+(shTab==t[0]?' class=on':'')+'>'+t[1]+'</button>').join('')+'</div>'+
-  L.map(c=>{const ow=shOwned(c),lk=shLock(c);return shRow(c,shBtn(c,c.price,ow?'Possédé':lk,'data-b='+c.k))}).join('')+
-  '<p class=lk>Les prix sont élevés : les pièces viennent des ennemis, des coffres, des énigmes, des boss et des succès. Les 63 armes de la boutique n\'existent pas dans les coffres et sont toutes plus puissantes que n\'importe quelle arme de coffre. L\'objet le plus cher se débloque quand le jeu est terminé. Chaque donjon a aussi sa place du marché, avec 3 armes à prix réduit.</p><button id=shx>Fermer</button></div>'});
- d.onclick=e=>{const t=e.target.closest('[data-t]');if(t){shTab=t.dataset.t;showShop();return}const b=e.target.closest('[data-b]');if(b&&!b.disabled){const c=SHOPC[+b.dataset.b];if(c&&!shOwned(c)&&!shLock(c)&&(S.gold||0)>=c.price){S.gold-=c.price;shGive(c);showShop('Acheté : '+c.n);return}}
-  if(e.target.id=='shx'||e.target===d){d.hidden=true;d.onclick=null}}}
-
-function openMarket(){const d=document.getElementById('dlg'),dn=G.d;if(!G.room.mk)return;d.hidden=false;G.paused=true;mkRender('');
- d.onclick=e=>{const b=e.target.closest('[data-m]');if(b&&!b.disabled){const o=mkOffers(dn)[+b.dataset.m];if(o&&!mkSold(dn,o.slot)&&!shOwned(o.c)&&!shLock(o.c)&&(S.gold||0)>=o.price){S.gold-=o.price;(S.mk||(S.mk={}));(S.mk[dn]||(S.mk[dn]=[0,0,0]))[o.slot]=1;shGive(o.c);mkRender('Acheté : '+o.c.n);AC.chk();return}}
-  if(e.target.id=='shx'||e.target===d){d.hidden=true;d.onclick=null;G.paused=false}}}
-function mkRender(msg){const d=document.getElementById('dlg'),dn=G.d;
- shScroll(d,()=>{d.innerHTML='<div class="box jr shp"><h3>La place du marché</h3><p class=tot>● '+fmt(S.gold||0)+' pièces'+(msg?' · '+msg:'')+'</p>'+
-  mkOffers(dn).map((o,i)=>{const sold=mkSold(dn,o.slot),ow=shOwned(o.c),lk=shLock(o.c),why=sold?'Vendu':ow?'Possédé':lk;
-   return shRow(o.c,shBtn(o.c,o.price,why,'data-m='+i),'<em class=pr><s>'+fmt(o.c.price)+' ●</s> −'+Math.round((1-o.disc)*100)+' %</em>')}).join('')+
-  '<p class=lk>Un seul exemplaire de chaque objet. Prix réduits, mais pas pour longtemps : le boss t\'attend derrière la porte.</p><button id=shx>Fermer</button></div>'})}
-
-/* ---- l'étal du marché, dessiné dans la salle ---- */
-const SIM={};const sIm=it=>{const u=ico(it);return SIM[u]||(SIM[u]=Object.assign(new Image(),{src:u}))};
-function stall(){const t=G.t,of=mkOffers(G.d);X.save();
- X.fillStyle='#0007';X.beginPath();X.ellipse(0,6,74,13,0,0,7);X.fill();
- X.fillStyle='#4a3220';X.fillRect(-60,-110,5,110);X.fillRect(55,-110,5,110);
- X.fillStyle='#6b4a2a';X.fillRect(-60,-34,120,34);X.fillStyle='#8a6038';X.fillRect(-62,-38,124,9);
- for(let i=0;i<8;i++){X.fillStyle=i%2?'#e8c872':'#a33';X.beginPath();X.moveTo(-64+i*16,-112);X.lineTo(-48+i*16,-112);X.lineTo(-46+i*16,-84+Math.sin(t*2+i)*1.5);X.lineTo(-62+i*16,-84+Math.sin(t*2+i)*1.5);X.fill()}
- for(let k=0;k<3;k++){const o=of[k],gone=mkSold(G.d,o.slot)||shOwned(o.c),im=sIm(shIt(o.c)),x=-36+k*36,y=-86-Math.sin(t*2+k)*2;
-  X.globalAlpha=gone?.25:1;X.fillStyle=RC[o.c.r];X.globalAlpha=gone?.12:.35;X.beginPath();X.arc(x,y+22,19,0,7);X.fill();X.globalAlpha=gone?.3:1;if(im.complete&&im.naturalWidth)X.drawImage(im,x-16,y+6,32,32);X.globalAlpha=1}
- X.globalCompositeOperation='lighter';for(const sx of[-1,1]){const f=.8+.2*Math.sin(t*7+sx);X.globalAlpha=.7*f;X.drawImage(glow('#ffc060'),sx*66-26,-102-26+8,52,52)}X.globalAlpha=1;X.globalCompositeOperation='source-over';
- X.fillStyle='#2a1f3a';X.beginPath();X.moveTo(76,0);X.lineTo(84,-52);X.lineTo(102,-52);X.lineTo(110,0);X.fill();X.fillStyle='#e8c872';X.beginPath();X.arc(93,-60,8,0,7);X.fill();X.fillStyle='#1a1330';X.beginPath();X.arc(93,-62,8,3.2,6.2);X.fill();
- X.restore()}
 /* game.js */
 const C=document.getElementById('c'),X=C.getContext('2d'),W=400,H=640,SW=640,SH=400;let RS=Math.min(2,Math.max(1,window.devicePixelRatio||1));C.width=Math.round(SW*RS);C.height=Math.round(SH*RS);X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high';
 let G=null,lid=0,last=0;const keys={},joy={x:0,y:0},inp={};
@@ -1091,7 +997,7 @@ function hit(t,d,dx,dy){const o=G.room,big=d>=dmgP()*wm().dm*2.5;if(t===o.bs&&t.
  G.hs=big?.09:.05;G.sh=Math.max(G.sh,big?7:3.5);G.dn.push({x:t.x,y:t.y-20,s:Math.round(d),t:0,big});
  for(let k=0;k<(big?14:7);k++){const a=Math.atan2(dy,dx)+R(-.9,.9),s=R(80,260);G.pt.push({x:t.x,y:t.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:R(.2,.5),c:k%2?'#ffe9a0':'#ff8a5a'})}
  if(t===o.bs){if(t.hp<=0&&!G.bossDead){G.bossDead=1;AC.ev('boss',G.d);G.dn.push({x:200,y:200,s:'+'+fmt(giveGold(100+G.d*40))+' ●',t:0,big:1});G.ep={t:0,s:LORE.d[G.d][5]};hSet(G.p.h,'victory');o.b.length=0;o.e.length=0;o.ch={x:200,y:300};G.ts=0;G.cin=mkCin('bkill',G.d);}}
- else if(t.hp<=0){t.dead=1;t.st='death';t.stT=0;for(let k=0;k<10;k++)G.pt.push({x:t.x,y:t.y,vx:R(-120,120),vy:R(-120,120),l:R(.3,.7),c:'#c9a6ff'});gain(4+G.d);AC.ev('kill');giveGold(3+Math.round(G.d*1.5));A.fx('mkill');if(!G.room.e.some(x=>!x.dead))setTimeout(()=>A.fx('door'),500);G.hs=.12;G.sh=6;if(Math.random()<.14){addC(Math.random()<.7?'heal':'vig',1);G.an={t:0,s:'Butin : potion'}}}}
+ else if(t.hp<=0){t.dead=1;t.st='death';t.stT=0;for(let k=0;k<10;k++)G.pt.push({x:t.x,y:t.y,vx:R(-120,120),vy:R(-120,120),l:R(.3,.7),c:'#c9a6ff'});gain(4+G.d);AC.ev('kill');giveGold(3+Math.round(G.d*1.5));A.fx('mkill');if(!G.room.e.some(x=>!x.dead))setTimeout(()=>A.fx('door'),500);G.hs=.12;G.sh=6;if(Math.random()<.14){addC(Math.random()<.7?'heal':'vig',1);G.an={t:0,s:'Butin : potion'}}}
 const ORB_COST=25;
 function pdmg(m){return dmgP()*wm().dm*(G.p.bf>0?1.5:1)*m*(Math.random()<.08+S.lvl*.004+bonus('crit')/100?2:1)}
 function autoAim(){const p=G.p,o=G.room;let best=null,bd=1e9;const L=[...o.e.filter(e=>!e.dead&&e.st!='tpout'&&e.st!='tpin'),...(o.bs&&o.bs.hp>0?[o.bs]:[])];for(const e of L){const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)||1;if(d<bd){bd=d;best=[dx/d,dy/d]}}if(best){p.fx=best[0];p.fy=best[1]}}
@@ -1791,10 +1697,10 @@ const RM=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 function showTL(){AC.chk();document.getElementById('app').classList.remove('playing');$('#ctl').hidden=true;$('#ctl').classList.remove('cin');$('#tl').hidden=false;A.music(-1);const dn=S.done.filter(x=>x<20).length;let fp=0;while(fp<10&&S.done.includes(fp*2)&&S.done.includes(fp*2+1))fp++;
  const PW=190,X0=70,tw=X0+10*PW+260,pg=Math.min(100,((X0+fp*PW+PW/2)/tw)*100);
  const nd=(i,cl)=>{const s=st(i),l={lock:'Verrouillé',ok:'Disponible',cur:'En cours',done:'Terminé'}[s];return'<button class="node '+s+' '+cl+(i==20?' fin':'')+'" data-i='+i+' style="--c:'+(i==20?'#7a4fd0':DUN[i][2])+'"><span class=pt style="background-image:url('+pu(i)+')"></span><span class=nm>'+(s=='lock'?'???':DUN[i][0])+'</span><em>'+l+'</em></button>'};
- let h='<div class=tlh><b class=tt>The Fractured Timeline</b><span class=tp><i style="width:'+dn*5+'%"></i><u>'+dn+' / 20</u></span><span class=tl2>Niv '+S.lvl+' · ● '+fmt(S.gold||0)+'</span><button id=bF>Plein écran</button><button id=bI>Inventaire</button><button id=bJ>Journal</button><button id=bK>Succès</button><button id=bS>Boutique</button><button id=bS>Réglages</button></div><div class=hs><div class=track style="width:'+tw+'px;--pg:'+pg+'%"><div class=axis></div><div class=flow></div>';
+ let h='<div class=tlh><b class=tt>The Fractured Timeline</b><span class=tp><i style="width:'+dn*5+'%"></i><u>'+dn+' / 20</u></span><span class=tl2>Niv '+S.lvl+' · ● '+fmt(S.gold||0)+'</span><button id=bF>Plein écran</button><button id=bI>Inventaire</button><button id=bJ>Journal</button><button id=bK>Succès</button><button id=bS>Boutique</button><button id=bR>Réglages</button></div><div class=hs><div class=track style="width:'+tw+'px;--pg:'+pg+'%"><div class=axis></div><div class=flow></div>';
  for(let p=0;p<10;p++){const x=X0+p*PW,sd=S.done.includes(p*2)&&S.done.includes(p*2+1),av=p<=fp;h+='<div class="px'+(av?' on':'')+(sd?' sd':'')+'" style="left:'+x+'px"><span class=era>ÈRE '+RM[p]+'</span><i class="fk fu"></i><i class="fk fd"></i><i class=dot></i>'+nd(p*2,'nA')+nd(p*2+1,'nB')+(p<9&&!sd?'<i class=crack></i>':'')+'</div>'}
- h+='<div class="px fx'+(fp>=10?' on':'')+'" style="left:'+(X0+10*PW)+'px"><span class=era>LA FIN DU TEMPS</span><i class=dot></i>'+nd(20,'nF')+'</div></div></div>';
- h+='<div class=tlnav><button id=sL aria-label="Défiler vers la gauche">‹</button><div id=mm>'+Array.from({length:11},(_,p)=>'<i class="mmd'+(p<10&&S.done.includes(p*2)&&S.done.includes(p*2+1)?' sd':p<=fp?' on':'')+'" style="left:'+((X0+p*PW+PW/2)/tw*100)+'%"></i>').join('')+'<b id=mmt></b></div><button id=sR aria-label="Défiler vers la droite">›</button></div>';$('#tl').innerHTML=h;$('#bS').onclick=()=>panel(false);$('#bI').onclick=openInv;$('#bJ').onclick=showJournal;$('#bK').onclick=showAch;$('#bS').onclick=()=>showShop();$('#bF').onclick=toggleFS;document.querySelectorAll('.node').forEach(n=>n.onclick=()=>sheet(+n.dataset.i));
+ h+='<div class="px fx'+(fp>=10?' on':'')+'" style="left:'+ (X0+10*PW)+'px"><span class=era>LA FIN DU TEMPS</span><i class=dot></i>'+nd(20,'nF')+'</div></div></div>';
+ h+='<div class=tlnav><button id=sL aria-label="Défiler vers la gauche">‹</button><div id=mm>'+Array.from({length:11},(_,p)=>'<i class="mmd'+(p<10&&S.done.includes(p*2)&&S.done.includes(p*2+1)?' sd':p<=fp?' on':'')+'" style="left:'+((X0+p*PW+PW/2)/tw*100)+'%"></i>').join('')+'<b id=mmt></b></div><button id=sR aria-label="Défiler vers la droite">›</button></div>';$('#tl').innerHTML=h;$('#bR').onclick=()=>panel(false);$('#bI').onclick=openInv;$('#bJ').onclick=showJournal;$('#bK').onclick=showAch;$('#bS').onclick=()=>showShop();$('#bF').onclick=toggleFS;document.querySelectorAll('.node').forEach(n=>n.onclick=()=>sheet(+n.dataset.i));
  const tg=document.querySelector('.node.cur,.node.ok');if(tg)tg.scrollIntoView({inline:'center',block:'nearest'});tlNav();if(!S.pro){S.pro=1;Save.write(S);UI.say(LORE.pro)}}
 function sheet(i){const d=$('#dlg'),s=st(i),ch=[1,3].filter(r=>S.ch.includes(i+':'+r)).length,cl=()=>{d.hidden=true;d.onclick=null};d.hidden=false;
  d.innerHTML='<div class="box sh" style="--c:'+(i==20?'#7a4fd0':DUN[i][2])+'"><span class="pt big" style="background-image:url('+pu(i)+')"></span><h3>'+(s=='lock'?'Donjon verrouillé':DUN[i][0])+'</h3>'+(s=='lock'?'<p>Termine la paire précédente pour débloquer ce donjon.</p>':'<p>'+DL[i]+'</p><p class=meta>Boss : '+DUN[i][1]+'<br>Coffres ouverts : '+ch+' / 2 · '+(s=='done'?'Terminé':'À conquérir')+'</p>')+(s=='ok'||s=='cur'?'<button id=go>'+(s=='cur'?'Reprendre':'Entrer')+'</button>':'')+'<button id=cl>Fermer</button></div>';
@@ -1803,7 +1709,7 @@ function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;d.onc
  d.innerHTML='<div class=box><h3>Réglages</h3>Musique <input type=range id=rm min=0 max=1 step=.1 value='+S.music+'><br>Effets <input type=range id=rf min=0 max=1 step=.1 value='+S.sfx+'><button id=ri>Inventaire</button><button id=rk>Succès</button><button id=rfs>Plein écran</button><button id=rr>↺ Recommencer la timeline</button>'+(inGame?'<button id=rq>Quitter le donjon</button>':'')+'<button id=rc>Fermer</button></div>';
  $('#rm').oninput=e=>{S.music=+e.target.value;Save.write(S)};$('#rf').oninput=e=>{S.sfx=+e.target.value;Save.write(S)};
  $('#ri').onclick=e=>{e.stopPropagation();openInv()};$('#rk').onclick=e=>{e.stopPropagation();showAch()};$('#rfs').onclick=e=>{e.stopPropagation();toggleFS()};$('#rc').onclick=e=>{e.stopPropagation();d.hidden=true;if(G)G.paused=false};
- $('#rr').onclick=()=>{if(confirm('Recommencer la timeline ? L\'ancienne sauvegarde sera conservée en copie.')){const m=S.music,f=S.sfx,ac=S.ach,sx=S.stats,gd=S.gold;quit();S=Save.reset();S.music=m;S.sfx=f;S.ach=ac||{};S.stats=sx||{};S.gold=gd||0;Save.write(S);d.hidden=true;$('#tl').hidden=true;$('#ctl').hidden=false;enter(20,'reset')}};
+ $('#rr').onclick=()=>{if(confirm('Recommencer la timeline ? L\'ancienne sauvegarde sera conservée en copie.')){const m=S.music,f=S.sfx,ac=S.ach,sx=S.stats,gd=S.gold;quit();S=Save.reset();S.music=m;S.sfx=f;S.ach=ac||{};S.stats=sx||{};S.gold=gd||0;Save.write(S);d.hidden=true;$('#tl').hidden=true;$('#ctl').hidden=false;enter(20,'reset')}}};
  if(inGame)$('#rq').onclick=()=>{quit();d.hidden=true;showTL()}}
 const pd=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();A.init();f()});
 pd('#bA',()=>{inp.tx=null;inp.a=1});pd('#bH',()=>{inp.tx=null;inp.h=1});pd('#bD',()=>inp.dash=1);pd('#bE',()=>inp.use=1);pd('#bP',()=>panel(true));pd('#bQ',()=>inp.q=1);
@@ -1830,7 +1736,7 @@ for(const ev of['touchend','pointerup','click','keydown'])document.addEventListe
 /* v28 : iPhone — plus de zoom involontaire (taper vite sur Frappe, pincement) */
 for(const ev of['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 let zT=0,zL=null;document.addEventListener('touchend',e=>{const n=Date.now(),g=e.target&&e.target.closest&&e.target.closest('#ctl,#c,#jz');if(g&&n-zT<450&&zL===g.id)e.preventDefault();zT=n;zL=g?g.id:null},{passive:false});
-document.addEventListener('touchstart',e=>{if(e.touches.length>1&&e.target.closest&&e.target.closest('#ctl,#c,#jz'))e.preventDefault()},{passive:false});
+document.addEventListener('touchstart',e=>{if(e.touches.length>1&&e.target.closest&&e.target.closest('#ctl,#c,#jz'))e.preventPreventDefault()},{passive:false});
 document.addEventListener('dblclick',e=>e.preventDefault());
 {const vv=window.visualViewport;if(vv)vv.addEventListener('resize',()=>{if(vv.scale>1.02){const m=document.querySelector('meta[name=viewport]');if(m)m.content='width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover';scrollTo(0,0)}})}
 /* v25.1 : quand on sort du jeu (autre appli, autre onglet, écran verrouillé, fenêtre quittée), tout le son s'arrête ; il reprend au retour */
