@@ -108,3 +108,29 @@ html,body{margin:0;height:100%;height:100dvh;background:#0b0816;color:#f1e6c8;fo
 @media (max-height:500px){.tlh .tt{font-size:15px}.tlh button{padding:5px 9px;font-size:13px}}
 .bst{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:2px 0 4px}.bst button{background:#4a3a12;border-color:#e8c872}.bst small{opacity:.85;font-size:12px}
 html.pc #joy,html.pc #btns{display:none}
+/* v26 : commandes tactiles — joystick mobile sur la moitié gauche, boutons regroupés dans le coin bas droit */
+#jz{position:absolute;left:0;top:0;bottom:0;width:50%;pointer-events:auto;touch-action:none}
+#ctl.cin #jz,html.pc #jz{display:none}
+#joy{pointer-events:none;opacity:.55;transition:left .1s,top .1s,opacity .15s;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom))}
+#joy.on{opacity:1;background:#ffffff22}
+#btns{display:block;position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:184px;height:184px;pointer-events:none;gap:0}
+#btns button{position:absolute;width:54px;height:54px;border-radius:50%;padding:0;pointer-events:auto;font:11px Palatino,Georgia,serif}
+#btns #bA{left:56px;top:56px;width:72px;height:72px;font-size:14px;border-color:#e8c872;background:#4a3a12aa}
+#btns #bD{left:65px;top:0}
+#btns #bH{left:0;top:65px}
+#btns #bE{left:0;top:0;font-size:20px}
+#bQ{right:calc(max(10px,env(safe-area-inset-right)) + 196px);bottom:max(14px,env(safe-area-inset-bottom))}
+@media (max-height:360px){#btns{transform:scale(.86);transform-origin:100% 100%}#joy{width:100px;height:100px}#bQ{right:calc(max(10px,env(safe-area-inset-right)) + 168px)}}
+/* v27 : succès */
+#ach{position:fixed;left:50%;top:10px;transform:translate(-50%,-140%);z-index:9;display:flex;gap:10px;align-items:center;min-width:240px;max-width:min(92vw,380px);padding:9px 14px;border-radius:12px;background:#120c24f0;border:2px solid #e8c872;color:#f1e6c8;font:13px Palatino,Georgia,serif;transition:transform .35s;pointer-events:none;box-shadow:0 4px 18px #000a}
+#ach.on{transform:translate(-50%,0)}#ach small{display:block;color:#e8c872;font-size:11px;letter-spacing:.08em;text-transform:uppercase}#ach b{display:block;font-size:15px}#ach span{display:block;opacity:.85;font-size:12px}
+.ic{display:inline-flex;flex:none;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-size:18px;color:#1a1330;background:#c98a4a;border:2px solid #fff6}.ic.t2{background:#cfd6e0}.ic.t3{background:#f0c846}
+.ach .tot{margin:0 0 4px}.tbar,.pb{display:block;height:7px;background:#ffffff22;border-radius:5px;overflow:hidden;margin:4px 0}.tbar u,.pb u{display:block;height:100%;background:#e8c872;text-decoration:none}
+.ar{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff14;opacity:.6}.ar.ok{opacity:1}.ar .ic{opacity:.7}.ar.ok .ic{opacity:1}.ar b{display:block;font-size:14px}.ar span{display:block;font-size:12px}.ar em{font-size:11px;color:#e8c872;font-style:normal}.ar>div{flex:1}
+/* v28 : boutique, marché, argent */
+.shp .sr{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #ffffff14}
+.shp .si{flex:none;width:56px;height:56px;border:2px solid;border-radius:9px;background:#0d0a18 center/cover}
+.shp .sd{flex:1;min-width:0;font-size:13px}.shp .sd b{font-size:14px}.shp .sd span{display:block;opacity:.85;font-size:12px}
+.shp .sr button{flex:none;min-width:96px;font-size:13px;padding:8px 6px}.shp .sr button[disabled]{opacity:.5}
+.shp .pr{display:block;font-style:normal;color:#ffd24a;font-size:12px}.shp .pr s{opacity:.7;margin-right:4px}.shp .lk{font-size:12px;opacity:.8;margin:10px 0 6px}
+.shp .tabs{display:flex;gap:6px;margin:6px 0}.shp .tabs button{flex:1}.shp .tot{margin:0 0 4px}

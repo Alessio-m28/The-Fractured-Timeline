@@ -2,6 +2,71 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v29 — 63 armes exclusives à la boutique, plus fortes que celles des coffres
+- Les armes de la boutique ne sont plus des Épées, Dagues, Haches et Lances comme dans les coffres : 63 armes nouvelles, 9 types qui n'existent nulle part ailleurs, 7 armes par type. Katana (rapide), Rapière (très rapide, longue portée), Cimeterre, Glaive, Masse d'armes, Marteau de guerre (lent, très puissant), Faux (grande portée), Hallebarde (portée maximale) et Trident. Chaque type a son délai, sa portée et sa puissance propres.
+- Chaque arme a son nom (par exemple Katana des Bambous, Rapière du Marquis d'Or, Faux de l'Éclipse, Trident du Grand Déluge, Hallebarde de l'Aube Éternelle) et sa couleur : acier, jade, givre, or, rubis, améthyste, soleil. Les deux dernières couleurs brillent. Les armes les plus hautes ajoutent du critique et de la vitesse.
+- Chaque type a son propre dessin, dans la main du héros et sur l'icône (aucun n'est une épée recolorée).
+- Plus fortes que tout ce qui tombe des coffres : la meilleure arme de coffre possible fait 68 dégâts (79 dégâts par seconde en comptant son type). Les 63 armes de la boutique font de 71 à 173 dégâts (de 85 à 173 par seconde) : la plus faible bat déjà la meilleure arme de coffre, dans les deux mesures. Vérifié par calcul sur les 63 armes et sur 25 000 tirages de coffres.
+- Les coffres ne changent pas : leur table de butin est intacte, vérifié sur 25 000 tirages (seuls Épée, Dague, Hache et Lance sortent, jamais une arme de la boutique).
+- Prix : de 1 700 à 20 900 pièces. La plus chère, la Lame du Premier et du Dernier (un Katana mythique, +128 dégâts, +12 % critique, +8 % vitesse), coûte 30 000 pièces et ne s'achète qu'après avoir terminé le jeu.
+- Place du marché : les 21 marchés x 3 places = exactement les 63 armes. Chacune apparaît dans un seul marché, jamais deux fois, avec 50-75 % du prix, et l'ordre est mélangé à chaque nouvelle timeline. Les armures, reliques et potions (39 objets) restent en vente dans la boutique de la timeline, mais ne sont plus proposées dans les marchés (il n'y a que 63 places).
+- « Équiper le meilleur » sait choisir parmi les nouveaux types d'armes.
+- Sauvegardes : au premier lancement, les marchés sont remélangés et leurs achats remis à zéro (la répartition a changé). Les armes déjà achetées restent dans l'inventaire.
+- Contrôle : combat essayé avec chacun des 9 types, 63 icônes et 9 dessins d'armes regardés, boutique et marché, 21 donjons complets, succès, ancienne sauvegarde. Pas essayé sur un vrai téléphone.
+
+## v28 — Boutique, place du marché, argent, et correction de 3 bugs (inventaire, zoom iPhone, musique iPhone)
+**Argent**
+- Les pièces (●) se gagnent : ennemi vaincu (3 + 1,5 par numéro de donjon), énigme résolue (40 + 12 par numéro de donjon), coffre ouvert (30 + 10 par numéro de donjon), boss vaincu (100 + 40 par numéro de donjon, à chaque victoire) et succès (50 en bronze, 150 en argent, 400 en or). Le total s'affiche en haut à gauche en jeu et dans l'en-tête de la timeline.
+- Mesure faite en simulation d'une partie complète (21 donjons, tous les ennemis, 42 énigmes, 63 coffres, 21 boss, sans aucun achat) : environ 33 000 pièces, dont 17 succès seulement. Ce chiffre n'a pas été vérifié en jouant à la main.
+- « Recommencer la timeline » garde l'argent et les succès ; le reste repart de zéro.
+
+**Boutique (timeline uniquement)**
+- Bouton « Boutique » dans l'en-tête de la timeline. Elle n'est pas accessible dans les donjons (ni par le menu pause, ni par l'inventaire).
+- 63 objets en vente, classés en 4 onglets : 24 armes (Épée, Dague, Hache, Lance x 6 raretés), 24 armures (Cotte, Plastron, Manteau, Harnais x 6 raretés), 12 reliques (Anneau, Amulette, Talisman, Pendentif x 3 raretés) et 3 potions (soin, 5 soins, élixir de vigueur).
+- Prix exorbitants : de 150 pièces (Commun) à environ 16 000 pièces (Mythique), 150 pour une potion de soin. Les puissances sont celles des coffres de la même rareté.
+- L'objet le plus cher, la Lame du Premier et du Dernier (+91 dégâts, 30 000 pièces), ne peut s'acheter qu'après avoir terminé le jeu (le bouton indique « Terminer le jeu » tant que ce n'est pas fait).
+- Un objet déjà possédé est marqué « Possédé » ; si on le jette, on peut le racheter.
+
+**La place du marché**
+- Une nouvelle salle (la 5e) s'ajoute avant le boss de chacun des 21 donjons. Le boss est maintenant en 6e salle (« Salle x/6 » en haut à gauche ; la salle du marché s'affiche « La place du marché »). Porte toujours ouverte, pas d'ennemis, un étal avec ses 3 objets exposés et un marchand.
+- On s'approche de l'étal et on touche E : une fenêtre propose 3 objets de la boutique à 50-75 % du prix (un pourcentage différent par objet, prix d'origine barré). Un seul exemplaire de chaque objet.
+- 21 marchés x 3 places = 63 : tout le catalogue de la boutique est réparti dans les marchés, aucun objet n'apparaît deux fois, et la répartition est mélangée avec une graine propre à la timeline : après « Recommencer la timeline », l'ordre est différent (par exemple, l'objet le plus cher se retrouve dans un autre donjon à chaque graine : vérifié sur 6 graines).
+- Anciennes sauvegardes : une progression qui était dans l'ancienne salle de boss reprend à la place du marché, juste avant le boss. Les coffres de boss déjà ouverts restent ouverts.
+- Le succès « Trésor complet » demandait 42 coffres alors qu'il y en a 63 (3 par donjon) : il est corrigé (63).
+
+**Bugs corrigés**
+1. Inventaire (message rouge « Cannot read properties of undefined (reading 'cat') » qui restait affiché) : cause = un attribut non protégé sur les emplacements vides du haut de l'inventaire ; cliquer sur un emplacement vide (par exemple la 2e relique quand une seule est équipée) faisait planter l'inventaire. Corrigé, avec des protections si un objet est introuvable. Le bandeau rouge ne bloque plus les touches et disparaît tout seul après 5 secondes.
+2. Zoom de l'écran en tapant vite sur Frappe (iPhone) : cause = le zoom par double appui d'iOS, qui ignore l'interdiction de zoomer de la page. Corrigé : les doubles appuis rapides sur les commandes sont annulés, le pincement et les gestes de zoom sont bloqués, la page est verrouillée à l'échelle 1, et si un zoom arrive quand même, il est remis à 1 automatiquement.
+3. Musique inaudible (iPhone) : cause probable = iOS ne débloque le son qu'au relâchement du doigt (touchend / clic) et jamais à l'appui seul (pointerdown), seul événement utilisé jusqu'ici ; en plus l'état « interrupted » d'iOS n'était pas géré et la v25.1 coupait le son quand la fenêtre perdait le focus. Corrigé : déblocage du son à chaque relâchement ou clic, déclaration de la session audio en lecture (contourne le mode silencieux sur iOS récent), reprise de tous les états non actifs, et la coupure sur perte de focus est retirée (la coupure en changeant d'appli ou d'onglet reste).
+
+**Contrôles**
+- Les 21 donjons se jouent en entier avec la nouvelle salle (ennemis, énigmes, coffres, marché, boss, coffre du boss), 63 coffres et 42 énigmes comptés, aucune erreur ; cinématiques de boss toujours toutes différentes ; ancienne sauvegarde chargée ; recommencer la timeline donne une nouvelle graine.
+- Le bug d'inventaire a été reproduit sur l'ancienne version (même message d'erreur que sur ta capture) puis vérifié corrigé.
+- Zoom et son : vérifiés par simulation dans un navigateur de bureau (événements annulés, déblocage au touchend). Je n'ai pas d'iPhone : ces deux corrections sont à confirmer sur ton téléphone.
+
+## v27 — Les succès
+- 34 succès, rangés en 7 catégories : Progression (6), Combat (7), Boss (5), Exploration (4), Énigmes (4), Héros (5) et Équipement (3). Trois niveaux de médaille (bronze, argent, or).
+- Exemples : Premier pas (terminer un donjon), Voyageur du temps (5 donjons), Maître du Fil (les 20 donjons), La Fin du Temps (boss final), Légion à toi seul (1000 ennemis), Plus personne debout (les 21 boss), Intouchable (vaincre un boss sans avoir été touché dans sa salle), Trésor complet (les 42 coffres), Maître des énigmes (les 42 énigmes), Légende (niveau 20), Bien équipé (utiliser « Équiper le meilleur »), Éclat suprême (porter un objet de la plus haute rareté).
+- Quand un succès se débloque, une bannière descend en haut de l'écran avec une note sonore (sur PC comme sur téléphone). Si plus de 3 succès se débloquent d'un coup (par exemple pour une partie déjà bien avancée), ils sont regroupés en une seule bannière.
+- La liste se trouve dans le bouton « Succès » de la timeline et dans le menu pause. Elle montre pour chaque succès la barre de progression (par exemple 37 / 50), ou la date de déblocage. Un compteur global indique le total débloqué.
+- Les succès déjà mérités par une partie en cours sont donnés tout de suite (donjons terminés, coffres ouverts, niveau atteint). Les compteurs (ennemis vaincus, boules lancées, esquives, potions, morts, boss vaincus, énigmes résolues) commencent à partir de cette version.
+- Sauvegarde : ils sont enregistrés dans la sauvegarde (clés ach et stats), les anciennes sauvegardes fonctionnent sans rien changer. « Recommencer la timeline » garde les succès débloqués et les compteurs.
+- Nouveau fichier succes.js ; branchements dans game.js, inv.js, ui.js et save.js (ennemi vaincu, boss vaincu, coup reçu dans la salle du boss, mort du héros, boule, esquive, soin, équiper le meilleur).
+- Contrôle : essais simulés dans un navigateur avec un écran tactile (844 x 390) : déblocage de chaque type de succès avec les vraies fonctions du jeu (combat, boss intouchable et non intouchable, fin de donjon, mort, énigme, coffres, niveau, équipement), ancienne sauvegarde sans les nouvelles clés, regroupement des bannières, liste et boutons, conservation au « Recommencer la timeline ». Les 21 donjons se jouent toujours en entier. Pas essayé sur un vrai téléphone. Le seuil de niveau 20 et les 1000 ennemis n'ont pas été joués jusqu'au bout (équilibrage à valider en jouant).
+
+## v26 — Graphismes plus nets et plus lumineux, nouvelle disposition des commandes tactiles
+- Image plus nette : le jeu est dessiné à la résolution réelle de l'écran (jusqu'à 2 fois plus de points qu'avant sur les écrans de téléphone, au lieu d'un maximum de 1,5 fois). Si l'appareil ramait (images trop lentes pendant environ 2 secondes), la netteté redescend d'un cran toute seule, sans jamais remonter.
+- Halo lumineux (bloom) : les torches, les lanternes, les sorts, les éclairs et les zones très claires diffusent maintenant une lueur douce. Seules les zones vraiment claires brillent, le reste de l'image n'est pas délavé.
+- Vignette : un léger assombrissement des bords donne de la profondeur à toutes les salles.
+- Nouveau fichier postfx.js qui contient ces effets (le reste du dessin n'a pas changé).
+- Joystick (téléphone) : il reste fixe en bas à gauche, mais dès qu'on appuie n'importe où sur la moitié gauche de l'écran, il vient se placer sous le doigt. Si on appuie directement sur le joystick, il ne bouge pas. Au relâchement, il retourne à sa place. Sur la moitié gauche, un appui ne déclenche plus d'attaque.
+- Boutons (téléphone) : regroupés dans le coin bas droit autour de Frappe (gros bouton au milieu) : Esquive au-dessus, Boule à gauche, E en diagonale (en haut à gauche). Le bouton Soin est juste à gauche du groupe. Sur PC rien ne change (clavier et souris, pas de boutons à l'écran).
+- Contrôle : les 21 donjons se jouent en entier sans erreur (arrivée, combat, mort du boss), les cinématiques sont toujours différentes d'un boss à l'autre, le joystick suit le doigt, revient à sa place et les boutons répondent (essais simulés dans un navigateur avec écran tactile, en 844 x 390). Comparaison d'images avant / après faite sur 4 donjons. Pas essayé sur un vrai téléphone : la fluidité avec la netteté maximale et le confort du pouce sont à vérifier à la main.
+
+## v25.1 — La musique s'arrête quand on sort du jeu
+- Quand on quitte le jeu (on passe sur une autre appli, un autre onglet, on verrouille l'écran, on ferme la page, ou la fenêtre perd le focus sur PC), tout le son est mis en pause : musique, ambiance et effets. Il reprend là où il s'était arrêté quand on revient. Rien d'autre n'a changé.
+- Contrôle : simulé dans un navigateur (page cachée puis revenue, fenêtre qui perd puis retrouve le focus) ; pas essayé sur un vrai téléphone.
+
 ## v25 — Bouton « Équiper le meilleur », cinématiques uniques pour chaque boss, commandes PC / téléphone, fichiers à plat
 - Inventaire : nouveau bouton « Équiper le meilleur » sous les statistiques. Il équipe d'un coup la meilleure arme, la meilleure armure et les deux meilleures reliques (les anneaux, amulettes, talismans et pendentifs). Un petit message indique si quelque chose a changé ou si tu portes déjà le meilleur. Sans objet dans une catégorie, l'équipement actuel n'est pas touché.
 - Comment « meilleur » est calculé : arme = dégâts de l'arme x puissance du type (la Hache cogne fort mais lentement, la Dague est rapide), divisés par son délai, avec un léger bonus de portée ; armure = PV + 8 par point de défense ; relique = valeur en % de puissance (dégâts, critique, vitesse, PV et défense ramenés à la même échelle). À égalité, la rareté la plus haute puis l'objet le plus récent gagne. Les PV actuels du héros sont ramenés au maximum si l'équipement change en plein donjon.
