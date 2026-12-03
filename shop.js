@@ -31,31 +31,39 @@ const shStr=c=>c.cat=='c'?(c.kind=='heal'?'Rend 40 % de ta vie.':'Dégâts +50 %
 /* ---- répartition dans les marchés : permutation mélangée par la graine de la timeline ---- */
 let MKC={sd:0};
 function mkSeed(){if(S.mkv!=29){S.mkv=29;S.mk={};S.seed=Math.floor(Math.random()*2147483000)+1;Save.write(S)}if(!S.seed){S.seed=Math.floor(Math.random()*2147483000)+1;Save.write(S)}return S.seed}
-function mkOffers(d){const sd=mkSeed();if(MKC.sd!=sd){const r=rng(sd),a=SHOPC.map((c,i)=>c.cat=='w'?i:-1).filter(i=>i>=0);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}const r2=rng(sd*7+3);MKC={sd,a,disc:a.map(()=>Math.round((.5+r2()*.25)*100)/100)}}
- return[0,1,2].map(s=>{const c=SHOPC[MKC.a[d*3+s]],ds=MKC.disc[d*3+s];return{c,slot:s,disc:ds,price:Math.round(c.price*ds/10)*10}})}
+function mkOffers(d){const sd=mkSeed();if(MKC.sd!=sd){const r=rng(sd),a=SHOPC.map((c,i)=>c.cat=='w'?i:-1).filter(i=>i>=0);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}const r2=rng(sd*7+3);MKC={sd,a,disc:a.map(()=>Math.round((.105+r2()*.145)*1000)/1000),free:Math.floor(rng((sd*31+11)%2147483646+1)()*a.length)}}
+ return[0,1,2].map(s=>{const i=d*3+s,c=SHOPC[MKC.a[i]],fr=i==MKC.free,ds=fr?0:MKC.disc[i];return{c,slot:s,disc:ds,free:fr,price:fr?0:mkPrice(c.price,ds)}})}
+/* prix du marché : 75 % de réduction au minimum, jamais 90 % (borné après arrondi à la dizaine) */
+const mkPrice=(p,r)=>Math.min(Math.floor(p*.25/10)*10,Math.max(Math.ceil(p*.105/10)*10,Math.round(p*r/10)*10));
 const mkSold=(d,s)=>!!(S.mk&&S.mk[d]&&S.mk[d][s]);
 
 /* ---- fenêtres ---- */
 let shTab='w';
-const shRow=(c,btn,ex)=>{const it=shIt(c);return'<div class=sr><div class=si style="border-color:'+RC[c.r]+';background-image:url('+ico(it)+')"></div><div class=sd><b style="color:'+RC[c.r]+'">'+c.n+'</b> <small>'+RAR[c.r]+'</small><span>'+shStr(c)+'</span>'+(ex||'')+'</div>'+btn+'</div>'};
-function shBtn(c,price,disabledWhy,attr){const g=S.gold||0;if(disabledWhy)return'<button disabled>'+disabledWhy+'</button>';return'<button '+attr+(g<price?' disabled':'')+'>'+fmt(price)+' ●</button>'}
+const shRow=(c,btn,ex,cls)=>{const it=shIt(c);return'<div class="sr'+(cls?' '+cls:'')+'"><div class=si style="border-color:'+RC[c.r]+';background-image:url('+ico(it)+')"></div><div class=sd><b style="color:'+RC[c.r]+'">'+c.n+'</b> <small>'+RAR[c.r]+'</small><span>'+shStr(c)+'</span>'+(ex||'')+'</div>'+btn+'</div>'};
+function shBtn(c,price,disabledWhy,attr){const g=S.gold||0;if(disabledWhy)return'<button disabled>'+disabledWhy+'</button>';return'<button '+attr+(g<price?' disabled':'')+(price==0?' class=free':'')+'>'+(price==0?'GRATUIT':fmt(price)+' ●')+'</button>'}
 function shScroll(d,f){const b=d.querySelector('.box'),t=b?b.scrollTop:0;f();const n=d.querySelector('.box');if(n)n.scrollTop=t}
 
+/* confirmation avant tout achat d'équipement (armes, armures, reliques) */
+function shAsk(c,price,yes,no){const d=document.getElementById('dlg');
+ d.innerHTML='<div class="box jr shp"><h3>Confirmer l\'achat</h3>'+shRow(c,'')+'<p class=tot>'+(price?'Prix : '+fmt(price)+' ● · il te restera '+fmt((S.gold||0)-price)+' ●':'Cet objet est offert : tu ne paies rien.')+'</p><div class=cf><button id=cfn>Annuler</button><button id=cfy class=free>'+(price?'Acheter pour '+fmt(price)+' ●':'Prendre gratuitement')+'</button></div></div>';
+ d.onclick=e=>{if(e.target.closest('#cfy'))yes();else if(e.target.closest('#cfn')||e.target===d)no()}}
 function showShop(msg){if(G)return;const d=document.getElementById('dlg');d.hidden=false;
  shScroll(d,()=>{const L=SHOPC.filter(c=>c.cat==shTab).sort((a,b)=>a.price-b.price);
   d.innerHTML='<div class="box jr shp"><h3>Boutique</h3><p class=tot>● '+fmt(S.gold||0)+' pièces'+(msg?' · '+msg:'')+'</p><div class=tabs>'+[['w','Armes'],['a','Armures'],['r','Reliques'],['c','Potions']].map(t=>'<button data-t='+t[0]+(shTab==t[0]?' class=on':'')+'>'+t[1]+'</button>').join('')+'</div>'+
   L.map(c=>{const ow=shOwned(c),lk=shLock(c);return shRow(c,shBtn(c,c.price,ow?'Possédé':lk,'data-b='+c.k))}).join('')+
   '<p class=lk>Les prix sont élevés : les pièces viennent des ennemis, des coffres, des énigmes, des boss et des succès. Les 63 armes de la boutique n\'existent pas dans les coffres et sont toutes plus puissantes que n\'importe quelle arme de coffre. L\'objet le plus cher se débloque quand le jeu est terminé. Chaque donjon a aussi sa place du marché, avec 3 armes à prix réduit.</p><button id=shx>Fermer</button></div>'});
- d.onclick=e=>{const t=e.target.closest('[data-t]');if(t){shTab=t.dataset.t;showShop();return}const b=e.target.closest('[data-b]');if(b&&!b.disabled){const c=SHOPC[+b.dataset.b];if(c&&!shOwned(c)&&!shLock(c)&&(S.gold||0)>=c.price){S.gold-=c.price;shGive(c);showShop('Acheté : '+c.n);return}}
+ d.onclick=e=>{const t=e.target.closest('[data-t]');if(t){shTab=t.dataset.t;showShop();return}const b=e.target.closest('[data-b]');if(b&&!b.disabled){const c=SHOPC[+b.dataset.b];if(c&&!shOwned(c)&&!shLock(c)&&(S.gold||0)>=c.price){const go=()=>{if(shOwned(c)&&c.cat!='c'||(S.gold||0)<c.price)return showShop();S.gold-=c.price;shGive(c);showShop('Acheté : '+c.n)};if(c.cat=='c')go();else shAsk(c,c.price,go,()=>showShop());return}}
   if(e.target.id=='shx'||e.target===d){d.hidden=true;d.onclick=null}}}
 
 function openMarket(){const d=document.getElementById('dlg'),dn=G.d;if(!G.room.mk)return;d.hidden=false;G.paused=true;mkRender('');
- d.onclick=e=>{const b=e.target.closest('[data-m]');if(b&&!b.disabled){const o=mkOffers(dn)[+b.dataset.m];if(o&&!mkSold(dn,o.slot)&&!shOwned(o.c)&&!shLock(o.c)&&(S.gold||0)>=o.price){S.gold-=o.price;(S.mk||(S.mk={}));(S.mk[dn]||(S.mk[dn]=[0,0,0]))[o.slot]=1;shGive(o.c);mkRender('Acheté : '+o.c.n);AC.chk();return}}
-  if(e.target.id=='shx'||e.target===d){d.hidden=true;d.onclick=null;G.paused=false}}}
+ const mk=e=>{const b=e.target.closest('[data-m]');if(b&&!b.disabled){const o=mkOffers(dn)[+b.dataset.m];if(o&&!mkSold(dn,o.slot)&&!shOwned(o.c)&&!shLock(o.c)&&(S.gold||0)>=o.price){
+   const go=()=>{if(mkSold(dn,o.slot)||shOwned(o.c)||(S.gold||0)<o.price){mkRender('');d.onclick=mk;return}S.gold-=o.price;(S.mk||(S.mk={}));(S.mk[dn]||(S.mk[dn]=[0,0,0]))[o.slot]=1;shGive(o.c);mkRender('Acheté : '+o.c.n);d.onclick=mk;AC.chk()};
+   shAsk(o.c,o.price,go,()=>{mkRender('');d.onclick=mk});return}}
+  if(e.target.id=='shx'||e.target===d){d.hidden=true;d.onclick=null;G.paused=false}};d.onclick=mk}
 function mkRender(msg){const d=document.getElementById('dlg'),dn=G.d;
  shScroll(d,()=>{d.innerHTML='<div class="box jr shp"><h3>La place du marché</h3><p class=tot>● '+fmt(S.gold||0)+' pièces'+(msg?' · '+msg:'')+'</p>'+
   mkOffers(dn).map((o,i)=>{const sold=mkSold(dn,o.slot),ow=shOwned(o.c),lk=shLock(o.c),why=sold?'Vendu':ow?'Possédé':lk;
-   return shRow(o.c,shBtn(o.c,o.price,why,'data-m='+i),'<em class=pr><s>'+fmt(o.c.price)+' ●</s> −'+Math.round((1-o.disc)*100)+' %</em>')}).join('')+
+   return shRow(o.c,shBtn(o.c,o.price,why,'data-m='+i),o.free?'<em class=pr>★ OFFERT : un seul objet gratuit par timeline, c\'est celui-ci !</em>':'<em class=pr><s>'+fmt(o.c.price)+' ●</s> −'+Math.round((1-o.price/o.c.price)*100)+' %</em>',o.free?'fr':'')}).join('')+
   '<p class=lk>Un seul exemplaire de chaque objet. Prix réduits, mais pas pour longtemps : le boss t\'attend derrière la porte.</p><button id=shx>Fermer</button></div>'})}
 
 /* ---- l'étal du marché, dessiné dans la salle ---- */
@@ -66,7 +74,7 @@ function stall(){const t=G.t,of=mkOffers(G.d);X.save();
  X.fillStyle='#6b4a2a';X.fillRect(-60,-34,120,34);X.fillStyle='#8a6038';X.fillRect(-62,-38,124,9);
  for(let i=0;i<8;i++){X.fillStyle=i%2?'#e8c872':'#a33';X.beginPath();X.moveTo(-64+i*16,-112);X.lineTo(-48+i*16,-112);X.lineTo(-46+i*16,-84+Math.sin(t*2+i)*1.5);X.lineTo(-62+i*16,-84+Math.sin(t*2+i)*1.5);X.fill()}
  for(let k=0;k<3;k++){const o=of[k],gone=mkSold(G.d,o.slot)||shOwned(o.c),im=sIm(shIt(o.c)),x=-36+k*36,y=-86-Math.sin(t*2+k)*2;
-  X.globalAlpha=gone?.25:1;X.fillStyle=RC[o.c.r];X.globalAlpha=gone?.12:.35;X.beginPath();X.arc(x,y+22,19,0,7);X.fill();X.globalAlpha=gone?.3:1;if(im.complete&&im.naturalWidth)X.drawImage(im,x-16,y+6,32,32);X.globalAlpha=1}
+  if(o.free&&!gone){X.save();X.globalCompositeOperation='lighter';X.globalAlpha=.55+.25*Math.sin(t*5);X.drawImage(glow('#ffd24a'),x-30,y-8,60,60);X.restore()}X.globalAlpha=gone?.25:1;X.fillStyle=RC[o.c.r];X.globalAlpha=gone?.12:.35;X.beginPath();X.arc(x,y+22,19,0,7);X.fill();X.globalAlpha=gone?.3:1;if(im.complete&&im.naturalWidth)X.drawImage(im,x-16,y+6,32,32);X.globalAlpha=1}
  X.globalCompositeOperation='lighter';for(const sx of[-1,1]){const f=.8+.2*Math.sin(t*7+sx);X.globalAlpha=.7*f;X.drawImage(glow('#ffc060'),sx*66-26,-102-26+8,52,52)}X.globalAlpha=1;X.globalCompositeOperation='source-over';
  X.fillStyle='#2a1f3a';X.beginPath();X.moveTo(76,0);X.lineTo(84,-52);X.lineTo(102,-52);X.lineTo(110,0);X.fill();X.fillStyle='#e8c872';X.beginPath();X.arc(93,-60,8,0,7);X.fill();X.fillStyle='#1a1330';X.beginPath();X.arc(93,-62,8,3.2,6.2);X.fill();
  X.restore()}
