@@ -127,3 +127,31 @@ html.pc #joy,html.pc #btns{display:none}
 .ic{display:inline-flex;flex:none;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-size:18px;color:#1a1330;background:#c98a4a;border:2px solid #fff6}.ic.t2{background:#cfd6e0}.ic.t3{background:#f0c846}
 .ach .tot{margin:0 0 4px}.tbar,.pb{display:block;height:7px;background:#ffffff22;border-radius:5px;overflow:hidden;margin:4px 0}.tbar u,.pb u{display:block;height:100%;background:#e8c872;text-decoration:none}
 .ar{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff14;opacity:.6}.ar.ok{opacity:1}.ar .ic{opacity:.7}.ar.ok .ic{opacity:1}.ar b{display:block;font-size:14px}.ar span{display:block;font-size:12px}.ar em{font-size:11px;color:#e8c872;font-style:normal}.ar>div{flex:1}
+/* v28 : boutique, marché, argent */
+.shp .sr{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #ffffff14}
+.shp .si{flex:none;width:56px;height:56px;border:2px solid;border-radius:9px;background:#0d0a18 center/cover}
+.shp .sd{flex:1;min-width:0;font-size:13px}.shp .sd b{font-size:14px}.shp .sd span{display:block;opacity:.85;font-size:12px}
+.shp .sr button{flex:none;min-width:96px;font-size:13px;padding:8px 6px}.shp .sr button[disabled]{opacity:.5}
+.shp .pr{display:block;font-style:normal;color:#ffd24a;font-size:12px}.shp .pr s{opacity:.7;margin-right:4px}.shp .lk{font-size:12px;opacity:.8;margin:10px 0 6px}
+.shp .tabs{display:flex;gap:6px;margin:6px 0}.shp .tabs button{flex:1}.shp .tot{margin:0 0 4px}
+/* v30 : menu burger (téléphone) ; sur PC les boutons restent alignés dans l'en-tête */
+.tlh{position:relative}
+.tlh .burger{min-width:46px;min-height:40px;font-size:22px;padding:2px 10px;line-height:1;margin-left:auto}
+html.pc .tlh .burger{display:none}
+html.pc .tlh .tm{display:flex!important;gap:10px;position:static;padding:0;background:none;border:0;box-shadow:none}
+html.touch .tlh .tm{position:absolute;top:calc(100% + 4px);right:8px;z-index:8;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#120c24f5;border:2px solid #e8c872;border-radius:14px;box-shadow:0 8px 24px #000a}
+html.touch .tlh .tm[hidden]{display:none}
+html.touch .tlh .tm button{min-height:46px;min-width:140px;font-size:15px;padding:10px 14px}
+html.touch .tlh .tt{margin-right:0}
+#bP{min-width:48px;min-height:44px;font-size:24px;line-height:1;padding:6px 14px;right:max(10px,env(safe-area-inset-right))}
+.shp .sr.fr{background:#ffd24a18;border-radius:8px}.shp .sr button.free{border-color:#ffd24a;background:#5a4414;color:#ffd24a;font-weight:bold}
+/* v33 : confirmation d'achat ; boutons de combat plus grands et plus espacés */
+.shp .cf{display:flex;gap:12px;margin-top:12px}.shp .cf button{flex:1;min-height:52px;font-size:16px}
+#btns{width:176px;height:176px}
+#btns button{width:66px;height:66px;font-size:13px}
+#btns #bA{left:88px;top:88px;width:88px;height:88px;font-size:17px}
+#btns #bD{left:99px;top:0}
+#btns #bH{left:0;top:99px}
+#btns #bE{left:0;top:0;font-size:24px}
+#bQ{right:calc(max(10px,env(safe-area-inset-right)) + 192px)}
+@media (max-height:360px){#btns{transform:scale(.88);transform-origin:100% 100%}#bQ{right:calc(max(10px,env(safe-area-inset-right)) + 172px)}}

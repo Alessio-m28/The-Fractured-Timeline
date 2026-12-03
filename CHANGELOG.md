@@ -2,6 +2,81 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v34 — Les boss encaissent 5 fois moins, la boule fait le quart de l'épée
+- Boss : tous les dégâts du héros contre un boss sont divisés par 5 (épée, boule, critiques, armes de la boutique, potion de vigueur). Les ennemis normaux ne changent pas, et les dégâts que les ennemis et les boss infligent au héros non plus. Les chiffres qui s'affichent au-dessus du boss sont les dégâts réellement infligés.
+- Boule : elle fait maintenant le quart (25 %) des dégâts de l'épée (avant : environ 80 %). Le calcul tient compte du type d'arme équipée, des critiques et de la potion de vigueur, comme l'épée. Contre un boss, la boule fait donc en plus 5 fois moins (soit 5 % d'un coup d'épée).
+- Mesures (niveau et arme de départ) : coups d'épée pour tuer le boss du donjon 1 : 8 → 39 ; du donjon 11 : 19 → 94 ; du donjon 21 (boss final, qui a 8 fois plus de vie) : 192 → 963. Rapport boule / épée mesuré : 0,25 avec l'épée de départ, un Katana, une Rapière et un Marteau de guerre ; rapport épée sur boss / épée sur ennemi : 0,20.
+- Les récompenses (pièces, XP, coffres) ne changent pas : les combats de boss durent plus longtemps sans rapporter plus. Dis-moi si tu veux augmenter les gains des boss pour compenser.
+- Contrôle : les 21 donjons se jouent toujours en entier sans erreur (la mort du boss se déclenche bien), succès, cinématiques et armes inchangés. Pas jouée à la main : la durée des combats de boss, surtout celui du dernier donjon (environ 960 coups d'épée avec l'arme de départ), est à valider en jouant. Pour changer la difficulté, les deux réglages sont au début de game.js : BOSS_TAKE (0,2 = ÷5) et ORB_RATIO (0,25).
+
+## v33 — Confirmation d'achat, boutons de combat plus grands, réductions de 75 % à moins de 90 %
+- Confirmation d'achat : avant d'acheter une arme, une armure ou une relique (à la boutique de la timeline comme à la place du marché), une fenêtre « Confirmer l'achat » montre l'objet, son prix et l'argent qui restera ; deux gros boutons, « Annuler » (retour à la liste, rien n'est dépensé) et « Acheter pour N ● ». Pour l'objet gratuit du marché, le bouton dit « Prendre gratuitement ». Les potions, peu chères et rachetables, s'achètent sans confirmation. Je l'ai appliquée à toutes les pièces d'équipement, pas seulement aux armes (une armure à 15 000 pièces mérite aussi d'être confirmée) : à dire si tu veux la limiter aux armes.
+- Boutons de combat plus grands et plus espacés : Frappe 88 px (avant 72), Esquive, Boule et E 66 px (avant 54). L'écart entre les boutons passe d'environ 5 px à 22-33 px, avec la même disposition (Frappe en bas à droite, Esquive au-dessus, Boule à gauche, E en diagonale). Vérifié en 844 x 390, 667 x 375 et 568 x 320 : tout reste dans l'écran, sans chevauchement (sur le plus petit écran, les boutons sont réduits à 88 % : Frappe 77 px, les autres 58 px, écarts de 19 à 29 px). Le bouton Soin est resté à gauche du groupe.
+- Réductions du marché : de 75 % de réduction au minimum (avant : 50 %) jusqu'à moins de 90 % (jamais de 90 à 99 %). Vérifié sur 600 timelines (37 200 places payantes) : réduction minimale 75,0 %, maximale 89,5 %, tous les prix sont des multiples de 10 et jamais à 0 sauf l'objet gratuit (toujours exactement 1 par timeline). Le pourcentage affiché est calculé sur le prix réel. Exemples : Katana des Bambous 3 000 → 560 (−81 %), Hallebarde des Tempêtes Mauves 14 700 → 3 380 (−77 %), Trident du Roi Marin 6 800 → 820 (−88 %).
+- Contrôle : achat avec annulation puis confirmation en boutique et au marché (l'argent ne bouge qu'à la confirmation), potions sans confirmation, objet gratuit, 21 donjons complets, cinématiques, armes, menu burger et commandes tactiles. Pas essayé sur un vrai téléphone.
+
+## v32 — Réductions du marché jusqu'à 90 %
+- Les réductions du marché vont maintenant de 50 % à 90 % (avant : 50 à 75 %), différente pour chaque objet, tirée au hasard. L'objet gratuit (un par timeline) ne change pas.
+- Vérifié sur 500 timelines (31 000 places payantes) : réduction minimale 50 %, maximale 90 % (90,2 % au maximum à cause de l'arrondi des prix à la dizaine inférieure), répartition à peu près égale entre 50 et 90 %, toujours exactement 1 objet gratuit et tous les autres payants. Exemples : Katana des Bambous 3 000 → 810 (−73 %), Hallebarde des Tempêtes Mauves 14 700 → 2 350 (−84 %), Trident du Roi Marin 6 800 → 3 120 (−54 %).
+- Les 21 donjons passent toujours en entier sans erreur. Note : avec jusqu'à 90 % de réduction, une arme du marché peut coûter très peu par rapport à son prix en boutique (l'arme mythique à 19 000 peut descendre vers 1 900), ce qui rend l'économie plus généreuse ; à régler en jouant si c'est trop.
+
+## v31 — Un objet gratuit par timeline dans les marchés
+- Dans toute la timeline, sur les 63 places des 21 marchés, UN SEUL objet est gratuit (0 pièce, bouton « GRATUIT », ligne « ★ OFFERT » en doré). Il n'y en a jamais un deuxième, et une fois pris il ne revient pas : une seule fois par timeline.
+- 100 % aléatoire : l'emplacement est tiré au hasard avec la graine de la timeline, sans tenir compte de la rareté, du type ni du donjon. Il change à chaque « Recommencer la timeline ». Vérifié sur 3 000 graines : toujours exactement 1 objet gratuit, les 21 donjons et les 63 places sortent chacun environ 141 à 145 fois (répartition égale), tous les types d'armes et toutes les raretés sortent.
+- Dans la salle, l'objet gratuit brille d'une lueur dorée sur l'étal tant qu'il n'est pas pris. Le marché ne dit pas à l'avance dans quel donjon il se trouve.
+- Les 62 autres objets gardent leur réduction de 50 à 75 %.
+- Règle de l'objet le plus cher conservée : si le tirage tombe sur la Lame du Premier et du Dernier, elle reste verrouillée (« Terminer le jeu ») jusqu'à la fin du jeu, puis elle peut être prise gratuitement en revenant dans ce marché. Vérifié.
+- Contrôle : achat à 0 pièce, l'objet arrive dans l'inventaire, il passe à « Vendu » et le bouton disparaît ; 21 donjons complets, cinématiques et armes toujours sans erreur. Pas essayé sur un vrai téléphone.
+
+## v30 — Réductions d'au moins 50 %, menu burger, bouton Réglages réparé
+- Place du marché : les réductions sont maintenant d'au moins 50 % (de 50 à 75 % de réduction, différente pour chaque objet), au lieu de 25 à 50 %. Les prix sont toujours arrondis vers le bas. Vérifié sur 30 timelines différentes, 63 places chacune : la plus petite réduction mesurée est de 50 %, la plus grande de 75 %. Exemple : Katana des Bambous 3 000 → 1 080 (−64 %), Hallebarde des Tempêtes Mauves 14 700 → 4 110 (−72 %).
+- Menu burger (téléphone et tablette) : dans la timeline, les 6 boutons de l'en-tête (Plein écran, Inventaire, Journal, Succès, Boutique, Réglages) sont rangés dans un bouton ☰ en haut à droite. Il ouvre une grille de gros boutons (46 px de haut), tous visibles à l'écran même sur un petit iPhone en paysage (testé en 667 x 375). Le menu se ferme quand on choisit une entrée ou qu'on touche ailleurs. Sur PC, les boutons restent alignés dans l'en-tête, sans burger.
+- En jeu : le bouton pause « II » devient ☰, plus grand (52 x 44 px) ; il ouvre le menu (Musique, Effets, Inventaire, Succès, Plein écran, Recommencer, Quitter le donjon), renommé « Menu ». Les boutons de combat ne changent pas (ils restent à portée de pouce).
+- Bug corrigé (introduit en v28) : dans la timeline, le bouton « Réglages » ne faisait plus rien, parce que « Boutique » et lui avaient le même identifiant interne. Les deux fonctionnent.
+- Contrôle : chaque entrée du menu burger testée au doigt (tap) et ouvre la bonne fenêtre, tout est dans l'écran à 667 x 375 ; menu pause en jeu ; mode PC ; 21 donjons complets ; cinématiques ; succès ; boutique et armes. Pas essayé sur un vrai téléphone.
+
+## v29 — 63 armes exclusives à la boutique, plus fortes que celles des coffres
+- Les armes de la boutique ne sont plus des Épées, Dagues, Haches et Lances comme dans les coffres : 63 armes nouvelles, 9 types qui n'existent nulle part ailleurs, 7 armes par type. Katana (rapide), Rapière (très rapide, longue portée), Cimeterre, Glaive, Masse d'armes, Marteau de guerre (lent, très puissant), Faux (grande portée), Hallebarde (portée maximale) et Trident. Chaque type a son délai, sa portée et sa puissance propres.
+- Chaque arme a son nom (par exemple Katana des Bambous, Rapière du Marquis d'Or, Faux de l'Éclipse, Trident du Grand Déluge, Hallebarde de l'Aube Éternelle) et sa couleur : acier, jade, givre, or, rubis, améthyste, soleil. Les deux dernières couleurs brillent. Les armes les plus hautes ajoutent du critique et de la vitesse.
+- Chaque type a son propre dessin, dans la main du héros et sur l'icône (aucun n'est une épée recolorée).
+- Plus fortes que tout ce qui tombe des coffres : la meilleure arme de coffre possible fait 68 dégâts (79 dégâts par seconde en comptant son type). Les 63 armes de la boutique font de 71 à 173 dégâts (de 85 à 173 par seconde) : la plus faible bat déjà la meilleure arme de coffre, dans les deux mesures. Vérifié par calcul sur les 63 armes et sur 25 000 tirages de coffres.
+- Les coffres ne changent pas : leur table de butin est intacte, vérifié sur 25 000 tirages (seuls Épée, Dague, Hache et Lance sortent, jamais une arme de la boutique).
+- Prix : de 1 700 à 20 900 pièces. La plus chère, la Lame du Premier et du Dernier (un Katana mythique, +128 dégâts, +12 % critique, +8 % vitesse), coûte 30 000 pièces et ne s'achète qu'après avoir terminé le jeu.
+- Place du marché : les 21 marchés x 3 places = exactement les 63 armes. Chacune apparaît dans un seul marché, jamais deux fois, avec 50-75 % du prix, et l'ordre est mélangé à chaque nouvelle timeline. Les armures, reliques et potions (39 objets) restent en vente dans la boutique de la timeline, mais ne sont plus proposées dans les marchés (il n'y a que 63 places).
+- « Équiper le meilleur » sait choisir parmi les nouveaux types d'armes.
+- Sauvegardes : au premier lancement, les marchés sont remélangés et leurs achats remis à zéro (la répartition a changé). Les armes déjà achetées restent dans l'inventaire.
+- Contrôle : combat essayé avec chacun des 9 types, 63 icônes et 9 dessins d'armes regardés, boutique et marché, 21 donjons complets, succès, ancienne sauvegarde. Pas essayé sur un vrai téléphone.
+
+## v28 — Boutique, place du marché, argent, et correction de 3 bugs (inventaire, zoom iPhone, musique iPhone)
+**Argent**
+- Les pièces (●) se gagnent : ennemi vaincu (3 + 1,5 par numéro de donjon), énigme résolue (40 + 12 par numéro de donjon), coffre ouvert (30 + 10 par numéro de donjon), boss vaincu (100 + 40 par numéro de donjon, à chaque victoire) et succès (50 en bronze, 150 en argent, 400 en or). Le total s'affiche en haut à gauche en jeu et dans l'en-tête de la timeline.
+- Mesure faite en simulation d'une partie complète (21 donjons, tous les ennemis, 42 énigmes, 63 coffres, 21 boss, sans aucun achat) : environ 33 000 pièces, dont 17 succès seulement. Ce chiffre n'a pas été vérifié en jouant à la main.
+- « Recommencer la timeline » garde l'argent et les succès ; le reste repart de zéro.
+
+**Boutique (timeline uniquement)**
+- Bouton « Boutique » dans l'en-tête de la timeline. Elle n'est pas accessible dans les donjons (ni par le menu pause, ni par l'inventaire).
+- 63 objets en vente, classés en 4 onglets : 24 armes (Épée, Dague, Hache, Lance x 6 raretés), 24 armures (Cotte, Plastron, Manteau, Harnais x 6 raretés), 12 reliques (Anneau, Amulette, Talisman, Pendentif x 3 raretés) et 3 potions (soin, 5 soins, élixir de vigueur).
+- Prix exorbitants : de 150 pièces (Commun) à environ 16 000 pièces (Mythique), 150 pour une potion de soin. Les puissances sont celles des coffres de la même rareté.
+- L'objet le plus cher, la Lame du Premier et du Dernier (+91 dégâts, 30 000 pièces), ne peut s'acheter qu'après avoir terminé le jeu (le bouton indique « Terminer le jeu » tant que ce n'est pas fait).
+- Un objet déjà possédé est marqué « Possédé » ; si on le jette, on peut le racheter.
+
+**La place du marché**
+- Une nouvelle salle (la 5e) s'ajoute avant le boss de chacun des 21 donjons. Le boss est maintenant en 6e salle (« Salle x/6 » en haut à gauche ; la salle du marché s'affiche « La place du marché »). Porte toujours ouverte, pas d'ennemis, un étal avec ses 3 objets exposés et un marchand.
+- On s'approche de l'étal et on touche E : une fenêtre propose 3 objets de la boutique à 50-75 % du prix (un pourcentage différent par objet, prix d'origine barré). Un seul exemplaire de chaque objet.
+- 21 marchés x 3 places = 63 : tout le catalogue de la boutique est réparti dans les marchés, aucun objet n'apparaît deux fois, et la répartition est mélangée avec une graine propre à la timeline : après « Recommencer la timeline », l'ordre est différent (par exemple, l'objet le plus cher se retrouve dans un autre donjon à chaque graine : vérifié sur 6 graines).
+- Anciennes sauvegardes : une progression qui était dans l'ancienne salle de boss reprend à la place du marché, juste avant le boss. Les coffres de boss déjà ouverts restent ouverts.
+- Le succès « Trésor complet » demandait 42 coffres alors qu'il y en a 63 (3 par donjon) : il est corrigé (63).
+
+**Bugs corrigés**
+1. Inventaire (message rouge « Cannot read properties of undefined (reading 'cat') » qui restait affiché) : cause = un attribut non protégé sur les emplacements vides du haut de l'inventaire ; cliquer sur un emplacement vide (par exemple la 2e relique quand une seule est équipée) faisait planter l'inventaire. Corrigé, avec des protections si un objet est introuvable. Le bandeau rouge ne bloque plus les touches et disparaît tout seul après 5 secondes.
+2. Zoom de l'écran en tapant vite sur Frappe (iPhone) : cause = le zoom par double appui d'iOS, qui ignore l'interdiction de zoomer de la page. Corrigé : les doubles appuis rapides sur les commandes sont annulés, le pincement et les gestes de zoom sont bloqués, la page est verrouillée à l'échelle 1, et si un zoom arrive quand même, il est remis à 1 automatiquement.
+3. Musique inaudible (iPhone) : cause probable = iOS ne débloque le son qu'au relâchement du doigt (touchend / clic) et jamais à l'appui seul (pointerdown), seul événement utilisé jusqu'ici ; en plus l'état « interrupted » d'iOS n'était pas géré et la v25.1 coupait le son quand la fenêtre perdait le focus. Corrigé : déblocage du son à chaque relâchement ou clic, déclaration de la session audio en lecture (contourne le mode silencieux sur iOS récent), reprise de tous les états non actifs, et la coupure sur perte de focus est retirée (la coupure en changeant d'appli ou d'onglet reste).
+
+**Contrôles**
+- Les 21 donjons se jouent en entier avec la nouvelle salle (ennemis, énigmes, coffres, marché, boss, coffre du boss), 63 coffres et 42 énigmes comptés, aucune erreur ; cinématiques de boss toujours toutes différentes ; ancienne sauvegarde chargée ; recommencer la timeline donne une nouvelle graine.
+- Le bug d'inventaire a été reproduit sur l'ancienne version (même message d'erreur que sur ta capture) puis vérifié corrigé.
+- Zoom et son : vérifiés par simulation dans un navigateur de bureau (événements annulés, déblocage au touchend). Je n'ai pas d'iPhone : ces deux corrections sont à confirmer sur ton téléphone.
+
 ## v27 — Les succès
 - 34 succès, rangés en 7 catégories : Progression (6), Combat (7), Boss (5), Exploration (4), Énigmes (4), Héros (5) et Équipement (3). Trois niveaux de médaille (bronze, argent, or).
 - Exemples : Premier pas (terminer un donjon), Voyageur du temps (5 donjons), Maître du Fil (les 20 donjons), La Fin du Temps (boss final), Légion à toi seul (1000 ennemis), Plus personne debout (les 21 boss), Intouchable (vaincre un boss sans avoir été touché dans sa salle), Trésor complet (les 42 coffres), Maître des énigmes (les 42 énigmes), Légende (niveau 20), Bien équipé (utiliser « Équiper le meilleur »), Éclat suprême (porter un objet de la plus haute rareté).

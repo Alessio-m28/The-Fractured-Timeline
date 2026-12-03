@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,maximum-scale=1,minimum-scale=1">
 <title>The Fractured Timeline</title><style>@@CSS@@</style></head><body>
 <div id="app"><canvas id="c"></canvas><div id="shaderFX" aria-hidden="true"></div>
 <div id="ctl" hidden><div id="jz"></div><div id="hud"><div class="hb"><i id="hpb"></i></div><div class="hb"><i id="enb"></i></div><small id="hl"></small><div class="hb" id="bw"><i id="bb"></i></div><small id="bn"></small></div><div id="joy"><i id="knob"></i></div>
 <div id="btns"><button id="bH">Boule</button><button id="bA">Frappe</button><button id="bD">Esquive</button><button id="bE">E</button></div>
-<button id="bQ">Soin x0</button><button id="bP">II</button></div>
+<button id="bQ">Soin x0</button><button id="bP">☰</button></div>
 <div id="tl"></div><div id="dlg" hidden></div></div>
-<noscript>Active JavaScript pour jouer.</noscript><script>window.onerror=function(m,s,l){var d=document.createElement('pre');d.style.cssText='position:fixed;z-index:9;top:0;left:0;right:0;background:#600;color:#fff;padding:8px;font-size:12px;white-space:pre-wrap';d.textContent='Erreur: '+m+' (ligne '+l+')';document.body.appendChild(d)};</script>
+<noscript>Active JavaScript pour jouer.</noscript><script>window.onerror=function(m,s,l){var d=document.createElement('pre');var x=document.getElementById('errb');if(x)x.remove();d.id='errb';d.style.cssText='position:fixed;z-index:9;top:0;left:0;right:0;background:#600d;color:#fff;padding:6px 8px;font-size:11px;white-space:pre-wrap;pointer-events:none;max-height:3.2em;overflow:hidden';d.textContent='Erreur: '+m+' (ligne '+l+')';document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},5000)};</script>

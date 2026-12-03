@@ -30,3 +30,10 @@ v25 : bouton « Équiper le meilleur » dans l'inventaire, cinématiques d'arriv
 v25.1 : le son s'arrête quand on sort du jeu et reprend au retour.
 v26 : image plus nette et halo lumineux (postfx.js), nouvelle disposition des commandes tactiles.
 v27 : 34 succès (bouton « Succès » dans la timeline et le menu pause, bannière à chaque déblocage, nouveau fichier succes.js).
+v28 : boutique dans la timeline (63 objets, prix élevés), nouvelle salle « La place du marché » avant chaque boss (3 objets à 50-75 %), argent gagné en jouant, correction de l'inventaire, du zoom et de la musique sur iPhone (nouveau fichier shop.js). Chaque donjon compte maintenant 6 salles : le boss est en salle 6.
+v29 : 63 armes exclusives à la boutique et aux marchés (nouveau fichier weapons.js), plus fortes que toutes les armes de coffre ; les coffres ne changent pas.
+v30 : réductions du marché de 50 à 75 %, menu burger ☰ (timeline et en jeu), bouton Réglages réparé.
+v31 : un objet gratuit (au hasard) par timeline parmi les 63 places des marchés.
+v32 : réductions du marché de 50 à 90 %.
+v33 : confirmation d'achat, boutons de combat plus grands et espacés, réductions du marché de 75 à moins de 90 %.
+v34 : le héros inflige 5 fois moins de dégâts aux boss ; la boule fait le quart des dégâts de l'épée (réglages BOSS_TAKE et ORB_RATIO au début de game.js).
