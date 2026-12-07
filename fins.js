@@ -1,7 +1,7 @@
-/* v74 : les dix fins alternatives de TFT.
+/* v73 : les dix fins alternatives de TFT.
    Chaque fin possède sa propre cinématique (caméra, décor, texte, sons) jouée par le moteur existant `cine3d.js`
-   via le type « fin » (c.k='fin', c.fi = numéro de la fin). Aucun moteur séparé : mêmes primitives 3D, même boucle,
-   même `mkCin`, mêmes transitions. La sauvegarde garde les fins découvertes dans S.fin (et leur ordre dans S.finOrd). */
+   via le type « fin » (c.k='fin', c.fi = numéro de la fin, c.fd = sa définition). Aucun moteur séparé : mêmes
+   primitives 3D, même boucle, même `mkCin`, mêmes transitions. La sauvegarde garde les fins découvertes dans S.fin. */
 
 const FEND=[
 
@@ -13,7 +13,7 @@ const FEND=[
  cond:()=>S.done.filter(x=>x<20).length>=2,
  sky:[[6,12,14],[16,44,38]],fog:[10,30,28],fd:.03,
  cam:(t,T)=>{const u=t/T,a=u*6.283,r=18-3*Math.sin(u*3.1416),y=3.6+2.8*Math.sin(u*3.1416);return{p:[Math.sin(a)*r,y,Math.cos(a)*r],t:[0,3,-1],fov:56}},
- scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[6,12,14],[16,44,38]];E.fog=[10,30,28];E.fd=.03;
+ scene:(c)=>{const t=c.t,E=c.E;E.sky=[[6,12,14],[16,44,38]];E.fog=[10,30,28];E.fd=.03;
   const cyc=t<9.5?1:t<15.5?0:2, u=cyc==1?cp((t-.8)/4.5,0,1):cyc==0?1-cp((t-9.8)/4.6,0,1):cp((t-15.8)/3,0,1);
   for(let i=0;i<26;i++){const a=i/26*6.283+t*.06,rr=4.2+(i%5)*.9,h=(2+(i%7))*u,
     x=Math.cos(a)*rr,z=-1+Math.sin(a)*rr;
@@ -24,7 +24,7 @@ const FEND=[
    box3(cx,5.1,cz,.5,.5,.5,rgb(col),1)}
   RG(0,-1,(t%3.6)*7,.5,[120,230,180],.35);
   if(cyc==1&&t>6.4)for(let i=0;i<10;i++)GL('#d8fff0',Math.sin(i*2.4)*5,3+Math.sin(t*1.4+i)*.4,-1+Math.cos(i*2.4)*5,.7,.5*(1-sm((t-6.4)/2)))},
- hero:(t)=>({p:[0,1.6,0],s:t>15?'idle':'idle'}),ry:Math.PI,
+ hero:()=>({p:[0,1.6,0],s:'idle'}),ry:Math.PI,
  lines:[[1.2,5,'Le Fil se stabilise. Les fractures se referment, une à une.'],
   [5.4,9.4,'Les donjons se relèvent. Les Veilleurs reprennent leur veille.'],
   [9.8,13.6,'Puis la lumière reflue. Les pierres se défont. Le monde se défait.'],
@@ -96,14 +96,14 @@ const FEND=[
   const u=cp((t-1)/6,0,1);
   for(let k=0;k<4;k++){const q=t-1.4-k*.6;if(q>0&&q<3)RG(0,0,q*8,.8,[190,230,255],.5)}
   if(t>6.6){const d=sm((t-6.6)/5.4);
-   for(let i=0;i<46;i++){const a=i*2.399,rr=1+((i*3)%9)*.5,h=((i*7)%20)*.45;
-    GL(i%4?'#ffffff':'#bfe8ff',Math.cos(a)*rr,h*d,Math.sin(a)*rr,1.2,.9*(1-d*.3))}
-   bb(glow('#ffffff'),[0,3.4,0],26*d,26*d,.4*d,1)}
+   for(let i=0;i<26;i++){const a=i*2.399,rr=1.4+((i*3)%9)*.78,h=1.2+((i*7)%20)*.55;
+    GL(i%4?'#ffffff':'#bfe8ff',Math.cos(a)*rr,h*d,Math.sin(a)*rr,1.1,.5*(1-d*.3))}
+   bb(glow('#ffffff'),[0,4.4,0],9*d,9*d,.15*d,1)}
   if(t>10.4){const s=sm((t-10.4)/4);
    for(let i=0;i<21;i++){const a=i/21*6.283,rr=16+((i*5)%4)*2,col=DUN[i][2]=='#000000'?'#ffffff':DUN[i][2];
     GL(col,Math.cos(a)*rr,9+Math.sin(i*1.3)*3*s,Math.sin(a)*rr,1.6*s+.01,.95);
     box3(Math.cos(a)*rr,9+Math.sin(i*1.3)*3*s,Math.sin(a)*rr,.3*s,.3*s,.3*s,rgb(col),1)}}},
- hero:(t)=>({p:[0,1.6,lp(6,0,sm((t-1)/6))],s:t<6.4?'run':t<7?'idle':'idle'}),
+ hero:(t)=>({p:[0,1.6,lp(6,0,sm((t-1)/6))],s:t<6.4?'run':'idle'}),
  lines:[[1.2,5,'Il n\'y a qu\'une chose que le Fil n\'a jamais su faire : rendre ce qu\'on lui a pris.'],
   [5.4,9.4,'Alors tu le lui rends. Ta vie contre la sienne. Ton instant contre tous les autres.'],
   [9.8,13.6,'Les Veilleurs se redressent. Le monde se souvient de toi, même s\'il ne saura jamais ton nom.'],
@@ -113,12 +113,12 @@ const FEND=[
 /* 4 · Le Monde Perdu — échec, ruines qui dérivent */
 {id:4,t:'Le Monde Perdu',c:'#e8c880',T:19,w:1,
  d:'Tu échoues à sauver la timeline : le monde est détruit, mais certains fragments de réalité subsistent dans le vide.',
- hint:'Il faut avoir beaucoup marché pour voir ce qui reste quand tout est tombé.',
+ hint:'Il faut avoir beaucoup marché, et survivre de justesse, pour voir ce qui reste quand tout est tombé.',
  fin:'Les ruines dérivent. Quelque part, quelqu\'un finira par les trouver.',
- cond:()=>S.done.filter(x=>x<20).length>=8&&(S.ch||[]).length<=14,
+ cond:(G)=>S.done.filter(x=>x<20).length>=8&&!!(G&&G.p&&G.p.hp<=maxHp()*.12),
  sky:[[4,4,8],[28,22,16]],fog:[22,18,12],fd:.03,
  cam:(t,T)=>{const u=sm(t/T);return{p:[lp(-13,13,u),lp(5,2.6,u),lp(15,17,u)],t:[0,lp(4.6,3.2,u),-4],fov:56}},
- scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[4,4,8],[28,22,16]];E.fog=[22,18,12];E.fd=.03;
+ scene:(c)=>{const t=c.t,E=c.E;E.sky=[[4,4,8],[28,22,16]];E.fog=[22,18,12];E.fd=.03;
   const col=[88,72,50];
   for(let i=0;i<22;i++){const a=i*2.399,rr=4+((i*7)%9)*1.6,h=((i*5)%7)*.9-1,
    x=Math.cos(a)*rr,z=-4+Math.sin(a)*rr*.8,y=Math.sin(t*.2+i)*.4+h;
@@ -133,7 +133,7 @@ const FEND=[
     box3(x,0,-11.5,1.2,Math.max(.2,4-q*4),1.2,[70,56,40],.05);
     GL('#c89050',x,4-q*4,-11.5,.6,.4*(1-q))}}
   for(let i=0;i<24;i++)GL('#6a5a42',Math.sin(i*2.4)*12,1+((i*7)%9)*.8,-4+Math.cos(i*2.4)*9,.5,.35)},
- hero:(t)=>({p:[2.4,1.6+Math.sin(t*.6)*.2,-6],s:t<12?'idle':'idle'}),
+ hero:(t)=>({p:[2.4,1.6+Math.sin(t*.6)*.2,-6],s:'idle'}),
  lines:[[1.2,5,'Tu as échoué. Pas par faiblesse : par manque de temps.'],
   [5.4,9.4,'Le monde se défait, mais il ne s\'efface pas tout à fait. Des morceaux restent.'],
   [9.8,13.6,'Une tour. Un jardin. Le visage d\'un Veilleur, figé dans un éclat.'],
@@ -202,7 +202,7 @@ const FEND=[
  cond:()=>((S.ex&&S.ex.frag)||[]).length>=8,
  sky:[[2,6,20],[10,34,70]],fog:[8,20,44],fd:.02,
  cam:(t,T)=>{const u=t/T,a=u*6.283,r=12.5;return{p:[Math.sin(a)*r,lp(3.4,6.6,sm(u)),Math.cos(a)*r],t:[0,3.4,0],fov:52}},
- scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[2,6,20],[10,34,70]];E.fog=[8,20,44];E.fd=.02;
+ scene:(c)=>{const t=c.t,E=c.E;E.sky=[[2,6,20],[10,34,70]];E.fog=[8,20,44];E.fd=.02;
   const stop=sm((t-11)/5);
   for(let i=0;i<44;i++){const a=i*2.399+t*(.22*(1-stop)),rr=5+((i*7)%9)*.9,h=1.4+((i*5)%11)*.62,
    col=DUN[i%21][2]=='#000000'?'#ffffff':DUN[i%21][2];
@@ -211,7 +211,7 @@ const FEND=[
   if(stop>.2){for(let i=0;i<21;i++){const a=i/21*6.283,rr=8.6;
    GL(DUN[i][2]=='#000000'?'#ffffff':DUN[i][2],Math.cos(a)*rr,3.4+Math.sin(i*1.3)*1.6,Math.sin(a)*rr,1.4,.5*stop)}}
   RG(0,0,3.4,.5,[160,220,255],.5)},
- hero:(t)=>({p:[0,1.6+sm((t-2)/3)*1.4,0],s:t>10?'victory':t>2?'idle':'idle'}),
+ hero:(t)=>({p:[0,1.6+sm((t-2)/3)*1.4,0],s:t>10?'victory':'idle'}),
  lines:[[1.2,5,'Les timelines ne meurent pas : elles se détachent. Des éclats sans monde, sans témoin.'],
   [5.4,9.4,'Quelqu\'un doit rester entre elles. Pas pour les réparer — pour les empêcher de se perdre.'],
   [9.8,13.6,'Tu prends la place. Le Fil te donne un visage de lumière et une éternité de silence.'],
@@ -226,7 +226,7 @@ const FEND=[
  cond:()=>(S.clr||0)>=2||(S.clrp||0)>=1,
  sky:[[24,4,30],[90,30,110]],fog:[50,16,64],fd:.03,
  cam:(t,T)=>{const u=sm(t/T);return{p:[0,lp(6,-7,u),lp(16,18,u)],t:[0,lp(0,-3,u),0],fov:lp(54,62,u)}},
- scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[24,4,30],[90,30,110]];E.fog=[50,16,64];E.fd=.03;
+ scene:(c)=>{const t=c.t,E=c.E;E.sky=[[24,4,30],[90,30,110]];E.fog=[50,16,64];E.fd=.03;
   for(let i=0;i<7;i++){const x=(i-3)*4.6;
    const h1=4+((i*3)%5)*1.6,h2=3+((i*5)%4)*1.4;
    box3(x,0,-8,2.2,h1,2.2,[96,52,116],.1);
@@ -252,7 +252,7 @@ const FEND=[
  cond:()=>S.done.filter(x=>x<20).length>=20,
  sky:[[2,3,10],[16,22,44]],fog:[8,12,28],fd:.02,
  cam:(t,T)=>{const u=sm(t/T);return{p:[Math.sin(u*1.2)*.6,lp(2.6,3.6,u),lp(18,6,u)],t:[0,lp(2.8,2.2,u),lp(-8,-34,u)],fov:lp(58,48,u)}},
- scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[2,3,10],[16,22,44]];E.fog=[8,12,28];E.fd=.02;
+ scene:(c)=>{const t=c.t,E=c.E;E.sky=[[2,3,10],[16,22,44]];E.fog=[8,12,28];E.fd=.02;
   for(let k=0;k<46;k++){const z=16-k*.72,x=Math.sin(k*.42+t*.35)*1.9,y=2.9+Math.cos(k*.33+t*.3)*.7;
    box3(x,y,z,.34,.34,.34,k%4?[200,225,255]:[255,242,200],1);
    if(k%3==0)GL('#d8e8ff',x,y,z,1.5,.45)}
@@ -299,15 +299,17 @@ const FinS={
   /* enregistre une fin (une seule fois) et renvoie vrai si c'est une découverte */
   record(i){
     if(!S.fin)S.fin={};
-    if(!S.finOrd)S.finOrd=[];
     S.finStreak=0;
     if(S.fin[i]){Save.write(S);return false}
-    S.fin[i]=1;S.finOrd.push(i);Save.write(S);return true;
+    S.fin[i]=1;Save.write(S);return true;
   },
+  /* démarre la cinématique d'une fin sur le moteur existant : la définition est
+     passée au moteur (c.fd) pour qu'il n'ait pas à connaître ce module. */
   open(i,d,rp){
     const F=FEND[i];
     G.cin=mkCin('fin',d);
-    G.cin.fi=i;G.cin.T=F.T;G.cin.rp=rp?1:0;
+    G.cin.fi=i;G.cin.fd=F;G.cin.T=F.T;G.cin.rp=rp?1:0;
+    G.cin.fdc=Math.min(FEND.length,this.n()+(this.has(i)?0:1))+' / '+FEND.length+' FINS DÉCOUVERTES';
     G.paused=true;
   },
   /* appelée par cine3d quand la cinématique de fin se termine */
@@ -353,9 +355,10 @@ const FinS={
   },
   /* revoir une cinématique depuis la galerie (le moteur existant fait tout) */
   replay(i){
+    if(!FEND[i])return;
+    if(G&&!confirm('Revoir cette fin quittera la partie en cours. Continuer ?'))return;
     const d=$('#dlg');d.hidden=true;d.onclick=null;
-    $('#tl').hidden=true;$('#ctl').hidden=false;
-    enter(20,'replay');
+    if(!G){$('#tl').hidden=true;$('#ctl').hidden=false;enter(20)}
     this.open(i,20,1);
   },
   /* miniature propre à chaque fin (200×120), générée une fois puis gardée */

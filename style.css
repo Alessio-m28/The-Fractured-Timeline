@@ -287,7 +287,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:24px;border-radius:3px;bac
 .exrow button[disabled]{opacity:.45}
 .exch{display:flex;gap:10px;margin:12px 0 6px}
 .exch button{flex:1;min-height:46px}
-/* v74 : galerie des fins + écran de conclusion */
+/* v73 : galerie des fins + écran de conclusion */
 .box.fg{border-color:#8a7ac0;max-width:440px}
 .box .fgn{font-size:14px;opacity:.95;margin-bottom:6px}
 .box .fgn small{display:block;opacity:.7;font-size:12px;margin-top:4px}

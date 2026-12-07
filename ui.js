@@ -7,7 +7,7 @@ const UI={say(lines,cb){const d=$('#dlg');let k=0;d.hidden=false;const sh=()=>d.
   $('#ep').onclick=e=>{e.stopPropagation();if(confirm('Commencer la Timeline + (10 fois plus dure, ordre des donjons aléatoire) ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(1)};
   $('#ex').onclick=e=>{e.stopPropagation();d.hidden=true};const eu=$('#eu');if(eu)eu.onclick=e=>{e.stopPropagation();if(confirm('Revenir à l\'état d\'avant le code secret (donjons, argent, succès) ?'))undoCode()}}};
 /* v35 : nouvelle timeline (plus=0 normale, plus=1 Timeline +). L'argent, les succès et les réglages sont conservés. */
-function newTL(plus){const m=S.music,f=S.sfx,ac=S.ach,sx=S.stats,gd=S.gold,cr=S.clr||0,cq=S.clrp||0;quit();S=Save.reset();S.music=m;S.sfx=f;S.ach=ac||{};S.stats=sx||{};S.gold=gd||0;S.clr=cr;S.clrp=cq;
+function newTL(plus){const m=S.music,f=S.sfx,ac=S.ach,sx=S.stats,gd=S.gold,cr=S.clr||0,cq=S.clrp||0,fn=S.fin||{},fs=S.finStreak||0;quit();S=Save.reset();S.music=m;S.sfx=f;S.ach=ac||{};S.stats=sx||{};S.gold=gd||0;S.clr=cr;S.clrp=cq;S.fin=fn;S.finStreak=fs;
  if(plus){const r=rng(S.seed*13+5),a=[...Array(20).keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}S.tp=1;S.ord=a}
  Save.write(S);const d=$('#dlg');d.hidden=true;d.onclick=null;$('#tl').hidden=true;$('#ctl').hidden=false;enter(20,plus?'resetp':'reset')}
 function st(i){if(S.done.includes(i))return'done';if(i==20)return S.done.filter(x=>x<20).length>=20?'ok':'lock';const p=pos(i)>>1;if(p==0||(S.done.includes(od(p*2-2))&&S.done.includes(od(p*2-1))))return S.cur===i?'cur':'ok';return'lock'}

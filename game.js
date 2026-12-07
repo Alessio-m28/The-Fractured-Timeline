@@ -294,8 +294,15 @@ function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slo
  if(G.r<5&&open&&p.y<46&&Math.abs(p.x-200)<34)startRoom(G.r+1);
  if(G.rf&&G.rf.length>160)G.rf.splice(0,G.rf.length-160);if(G.dn.length>24)G.dn.splice(0,G.dn.length-24);if(o.b.length>260)o.b.splice(0,o.b.length-260);
  for(const k in inp)inp[k]=0}
-function finish(){const d=G.d;if(d==20&&!S.done.includes(20)){S.clr=(S.clr||0)+1;if(S.tp)S.clrp=(S.clrp||0)+1}if(S.cp)delete S.cp[d];if(S.bp)delete S.bp[d];if(!S.done.includes(d)){S.done.push(d);gain(40+d*15);AC.chk()}
- S.cur=-1;const fi=FinS.pick(d,G);if(fi>=0){Save.write(S);G.paused=true;G.cin=mkCin('fin',d);G.cin.fi=fi;G.cin.T=FEND[fi].T}else{if(d===20||(d&1))S.finStreak=(S.finStreak||0)+1;Save.write(S);G.paused=true;G.cin=mkCin(d==20?(S.tp?'end2':'end'):'out',d)}G.cin.it=G.item}
+/* Fin d'un donjon. Une fin alternative peut être tirée ici (jamais ailleurs) ; au boss final,
+   elle ne consomme pas le nœud : la fin principale reste jouable juste après. */
+function finish(){const d=G.d;if(S.cp)delete S.cp[d];if(S.bp)delete S.bp[d];S.cur=-1;
+ const fi=FinS.pick(d,G);
+ if(fi>=0&&d==20){Save.write(S);FinS.open(fi,d);G.cin.it=G.item;return}
+ if(d==20&&!S.done.includes(20)){S.clr=(S.clr||0)+1;if(S.tp)S.clrp=(S.clrp||0)+1}
+ if(!S.done.includes(d)){S.done.push(d);gain(40+d*15);AC.chk()}
+ if(fi>=0){Save.write(S);FinS.open(fi,d);G.cin.it=G.item}
+ else{if(d===20||(d&1))S.finStreak=(S.finStreak||0)+1;Save.write(S);G.paused=true;G.cin=mkCin(d==20?(S.tp?'end2':'end'):'out',d);G.cin.it=G.item}}
 function aimAt(cx,cy,heavy){const r=C.getBoundingClientRect(),s=Math.min(r.width/SW,r.height/SH),sx=(cx-r.left-(r.width-SW*s)/2)/s,sy=(cy-r.top-(r.height-SH*s)/2)/s;inp.tx=sy;inp.ty=SW-sx;if(heavy)inp.h=1;else inp.a=1}
 function up(x,y,f){X.save();X.translate(x,y);X.rotate(-Math.PI/2);f();X.restore()}
 function dsp(im,x,y,w,h,f){X.save();X.translate(x,y);X.rotate(-Math.PI/2);if(f)X.scale(-1,1);X.drawImage(im,-w/2,-h/2,w,h);X.restore()}
