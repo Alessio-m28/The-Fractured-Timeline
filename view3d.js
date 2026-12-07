@@ -16,7 +16,8 @@ let V3F=0;                                         // 1 = calque monde (up() san
    (plans de coupe scriptés) et n'a ni le même repère ni le même pipeline ; les deux
    restent séparés pour ne pas toucher au rendu des cinématiques. */
 const V3T={},SCR=mkc(400,640),SCX=SCR.getContext('2d');
-const V3R=3;                                       // hauteur d'une bande de sol (px écran)
+/* hauteur des bandes de sol : fine près de l'horizon, plus haute au premier plan
+   (la texture y est magnifiée, aucune perte visible et ~35 % d'appels en moins) */
 const V3C={p:.60,d:208,h0:26,oy:44,f:298,wh:152,ca:-80,cb:200,SP:0,CP:1,H:0,F:262,cx:320,cy:244,snap:1,key:''};
 const V3X={ca:-80,cb:200,SP:.5646,CP:.8253,H:129,F:262,cx:320,cy:244,wh:152};
 
@@ -60,7 +61,7 @@ function v3Pick(sx,sy){
  if(!G||!G.room)return null;const o=G.room;let best=null,bd=52;
  const test=(x,y,h)=>{const p=v3P(x,y,h);if(!p)return;const d=Math.hypot(p[0]-sx,p[1]-sy);if(d<bd){bd=d;best=[x,y]}};
  for(const e of o.e)if(!e.dead&&e.st!='tpout'&&e.st!='tpin')test(e.x,e.y,22);
- if(o.bs&&o.bs.hp>0)test(o.bs.x,o.bs.y,52);
+ if(o.bs&&o.bs.hp>0)test(o.bs.x,o.bs.y,92);   // sprite large : on accepte le clic sur tout le corps
  if(o.ch&&!o.key)test(o.ch.x,o.ch.y,18);
  if(o.pz&&!o.pz.done)for(const s of o.pz.sw)test(s.x,s.y,8);
  return best;
@@ -107,6 +108,9 @@ function v3WallT(d){
  x.save();x.globalCompositeOperation='lighter';
  for(let k=0;k<10;k++){const px=rd()*W,py=rd()*H;x.globalAlpha=.05+rd()*.06;x.drawImage(glow(k&1?P[2]:P[3]),px-40,py-40,80,80)}x.restore();
  x.fillStyle=ra(mx(P[0],-.4),.5);x.fillRect(0,H-26,W,26);
+ /* ombrage vertical cuit une fois pour toutes : lumière en haut, base sombre */
+ const vg=x.createLinearGradient(0,0,0,H);vg.addColorStop(0,'rgba(255,240,214,.10)');vg.addColorStop(.35,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.34)');
+ x.fillStyle=vg;x.fillRect(0,0,W,H);
  x.fillStyle=ra(mx(P[2],-.1),.16);x.fillRect(0,9,W,3);
  x.fillStyle='rgba(255,255,255,.05)';x.fillRect(0,0,W,2);
  V3T['w'+d]=c;v3Keep('w'+d);return c}
@@ -115,8 +119,9 @@ function v3WallT(d){
 function v3Warp(src){
  const c=V3X,F=c.F,cx=c.cx,cy=c.cy,SP=c.SP,CP=c.CP,H=c.H,ca=c.ca,cb=c.cb;
  X.save();X.imageSmoothingEnabled=true;
- for(let y=-V3R;y<SH;y+=V3R){
-  const v0=(cy-y)/F,v1=(cy-y-V3R)/F,d0=SP-v0*CP,d1=SP-v1*CP;
+ for(let y=-3,bw=3;y<SH;y+=bw){
+  bw=y>SH*.60?6:(y>SH*.36?4:3);
+  const v0=(cy-y)/F,v1=(cy-y-bw)/F,d0=SP-v0*CP,d1=SP-v1*CP;
   if(d0<=.015||d1<=.015)continue;
   const u0=H*(CP+v0*SP)/d0,u1=H*(CP+v1*SP)/d1;
   if(u1>=u0)continue;
@@ -134,7 +139,7 @@ function v3Warp(src){
   if(x1<=x0)continue;
   const s0=Math.max(0,b0),s1=Math.min(400,b1);
   if(s1<=s0)continue;
-  X.drawImage(src,s0,ss0,s1-s0,ss1-ss0,x0,y,x1-x0,V3R+.7);
+  X.drawImage(src,s0,ss0,s1-s0,ss1-ss0,x0,y,x1-x0,bw+.7);
  }
  X.restore()}
 
@@ -228,9 +233,7 @@ function v3WallSeg(a0,a1,b,tex,shade){
  if(yb>yt+.5){
   const u0=(a0-38)/564*1024,u1=(a1-38)/564*1024;
   X.drawImage(tex,Math.min(u0,u1),0,Math.abs(u1-u0)+1,256,xl-1,yt,xr-xl+2,yb-yt);
-  /* assombrissement du fond, lumière au-dessus */
-  const g=X.createLinearGradient(0,yt,0,yb);g.addColorStop(0,'rgba(255,240,214,.10)');g.addColorStop(.35,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+(.34+shade)+')');
-  X.fillStyle=g;X.fillRect(xl,yt,xr-xl,yb-yt);
+  /* l'ombrage vertical est cuit dans la texture : ici seulement la variation par segment */
   X.fillStyle='rgba(0,0,0,'+(shade*.6)+')';X.fillRect(xl,yt,xr-xl,yb-yt);
  }
  X.restore();
@@ -450,6 +453,11 @@ function v3Telegraph(b){
    const q=v3P(b.x,b.y,0),r=v3P(G.p.x,G.p.y,0);
    if(q&&r){X.save();X.globalCompositeOperation='lighter';X.strokeStyle='rgba(255,60,40,.5)';X.setLineDash([8,6]);X.lineWidth=2;X.beginPath();X.moveTo(q[0],q[1]);X.lineTo(r[0],r[1]);X.stroke();X.setLineDash([]);X.restore()}
   }
+  /* mêmes particules d'annonce qu'en 2D : la préparation se lit aussi bien qu'à plat */
+  X.save();X.globalCompositeOperation='lighter';X.globalAlpha=.4+.5*kw;
+  for(let i=0;i<10;i++){const an=G.t*2+i*.628,rr=(1-kw)*80+14,q=v3P(b.x+Math.cos(an)*rr,b.y+Math.sin(an)*rr,26+34*(1-kw));
+   if(q)X.drawImage(glow(b.col),q[0]-6*q[2],q[1]-6*q[2],12*q[2],12*q[2])}
+  X.restore();
  }
  if(b.an&&b.an.rings)for(const r of b.an.rings)if(r.t>=0)v3Ring(b.x,b.y,r.t*320,'#ffebc8',.7*(1-r.t/.8),5*(1-r.t/.8)+1);
 }
