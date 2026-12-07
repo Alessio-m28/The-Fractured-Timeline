@@ -34,7 +34,7 @@ function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;d.onc
  const rp=$('#rp');if(rp)rp.onclick=()=>{if(confirm('Commencer la Timeline + (10 fois plus dure, ordre des donjons aléatoire) ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(1)};
  if(inGame)$('#rq').onclick=()=>{quit();d.hidden=true;showTL()}}
 const pd=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();A.init();f()});
-pd('#bA',()=>{inp.tx=null;inp.a=1});pd('#bH',()=>{inp.tx=null;inp.h=1});pd('#bD',()=>inp.dash=1);pd('#bE',()=>inp.use=1);pd('#bP',()=>panel(true));pd('#bQ',()=>inp.q=1);
+pd('#bA',()=>{inp.tx=null;inp.a=1});pd('#bH',()=>{inp.tx=null;inp.h=1});pd('#bD',()=>inp.dash=1);pd('#bE',()=>inp.use=1);pd('#bP',()=>panel(true));pd('#bQ',()=>inp.q=1);pd('#bX',()=>inp.sk=1);
 /* v26 : joystick fixe en bas à gauche, mais qui vient se placer sous le doigt quand on appuie n'importe où sur la moitié gauche de l'écran */
 const jy=$('#joy'),kn=$('#knob'),jz=$('#jz');let jid=null,jcx=0,jcy=0,jh=60;
 const jm=e=>{let dx=e.clientX-jcx,dy=e.clientY-jcy;const l=Math.hypot(dx,dy),m=jh*.8;if(l>m){dx=dx/l*m;dy=dy/l*m}joy.x=dx/m;joy.y=dy/m;kn.style.transform='translate('+dx+'px,'+dy+'px)'};
@@ -47,7 +47,7 @@ jz.addEventListener('pointerdown',e=>{if(jid!=null)return;A.init();jid=e.pointer
 jz.addEventListener('pointermove',e=>{if(e.pointerId==jid)jm(e)});
 const ju=e=>{if(e.pointerId==jid){jid=null;joy.x=joy.y=0;jhome()}};jz.addEventListener('pointerup',ju);jz.addEventListener('pointercancel',ju);
 C.addEventListener('pointerdown',e=>{A.init();if(G&&G.cin){if(G.cin.k!='kill'&&G.cin.k!='bkill')G.cin.sk=1;return}if(G&&!G.paused)aimAt(e.clientX,e.clientY,e.button==2)});C.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(k==' '||k=='q'){inp.dash=1;e.preventDefault();if(!e.repeat)setMode('pc')}if(k=='w'||k=='a'||k=='s'||k=='d'||k.startsWith('arrow'))setMode('pc');if(k=='e')inp.use=1;if(k=='h')inp.q=1;if(k=='i'&&G)openInv();if(k=='f'){inp.tx=null;inp.h=1}if(k=='escape'&&G)panel(true)});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(k==' '||k=='q'){inp.dash=1;e.preventDefault();if(!e.repeat)setMode('pc')}if(k=='w'||k=='a'||k=='s'||k=='d'||k.startsWith('arrow'))setMode('pc');if(k=='e')inp.use=1;if(k=='x')inp.sk=1;if(k=='h')inp.q=1;if(k=='i'&&G)openInv();if(k=='f'){inp.tx=null;inp.h=1}if(k=='escape'&&G)panel(true)});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 /* v25 : détection de l'appareil — PC = clavier + souris, téléphone/tablette = joystick + boutons */
 function setMode(m){const h=document.documentElement;if(h.classList.contains(m))return;h.classList.remove('pc','touch');h.classList.add(m);if(m=='pc'){joy.x=joy.y=0}}

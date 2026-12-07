@@ -18,6 +18,7 @@ function motif(x,tm,rd){const r=a=>a+rd()*10;x.beginPath();if(tm=='forest'){for(
 function ico(it){const key='i'+(it.ik||it.id)+(it.cat=='c'?it.k:'');if(IC[key])return IC[key];const rd=rng(((it.ik||it.id)||1)*131+it.r*17+7),d=it.d==null?(it.id||0)%21:it.d,dc=DUN[d][2]=='#000000'?'#6a4aa0':DUN[d][2],c=mkc(64,64),x=c.getContext('2d'),col=RC[it.r],ac=mx(dc,.35),tm=TH[d],ol='#14091c';
  let g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,ra(col,.5));g.addColorStop(1,ra(col,0));x.fillStyle=g;x.fillRect(0,0,64,64);x.save();x.strokeStyle=ra(mx(dc,.5),.4);x.lineWidth=1.6;x.lineCap='round';motif(x,tm,rd);x.restore();
  x.lineCap='round';x.lineJoin='round';x.strokeStyle=ol;x.lineWidth=2;const mt=x.createLinearGradient(14,10,50,54);mt.addColorStop(0,'#fff');mt.addColorStop(1,mx(rd()<.5?col:dc,-.25));x.fillStyle=mt;const gem=(px,py,rr)=>{x.save();x.fillStyle=ac;x.shadowColor=ac;x.shadowBlur=6;blob(x,px,py,rr,5+Math.floor(rd()*3),.2,rd);x.fill();x.stroke();x.restore()},eng=(n,L)=>{x.save();x.strokeStyle='rgba(20,9,28,.55)';x.lineWidth=1;for(let k=0;k<n;k++){const yy=-L*.2-rd()*L*.6;x.beginPath();x.moveTo(-1.2,yy);x.lineTo(1.2,yy-2-rd()*3);x.stroke()}x.restore()};
+ if(it.cat=='w'&&SECW[it.k]){x.save();x.translate(30,32);x.rotate(-.95);x.scale(.92,.92);x.translate(-14,0);wsSec(x,it.k);x.restore()}
  if(it.cat=='w'&&WS[it.k]){x.save();x.translate(32,32);x.rotate(-1.0);x.scale(1.2,1.2);x.translate(-18,0);wsDraw(x,it.k,it.vi||0);x.restore()}
  else if(it.cat=='w'&&['Épée','Dague','Hache','Lance'].includes(it.k)){const T={'Épée':[1.55,-14],'Dague':[2.6,-6],'Hache':[1.55,-13],'Lance':[1.1,-18]}[it.k];x.save();x.translate(32,32);x.rotate(-.85);x.scale(T[0],T[0]);x.translate(T[1],0);wStd(x,it.k,0,it.vi!=null?it.vi:((it.ik||it.id||0)%9),RC[it.r]);x.restore()}
  else if(it.cat=='w'){x.save();x.translate(32,32);x.rotate(.45+rd()*.5);const gt=Math.floor(rd()*3);x.strokeStyle='#6a4426';x.lineWidth=4;x.beginPath();x.moveTo(0,it.k=='Hache'?-14:10);x.lineTo(0,it.k=='Lance'?28:22);x.stroke();x.strokeStyle='rgba(30,16,8,.6)';x.lineWidth=1;for(let k=0;k<4;k++){x.beginPath();x.moveTo(-2,14+k*3);x.lineTo(2,12+k*3);x.stroke()}x.strokeStyle=ol;x.lineWidth=2;x.fillStyle=mt;
@@ -62,7 +63,7 @@ function ie(e){const a=e.target.closest('[data-a]');if(!a)return;e.stopPropagati
  if(t=='tab'){bmsg='';tab=a.dataset.t;sel=null}
  else if(t=='sel'){const id=+a.dataset.i;if(id&&IT(id)){bmsg='';sel=id;tab=IT(id).cat}else sel=null}
  else if(t=='eq'){const it=IT(sel),cur=Object.keys(S.eq).find(k=>S.eq[k]==it.id);if(cur)S.eq[cur]=null;else S.eq[eqSlot(it)]=it.id;Save.write(S)}
- else if(t=='del'){const it=IT(sel);Object.keys(S.eq).forEach(k=>{if(S.eq[k]==it.id)S.eq[k]=null});S.inv.splice(S.inv.indexOf(it),1);sel=null;Save.write(S)}
+ else if(t=='del'){const it=IT(sel);if(it&&SECW[it.k]){bmsg='Une arme secrète ne peut pas être jetée.';rinv();return}Object.keys(S.eq).forEach(k=>{if(S.eq[k]==it.id)S.eq[k]=null});S.inv.splice(S.inv.indexOf(it),1);sel=null;Save.write(S)}
  else if(t=='use'){if(useC(IT(sel)))sel=null}
  rinv()}
 function rinv(){const d=document.getElementById('dlg'),cur=sel&&IT(sel),E=['w','a','r1','r2'],LB={w:'Arme',a:'Armure',r1:'Relique',r2:'Relique'},eqd=it=>Object.values(S.eq).includes(it.id);
@@ -74,7 +75,7 @@ function rinv(){const d=document.getElementById('dlg'),cur=sel&&IT(sel),E=['w','
  if(cur){const o=IT(S.eq[eqSlot(cur)]),e2=eqd(cur);h+='<b style="color:'+RC[cur.r]+'">'+cur.n+'</b> <small>'+RAR[cur.r]+'</small><br>';
   if(cur.cat=='c')h+=cur.k=='heal'?'Rend 40 % de ta vie.':'Dégâts +50 % pendant 20 s, énergie remplie.';
   else{h+=Object.keys(cur.st).map(k=>{const df=e2||!o?0:cur.st[k]-(o.st[k]||0);return SN[k]+' +'+cur.st[k]+PC(k)+(df?' <span style="color:'+(df>0?'#7e7':'#e77')+'">('+(df>0?'+':'')+df+')</span>':'')}).join(' · ');
-   if(cur.cat=='w'){const w=wtOf(cur.k);h+='<br><small>Portée x'+w.rg+' · Délai x'+w.cd+' · Puissance x'+w.dm+'</small>'}}
+   if(cur.cat=='w'){const w=wtOf(cur.k);h+='<br><small>Portée x'+w.rg+' · Délai x'+w.cd+' · Puissance x'+w.dm+'</small>';const sw=SECW[cur.k];if(sw)h+='<br><small style="color:'+sw.col+'"><b>'+sw.skn+'</b> — '+sw.skd+'</small>'}}
   h+='<br>'+(cur.cat=='c'?(G?'<button data-a=use>Utiliser</button>':'<small>À utiliser en donjon</small>'):'<button data-a=eq>'+(e2?'Retirer':'Équiper')+'</button>')+'<button data-a=del>Jeter</button>'}
  else h+='<small>Touche un objet pour voir ses détails.</small>';
  d.innerHTML=h+'</div><button data-a=close>Fermer</button></div>'}

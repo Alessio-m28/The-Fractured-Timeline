@@ -3,7 +3,7 @@
 const WS={
  'Katana':{rg:1.05,cd:.85,dm:1.05},'Rapière':{rg:1.3,cd:.7,dm:.8},'Cimeterre':{rg:1.1,cd:1,dm:1.25},'Glaive':{rg:1.35,cd:1,dm:1.15},
  "Masse d'armes":{rg:.95,cd:1.2,dm:1.5},'Marteau de guerre':{rg:.95,cd:1.5,dm:1.9},'Faux':{rg:1.5,cd:1.3,dm:1.35},'Hallebarde':{rg:1.6,cd:1.25,dm:1.25},'Trident':{rg:1.45,cd:1.05,dm:1.05}};
-const wtOf=k=>WT[k]||WS[k]||BASE;
+const wtOf=k=>WT[k]||WS[k]||SECW[k]||BASE;
 /* plus gros dégât brut et plus gros dégât par seconde possibles pour une arme de coffre (donjon 20, rareté max, tirage max) */
 const WCH=Math.round((2+20*.7+5*2.5)*2*1.2),WCE=Math.max(...Object.values(WT).map(w=>WCH*w.dm/w.cd));
 const WNAMES={
@@ -44,3 +44,34 @@ function wsDrawOld(c,k,v){const P=WPAL[v||0],OL='rgba(4,7,14,.9)';c.save();c.lin
  else if(k=='Hallebarde'){shaft(-8,38,3);c.beginPath();c.moveTo(26,-1);c.quadraticCurveTo(29,-15,40,-10);c.quadraticCurveTo(35,-5,37,0);c.closePath();fin(mg(24,-14,40,0));c.beginPath();c.moveTo(36,-2);c.lineTo(51,0);c.lineTo(36,2);c.closePath();fin(mg(0,-2,0,2));c.beginPath();c.moveTo(28,1);c.quadraticCurveTo(31,9,23,10);c.quadraticCurveTo(26,5,26,1);c.closePath();fin(P[2])}
  else if(k=='Trident'){shaft(-8,33,2.8);c.beginPath();c.moveTo(32,-1.3);c.lineTo(48,0);c.lineTo(32,1.3);c.closePath();fin(mg(0,-1,0,1));for(const s of[-1,1]){c.beginPath();c.moveTo(31,s*1.1);c.quadraticCurveTo(32,s*10,45,s*10);c.quadraticCurveTo(37,s*6.5,35,s*1.1);c.closePath();fin(mg(30,s*10,46,0))}gold(5.6,31)}
  c.restore()}
+
+/* ====== v69 : les 5 Armes Secrètes (boutique, 100 000 pièces, une seule par sauvegarde) ======
+   Elles ne tombent JAMAIS : ni des coffres, ni de la place du marché. Leur compétence est lancée par le bouton Compétence. */
+const SECW={
+ 'Chronos':{rg:1.1,cd:.8,dm:1.25,price:100000,sk:'chronos',skn:'Arrêt temporel',scd:22,stop:2.4,
+  n:"Chronos — Lame de l'Éternité",col:'#ffd24a',
+  d:"Une lame d'or pâle dont la garde est un cadran brisé : elle coupe les secondes avant qu'elles n'arrivent.",
+  skd:"Fige le temps 2,4 s : les ennemis, le boss et leurs projectiles s'arrêtent, toi tu continues de frapper.",
+  st:{dmg:190,crit:18,spd:10}},
+ 'Voidbreaker':{rg:1.4,cd:1.2,dm:1.6,price:100000,sk:'void',skn:'Rupture dimensionnelle',scd:16,
+  n:"Voidbreaker — Destructeur du Néant",col:'#b07aff',
+  d:"Une immense lame noire où le vide s'écoule par les fissures de la garde. Elle ne tranche pas : elle efface.",
+  skd:"Ouvre une faille qui traverse tout sur 460 de long et inflige de lourds dégâts à tous ceux qu'elle touche.",
+  st:{dmg:235,crit:10}},
+ 'Soulreaper':{rg:1.5,cd:1.15,dm:1.4,price:100000,sk:'soul',skn:'Récolte des âmes',scd:14,
+  n:"Soulreaper — Faucheuse d'Âmes",col:'#5affb0',
+  d:"Une faux dont le fer garde la chaleur des vies qu'il a prises. Les âmes y tournent sans jamais s'éteindre.",
+  skd:"Attaque circulaire autour de toi et te rend 35 % des dégâts infligés.",
+  st:{dmg:205,hp:120,crit:8}},
+ 'Eclipse':{rg:1.05,cd:.7,dm:1.15,price:100000,sk:'ecl',skn:'Éclipse absolue',scd:15,
+  n:"Eclipse — Lame du Crépuscule",col:'#ffcf6a',
+  d:"Deux lames en une : un fil d'or pur sur une lame de nuit. Elle frappe avant que l'ombre ne retombe.",
+  skd:"Enchaîne 5 frappes très rapides puis une explosion finale autour de toi.",
+  st:{dmg:175,crit:14,spd:22}},
+ 'Worldbreaker':{rg:1.3,cd:1.45,dm:1.8,price:100000,sk:'world',skn:'Effondrement du monde',scd:26,
+  n:"Worldbreaker — Briseur de Mondes",col:'#ff8a3a',
+  d:"Une masse colossale taillée dans une montagne morte. Chaque coup résonne comme un continent qui se fend.",
+  skd:"Concentre son énergie puis frappe le sol : onde de choc massive (rayon 240) sur tous les ennemis.",
+  st:{dmg:260,def:8,hp:60}}};
+const SECWORDS=['Chronos','Voidbreaker','Soulreaper','Eclipse','Worldbreaker'];
+const secOf=w=>SECW[(w||{}).k]||null;

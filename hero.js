@@ -65,6 +65,7 @@ function heroDraw(c,h,x,y,sc,al){const P=h.cur,sin=Math.sin,cos=Math.cos,T=h.t2;
  c.strokeStyle='rgba(235,242,250,.85)';c.lineWidth=1.2;for(let k=0;k<3;k++){c.beginPath();c.moveTo(hc[0]+1+k*2,hc[1]-8);c.quadraticCurveTo(hc[0]+5+k*2,hc[1]-6,hc[0]+6+k*1.5+sin(T*4+k)*.6,hc[1]-2);c.stroke()}
  arm(P.sa,P.ea,true);c.restore()}
 function weapon(c,x,y,a,k,gl,wv){c.save();c.translate(x,y);c.rotate(a-Math.PI/2);c.lineCap='round';c.lineJoin='round';const OL='rgba(4,7,14,.9)';
+ if(SECW[k]){wsSec(c,k);c.restore();return}
  if(WS[k]){wsDraw(c,k,wv);c.restore();return}
  wStd(c,k,gl,wv||0);
  c.restore()}

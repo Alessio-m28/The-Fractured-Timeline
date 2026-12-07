@@ -242,3 +242,30 @@ input[type=range]::-moz-range-thumb{width:15px;height:24px;border-radius:3px;bac
 .tlnav button:active:not(:disabled){background:linear-gradient(#4a3a1c,#241a0c);border-color:var(--or2)}
 .tlnav button:disabled{opacity:.4}
 .tlnav .tn,.tlnav [class*=bar]{border-color:var(--or0)}
+
+/* ====== v69 : les 5 Armes Secrètes (boutique premium + bouton de compétence) ====== */
+.shp .sr.sec{background:linear-gradient(100deg,#1a1206,#0d0a14 55%,#1a1206);border:1px solid #6d5a2c;border-radius:10px;padding:9px;box-shadow:inset 0 0 18px #e8c87212;margin:6px 0}
+.shp .sr.sec b{font-size:14.5px;letter-spacing:.02em}
+.shp .secb{color:#e8c872;text-transform:uppercase;letter-spacing:.12em;font-size:9.5px;border:1px solid #e8c87266;border-radius:4px;padding:1px 4px;margin-left:4px}
+.shp .sr.sec .sdesc{display:block;opacity:.72;font-style:italic;font-size:11.5px;margin:2px 0}
+.shp .sr.sec .sst{display:block;color:#ffe9a0;font-size:11.5px}
+.shp .sr.sec .sk{display:block;font-size:11.5px;color:#d9c8ff;margin-top:3px}
+.shp .sr.sec .sk b{color:#ffd24a;font-size:12px}
+.shp .sr.sec .sk em{opacity:.65;font-style:normal}
+.shp .sr.sec .poor{display:block;color:#e88;font-size:11px;margin-top:2px}
+.shp .sr.sec.own{opacity:.55}
+.shp .sr.sec button{min-width:92px;border-color:#c9a85a}
+.secget{position:relative;overflow:hidden;text-align:center;border-color:#e8c872;box-shadow:0 0 30px #e8c87240,inset 0 0 40px #e8c87218;animation:secpop .5s cubic-bezier(.2,1.6,.4,1)}
+.secget small{color:#e8c872;letter-spacing:.16em;font-size:10px}
+.secget .sgi{width:96px;height:96px;margin:10px auto 6px;border:2px solid #e8c872;border-radius:14px;background:#0d0a18 center/86% no-repeat;box-shadow:0 0 26px #e8c87266;animation:secglow 1.6s ease-in-out infinite alternate}
+.secget .rays{position:absolute;inset:-40%;background:conic-gradient(from 0deg,#e8c87200 0 8%,#e8c87222 10%,#e8c87200 12% 20%,#e8c87218 22%,#e8c87200 24% 100%);animation:secspin 9s linear infinite;pointer-events:none}
+.secget h3{position:relative;margin:2px 0 6px}
+.secget .sk{position:relative;font-size:12.5px;color:#e8dcc0}
+.secget .tot,.secget button{position:relative}
+.secget button{margin-top:6px}
+@keyframes secpop{from{transform:scale(.86);opacity:.2}to{transform:scale(1);opacity:1}}
+@keyframes secglow{from{box-shadow:0 0 18px #e8c87255}to{box-shadow:0 0 34px #e8c872aa}}
+@keyframes secspin{to{transform:rotate(360deg)}}
+#btns #bX{border-color:#e8c872;background:#3a2a08cc;color:#ffe9a0}
+#btns #bX.cd{opacity:.55;color:#bbb}
+html.pc #btns #bX{left:0;top:132px;font-size:11px}

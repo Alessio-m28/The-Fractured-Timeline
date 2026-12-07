@@ -1,6 +1,6 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v68. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v69. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
 
 ## 1. Demandé mais pas réalisé
 - **Bestiaire** : fiche de chaque monstre et boss rencontré, nombre de victoires.
@@ -37,6 +37,7 @@ Plusieurs énigmes ont exactement la même règle (seuls le nom et les nombres c
 - **Énigmes** : les 42 sont résolubles (vérifié par simulation) et leurs consignes décrivent leur vraie règle. Non testé à la main sur téléphone (déplacements, frappes).
 - **Cinématiques d'arrivée et de mort des boss (v25)** : jouées en entier pour les 21 boss sans erreur et toutes différentes ; le rendu a été regardé sur planches d'images pour une partie des boss seulement (cadrage, lisibilité du texte, intensité des flashs à juger à l'œil sur téléphone).
 - **Segmentation des personnages (v68)** : faite pour les 20 boss restants et les 8 familles de monstres (pièces articulées avec pivots et ressorts), en plus du boss 0 de la v67. Non vérifiée image par image pour chaque boss dans toutes ses phases en combat réel, ni sur un vrai téléphone.
+- **Armes secrètes (v69)** : les 5 armes à 100 000 pièces, leurs compétences et leur sauvegarde sont faites. À équilibrer en jouant (les compétences font 30 à 40 % de la vie d'un boss par lancer, avec 14 à 26 s de recharge) et à vérifier sur un vrai téléphone : le gel du temps et l'onde de choc dessinent beaucoup de particules pendant une seconde.
 - **Commandes PC (v25)** : clavier et souris testés par simulation (déplacements, esquive Q/Espace, clic gauche/droit) ; pas essayé avec une vraie souris ni un vrai clavier AZERTY.
 
 ## 5. Limites connues
