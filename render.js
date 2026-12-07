@@ -293,3 +293,143 @@ function rdBossSeg(b,a,z,T,kw,ka){const S=rdSegParts(G.d);if(!S||!a.sg)return fa
  part(cv.trunk,120,226,g.tk.p);
  part(cv.face,120,106,g.fc.p+g.tk.p,1+kw*.04,1-kw*.03,0,g.fy.p);
  part(cv.canopy,120,70,g.cn.p+g.tk.p,1+kw*.12+ka*.06,1+kw*.1,0,g.fy.p*.4);return true}
+
+/* ====== v68 : segmentation générique des personnages (20 boss restants + monstres) ======
+   Le sprite entier est découpé une seule fois en pièces (polygones tracés sur le dessin) : chaque pièce devient une petite image
+   avec un pivot et un ressort. Le « reste » est le sprite moins les pièces (trous aux mêmes endroits), donc au repos l'image est
+   exactement la même qu'avant. Pendant le combat chaque pièce bouge à sa façon : bras, tête, ailes, tentacules, jambes, robe.
+   Comme pour le premier boss (v67), la mort garde l'éclatement en bandes. */
+const SGS={};
+function rdSegPath(x,p,ox,oy){x.beginPath();for(let i=0;i<p.length;i++){const q=p[i];i?x.lineTo(q[0]+ox,q[1]+oy):x.moveTo(q[0]+ox,q[1]+oy)}x.closePath()}
+/* key : nom de cache ; src : sprite entier ; specs : [[nom,polygone,pivotX,pivotY,{reglages}],...] ; specs.rem : réglages du reste */
+function rdShrink(poly){let cx=0,cy=0;for(const q of poly){cx+=q[0];cy+=q[1]}cx/=poly.length;cy/=poly.length;let r=1;for(const q of poly){const d=Math.hypot(q[0]-cx,q[1]-cy);if(d>r)r=d}const f=Math.max(.7,1-2.6/r);return poly.map(q=>[cx+(q[0]-cx)*f,cy+(q[1]-cy)*f])}
+function rdSegMake(key,src,specs){if(SGS[key])return SGS[key];const W=src.width,H=src.height,out=[],holes=[];let full=0;
+ for(const sp of specs){const n=sp[0],poly=sp[1],px=sp[2],py=sp[3],pr=sp[4]||{};let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const q of poly){if(q[0]<x0)x0=q[0];if(q[1]<y0)y0=q[1];if(q[0]>x1)x1=q[0];if(q[1]>y1)y1=q[1]}
+  const pad=6;x0=Math.max(0,Math.floor(x0-pad));y0=Math.max(0,Math.floor(y0-pad));x1=Math.min(W,Math.ceil(x1+pad));y1=Math.min(H,Math.ceil(y1+pad));
+  const c=mkc(x1-x0,y1-y0),x=c.getContext('2d');x.drawImage(src,-x0,-y0);x.globalCompositeOperation='destination-in';
+  x.save();x.shadowColor='#fff';x.shadowBlur=5;x.fillStyle='#fff';rdSegPath(x,poly,-x0,-y0);x.fill();x.restore();
+  out.push({n,c,x:x0,y:y0,pv:[px,py],pr});if(pr.full)full=1;else holes.push(poly)}
+ if(!full){const c=mkc(W,H),x=c.getContext('2d');x.drawImage(src,0,0);x.globalCompositeOperation='destination-out';x.fillStyle='#fff';
+  for(const p of holes){rdSegPath(x,rdShrink(p),0,0);x.fill()}
+  const rp=specs.rem||{},rv=rp.pv||[W/2,H/2];out.push({n:'#',c,x:0,y:0,pv:rv,pr:rp})}
+ return SGS[key]={parts:out,W,H}}
+const rmA=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+/* secteur circulaire centré sur l'articulation : la pièce tourne dans son propre secteur, donc elle reste couverte (pas de trou) */
+const rmS=(cx,cy,r,a0,a1,n)=>{const P=[[cx,cy]];n=n||10;for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;P.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}return P};
+/* réglages : a amplitude au repos, f fréquence, ph décalage, w rotation pendant la préparation, k rotation à la frappe,
+   q tremblement au changement de phase, wy/ky décalage vertical (préparation / frappe), spin rotation continue, hit secousse reçue */
+const SGB={
+1:[['head',rmS(120,148,132,195,345,12),120,148,{a:.02,f:.9,w:-.1,k:.16,wy:-2,ky:2}],
+   ['tentL',rmS(120,150,140,95,190,10),120,150,{a:.03,f:1.3,w:.12,k:-.18,hity:1}],
+   ['tentR',rmS(120,150,140,-10,85,10),120,150,{a:.03,f:1.3,ph:1.5,w:.14,k:-.22}]],
+2:[['head',rmS(120,94,112,200,340,12),120,94,{a:.025,f:1,w:-.1,k:.16,wy:-2,ky:3}],
+   ['armL',rmS(78,100,150,50,210,12),78,100,{a:.03,f:1.2,w:-.3,k:.36}],
+   ['armR',rmS(162,100,150,-30,130,12),162,100,{a:.03,f:1.2,ph:1,w:.3,k:-.36}],
+   ['legs',rmA(70,186,100,52),120,190,{a:.02,f:1.1,w:.04,k:-.08}]],
+3:[['head',rmS(120,116,130,190,350,12),120,116,{a:.02,f:.85,w:-.1,k:.16}],
+   ['armL',rmS(100,110,120,55,200,10),100,110,{a:.03,f:1.3,w:-.28,k:.34}],
+   ['armR',rmS(140,110,120,-20,125,10),140,110,{a:.03,f:1.3,ph:1,w:.28,k:-.34}],
+   ['skirt',rmS(120,186,100,15,165,10),120,186,{a:.025,f:1.1,w:-.05,k:.1}]],
+4:[['head',rmS(120,144,132,195,345,12),120,144,{a:.025,f:1,w:-.12,k:.18,wy:-3,ky:4}],
+   ['armL',rmS(70,132,140,45,205,10),70,132,{a:.035,f:1.2,w:-.28,k:.32}],
+   ['armR',rmS(170,132,140,-25,135,10),170,132,{a:.035,f:1.2,ph:1,w:.28,k:-.32}],
+   ['legs',rmA(56,200,128,38),120,204,{a:.02,f:1.1,w:.04,k:-.08}]],
+5:[['flower',rmS(120,118,120,190,350,12),120,118,{a:.03,f:1.2,w:-.14,k:.2,wy:-3}],
+   ['budL',rmS(86,112,84,200,330,8),86,112,{a:.03,f:1.5,w:-.2,k:.26}],
+   ['budR',rmS(154,112,84,210,340,8),154,112,{a:.03,f:1.5,ph:1,w:.2,k:-.26}],
+   ['rootL',rmA(0,204,120,36),120,206,{a:.02,f:1.2,w:.08,k:-.1}],
+   ['rootR',rmA(120,204,120,36),120,206,{a:.02,f:1.2,ph:1,w:.08,k:-.1}]],
+6:[['head',rmS(120,152,150,195,345,12),120,152,{a:.02,f:.9,w:-.1,k:.16}],
+   ['armL',rmS(68,142,124,50,205,10),68,142,{a:.03,f:1.3,w:-.26,k:.32}],
+   ['armR',rmS(172,142,124,-25,130,10),172,142,{a:.03,f:1.3,ph:1,w:.26,k:-.32}],
+   ['skirt',rmS(120,198,92,15,165,10),120,198,{a:.025,f:1.1,w:-.05,k:.1}]],
+7:[['wingL',rmS(110,120,150,110,250,12),110,120,{a:.025,f:1.6,w:-.26,k:.32}],
+   ['wingR',rmS(130,120,150,-70,70,12),130,120,{a:.025,f:1.6,ph:1,w:.26,k:-.32}],
+   ['head',rmS(120,120,100,200,340,12),120,120,{a:.02,f:1,w:-.1,k:.16,wy:-2,ky:3}],
+   ['legs',rmA(74,190,92,48),120,194,{a:.02,f:1.1,w:.04,k:-.08}]],
+8:[['armL',rmS(76,98,150,50,210,12),76,98,{a:.03,f:1.2,w:-.3,k:.36}],
+   ['armR',rmS(164,98,150,-30,130,12),164,98,{a:.03,f:1.2,ph:1,w:.3,k:-.36}],
+   ['head',rmS(120,96,110,195,345,12),120,96,{a:.02,f:1,w:-.1,k:.16,wy:-2,ky:3}],
+   ['legs',rmA(52,186,136,52),120,190,{a:.02,f:1.1,w:.04,k:-.08}]],
+9:[['galaxy',rmA(0,0,240,240),120,120,{full:1,spin:.055,a:.02,f:1.1,w:.06,k:.1}],
+   ['core',rmA(86,84,70,72),120,120,{a:.02,f:2.2,k:.05}]],
+10:[['head',rmS(120,134,110,195,345,12),120,134,{a:.03,f:1.1,w:-.12,k:.18}],
+   ['armL',rmS(92,140,110,55,200,10),92,140,{a:.04,f:1.6,w:-.34,k:.42}],
+   ['armR',rmS(148,140,110,-20,125,10),148,140,{a:.04,f:1.6,ph:1,w:.34,k:-.42}],
+   ['skirt',rmS(120,196,100,15,165,10),120,196,{a:.025,f:1.2,w:-.06,k:.12}]],
+11:[['crown',rmS(120,62,72,190,350,10),120,62,{a:.025,f:1.1,w:-.08,k:.14}],
+   ['legs',rmS(120,202,70,20,160,10),120,202,{a:.04,f:1.4,w:.18,k:-.22}]],
+12:[['shards',rmA(0,0,240,240),120,120,{full:1,spin:-.05,a:.015,f:1.4,w:0,k:.03}],
+   ['core',rmA(64,64,112,112),120,120,{a:.03,f:1.8,w:-.05,k:.12}]],
+13:[['armL',rmS(78,102,150,50,210,12),78,102,{a:.03,f:1.2,w:-.3,k:.36}],
+   ['armR',rmS(162,102,150,-30,130,12),162,102,{a:.03,f:1.2,ph:1,w:.3,k:-.36}],
+   ['head',rmS(120,92,100,195,345,12),120,92,{a:.02,f:1,w:-.1,k:.16}],
+   ['legs',rmA(60,192,120,46),120,196,{a:.02,f:1.1,w:.04,k:-.08}]],
+14:[['wingL',rmS(106,100,150,100,245,12),106,100,{a:.025,f:1.7,w:-.28,k:.34}],
+   ['wingR',rmS(134,100,150,-65,80,12),134,100,{a:.025,f:1.7,ph:1,w:.28,k:-.34}],
+   ['head',rmS(120,114,110,195,345,12),120,114,{a:.03,f:1.1,w:-.14,k:.2,wy:-2,ky:3}]],
+15:[['arch',rmA(40,22,160,214),120,120,{a:.02,f:.8,w:-.05,k:.08}],
+   ['figure',rmA(68,44,104,182),120,228,{a:.012,f:1.2,k:.03}]],
+16:[['head',rmS(120,112,130,190,350,12),120,112,{a:.02,f:.95,w:-.1,k:.16}],
+   ['armL',rmS(80,116,120,50,205,10),80,116,{a:.03,f:1.3,w:-.24,k:.3}],
+   ['armR',rmS(160,116,120,-25,130,10),160,116,{a:.03,f:1.3,ph:1,w:.24,k:-.3}],
+   ['robe',rmS(120,190,100,15,165,10),120,190,{a:.025,f:1.1,w:-.05,k:.1}]],
+17:[['head',rmS(120,100,110,195,345,12),120,100,{a:.02,f:1,w:-.1,k:.16}],
+   ['armL',rmS(100,104,140,45,205,12),100,104,{a:.03,f:1.2,w:-.28,k:.34}],
+   ['armR',rmS(140,104,140,-25,135,12),140,104,{a:.03,f:1.2,ph:1,w:.28,k:-.34}],
+   ['skirt',rmS(120,184,110,15,165,10),120,184,{a:.025,f:1.1,w:-.05,k:.1}]],
+18:[['arcs',rmS(120,144,140,195,345,12),120,144,{a:.02,f:1.3,w:-.14,k:.18}],
+   ['body',rmA(76,118,88,98),120,170,{a:.02,f:1.2,w:-.04,k:.06,wy:-2}]],
+19:[['hood',rmS(120,114,120,190,350,12),120,114,{a:.02,f:1,w:-.1,k:.16}],
+   ['hour',rmA(80,124,80,92),120,170,{a:.02,f:1.6,w:-.03,k:.08}],
+   ['armL',rmS(84,108,120,55,200,10),84,108,{a:.03,f:1.3,w:-.24,k:.3}],
+   ['armR',rmS(156,108,120,-20,125,10),156,108,{a:.03,f:1.3,ph:1,w:.24,k:-.3}]],
+20:[['ring',rmA(0,0,240,240),120,120,{full:1,spin:.04,a:.015,f:1.5,w:.03,k:.06}],
+   ['eye',rmA(80,80,80,80),120,120,{a:.03,f:1.5,w:-.04,k:.1}]]};
+SGB[11].rem={a:.02,f:.7,w:-.04,k:.06};
+const SGF={
+0:[['head',rmS(64,58,80,195,345,12),64,58,{a:.03,f:1.6,w:-.12,k:.18,wy:-2,ky:3}],
+   ['pawL',rmA(10,92,52,34),58,96,{a:.03,f:1.8,w:.1,k:-.18}],
+   ['pawR',rmA(66,92,52,34),70,96,{a:.03,f:1.8,ph:1,w:.12,k:-.2}]],
+1:[['head',rmS(64,86,88,195,345,12),64,86,{a:.025,f:1.1,w:-.1,k:.16}],
+   ['tentL',rmS(64,82,84,95,190,10),64,82,{a:.04,f:1.5,w:.12,k:-.16}],
+   ['tentR',rmS(64,82,84,-10,85,10),64,82,{a:.04,f:1.5,ph:1.6,w:.14,k:-.2}]],
+2:[['head',rmS(64,68,70,195,345,12),64,68,{a:.025,f:1.2,w:-.1,k:.16}],
+   ['armL',rmS(40,56,84,50,205,10),40,56,{a:.03,f:1.4,w:-.26,k:.32}],
+   ['armR',rmS(88,56,84,-25,130,10),88,56,{a:.03,f:1.4,ph:1,w:.26,k:-.32}]],
+3:[['hood',rmS(64,74,82,195,345,12),64,74,{a:.025,f:1,w:-.08,k:.14}],
+   ['slvL',rmS(38,66,76,55,200,10),38,66,{a:.03,f:1.5,w:-.2,k:.26}],
+   ['slvR',rmS(90,66,76,-20,125,10),90,66,{a:.03,f:1.5,ph:1,w:.2,k:-.26}]],
+4:[['head',rmS(64,100,100,195,345,12),64,100,{a:.03,f:1.4,w:-.12,k:.18,wy:-2,ky:3}],
+   ['bodyL',rmA(0,84,64,44),58,98,{a:.02,f:1.6,w:.08,k:-.1}],
+   ['bodyR',rmA(64,84,64,44),70,98,{a:.02,f:1.6,ph:1.1,w:.08,k:-.1}]],
+5:[['skull',rmS(64,62,70,195,345,12),64,62,{a:.03,f:1.5,w:-.12,k:.18,wy:-2,ky:3}],
+   ['armL',rmS(38,60,84,55,200,10),38,60,{a:.03,f:1.6,w:-.24,k:.3}],
+   ['armR',rmS(90,60,84,-20,125,10),90,60,{a:.03,f:1.6,ph:1,w:.24,k:-.3}]],
+6:[['head',rmS(64,68,70,195,345,12),64,68,{a:.03,f:1.5,w:-.12,k:.18,wy:-2,ky:3}],
+   ['wingL',rmS(46,58,86,100,245,10),46,58,{a:.03,f:2.2,w:-.36,k:.44}],
+   ['wingR',rmS(82,58,86,-65,80,10),82,58,{a:.03,f:2.2,ph:1,w:.36,k:-.44}]],
+7:[['orb',rmA(0,0,128,128),64,62,{full:1,a:.03,f:1.1,w:-.03,k:.05}],
+   ['eye',rmA(36,26,56,60),64,60,{a:.02,f:2,w:0,k:.06}]]};
+function rdSegSpr(g,n,pr){return g[n]||(g[n]={p:0,v:0,Y:{p:0,v:0}})}
+function rdSegStep(g,S,st,kw,ka,dt,T,hit){const gs=g||{};for(const p of S.parts){const pr=p.pr||{},s=rdSegSpr(gs,p.n);
+ let t=(pr.spin?T*pr.spin:0)+(pr.a||0)*Math.sin(T*(pr.f||1)+(pr.ph||0)),dy=0;
+ if(st=='wind'){t+=(pr.w||0)*kw;dy+=(pr.wy||0)*kw}else if(st=='atk'){t+=(pr.k||0)*ka;dy+=(pr.ky||0)*ka}
+ else if(st=='phase')t+=(pr.q||0)*Math.sin(T*38+(pr.ph||0));
+ if(hit){s.v+=(pr.hit||-2.2);s.Y.v+=(pr.hity||0)}
+ spg(s,t,pr.spr||90,pr.dmp||8,dt);spg(s.Y,dy,pr.spr||90,pr.dmp||8,dt)}}
+function rdSegAnimG(b,a,dt){const S=SGB[G.d];if(!S)return;const g=a.sg=a.sg||{};
+ const T=G.t,st=b.st,u=b.stT,kw=st=='wind'?cl(u/(b.wl||.5),0,1):0,ka=st=='atk'?1-cl(u/.35,0,1):0,hh=b.h>0&&!a.sgh;if(hh)a.sgh=1;if(b.h<=0)a.sgh=0;
+ for(const p of S){const pr=p[4]||{},s=rdSegSpr(g,p[0]);let t=(pr.spin?T*pr.spin:0)+(pr.a||0)*Math.sin(T*(pr.f||1)+(pr.ph||0)),dy=0;
+  if(st=='wind'){t+=(pr.w||0)*kw;dy+=(pr.wy||0)*kw}else if(st=='atk'){t+=(pr.k||0)*ka;dy+=(pr.ky||0)*ka}
+  else if(st=='phase')t+=(pr.q||0)*Math.sin(T*38+(pr.ph||0));
+  if(hh){s.v+=(pr.hit||-2.2);s.Y.v+=(pr.hity||0)}
+  spg(s,t,pr.spr||90,pr.dmp||8,dt);spg(s.Y,dy,pr.spr||90,pr.dmp||8,dt)}}
+function rdBossSegG(b,a,z){const S=SGB[G.d];if(!S||!a.sg)return false;const im=spr('boss_'+G.d,()=>gBoss(G.d)),B=rdSegMake('boss_'+G.d,im,S),k=z/240,g=a.sg;
+ for(const p of B.parts){const s=g[p.n]||{p:0,Y:{p:0}};X.save();X.scale(k,k);X.translate(p.pv[0],p.pv[1]);X.rotate(s.p);X.translate(0,s.Y.p);X.translate(-p.pv[0],-p.pv[1]);X.drawImage(p.c,p.x,p.y);X.restore()}return true}
+function rdMobSeg(e,dt){const S=SGF[FAM[G.d]];if(!S)return null;const im=spr('mob_'+G.d+e.t,()=>gMob(G.d,e.t)),Sg=rdSegMake('mob_'+G.d+e.t,im,S);
+ const st=e.st,T=G.t,kw=st=='wind'?cl(e.stT/(e.t=='c'?.45:.55),0,1):0,ka=st=='atk'?1:0,hh=e.h>0&&!e.sgh;if(hh)e.sgh=1;if(e.h<=0)e.sgh=0;
+ rdSegStep(e.sg,Sg,st,kw,ka,dt||.016,T,hh);return Sg}
+function rdMobSegDraw(e,Sg,zs){const k=60*zs/128,g=e.sg||{},h=.44;X.save();X.translate(-30*zs,-34*zs);X.scale(k,k);
+ for(const p of Sg.parts){const s=g[p.n]||{p:0,Y:{p:0}};X.save();X.translate(p.pv[0],p.pv[1]);X.rotate(s.p);X.translate(0,s.Y.p);X.translate(-p.pv[0],-p.pv[1]);X.drawImage(p.c,p.x,p.y);X.restore()}X.restore()}

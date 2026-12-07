@@ -310,7 +310,7 @@ function drawMob(e,p){const st=e.st,T=e.stT,im=spr('mob_'+G.d+e.t,()=>gMob(G.d,e
  else if(st=='tpout'){const u=cl(T/.45,0,1);sx=1-.5*u;sy=1+.4*u;al=1-u;gl=u}
  else if(st=='tpin'){const u=cl(T/.25,0,1);sx=1.5-.5*u;sy=.6+.4*u;al=u;gl=1-u}
  else if(st=='death'){const u=cl(T/.5,0,1);sx=1+u*.3;sy=1-u*.9;al=1-u;rot=u*.5;oy=u*10;fl=1-u}
- {const o=rdMobAnim(e,st,T,b,{sx,sy,rot,ox,oy,al});if(o){sx=o.sx;sy=o.sy;rot=o.rot;ox=o.ox;oy=o.oy;al=o.al}}mobFx(e);const zs=e.k=='pr'?1.28:e.k=='he'?.92:1;shd(e.x,e.y,34*(st=='death'?1-cl(T/.5,0,1):1)*(1+oy*.02),10);X.save();X.translate(e.x,e.y);X.rotate(-Math.PI/2);if(p.y>e.y)X.scale(-1,1);X.translate(ox,oy);X.rotate(rot);X.scale(sx,sy);X.globalAlpha=al;X.drawImage(im,-30*zs,-34*zs,60*zs,60*zs);
+ {const o=rdMobAnim(e,st,T,b,{sx,sy,rot,ox,oy,al});if(o){sx=o.sx;sy=o.sy;rot=o.rot;ox=o.ox;oy=o.oy;al=o.al}}mobFx(e);const zs=e.k=='pr'?1.28:e.k=='he'?.92:1;shd(e.x,e.y,34*(st=='death'?1-cl(T/.5,0,1):1)*(1+oy*.02),10);X.save();X.translate(e.x,e.y);X.rotate(-Math.PI/2);if(p.y>e.y)X.scale(-1,1);X.translate(ox,oy);X.rotate(rot);X.scale(sx,sy);X.globalAlpha=al;const sdt=Math.min(.05,Math.max(.002,G.t-(e.sgt==null?G.t-.016:e.sgt)));e.sgt=G.t;const Sg=(st!='death'&&st!='spawn')?rdMobSeg(e,sdt):null;if(Sg)rdMobSegDraw(e,Sg,zs);else X.drawImage(im,-30*zs,-34*zs,60*zs,60*zs);
  if(fl>0){X.globalCompositeOperation='lighter';X.globalAlpha=al*Math.min(1,fl);X.drawImage(im,-30*zs,-34*zs,60*zs,60*zs)}X.restore();
  if(gl>0){X.save();X.globalCompositeOperation='lighter';X.globalAlpha=gl*.7;X.drawImage(glow(FE[FAM[G.d]]),e.x-34,e.y-34,68,68);X.restore()}
  if(!e.dead)up(e.x,e.y,()=>{const by=-38-(zs-1)*34;X.fillStyle='#300';X.fillRect(-15,by,30,3);X.fillStyle='#e44';X.fillRect(-15,by,30*Math.max(0,e.hp)/e.m,3);if(e.k){X.save();X.translate(0,by+38);mobIcon(e);X.restore()}})}
@@ -321,7 +321,7 @@ const LM=mkc(200,320),LX=LM.getContext('2d');
 function lighting(p,o,b){const f=1+.04*Math.sin(G.t*13)+.025*Math.sin(G.t*31+1),c0=DUN[G.d][2]=='#000000'?'#4a2a6a':DUN[G.d][2],am=mx(c0,-.1);
  const n=parseInt(am.slice(1),16),ar=66+(n>>16)*.14,ag=62+(n>>8&255)*.14,ab=78+(n&255)*.14;
  LX.globalCompositeOperation='source-over';LX.fillStyle='rgb('+ar+','+ag+','+ab+')';LX.fillRect(0,0,200,320);LX.globalCompositeOperation='lighter';
- const L=(x,y,r,rgb,a)=>{const g=LX.createRadialGradient(x/2,y/2,0,x/2,y/2,r/2);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(.5,'rgba('+rgb+','+a*.4+')');g.addColorStop(1,'rgba('+rgb+',0)');const q2=r/2,x0=Math.max(0,x/2-q2),y0=Math.max(0,y/2-q2);LX.fillStyle=g;LX.fillRect(x0,y0,q2*2,q2*2)};
+ const L=(x,y,r,rgb,a)=>{if(!isFinite(x)||!isFinite(y)||!isFinite(r))return;const g=LX.createRadialGradient(x/2,y/2,0,x/2,y/2,r/2);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(.5,'rgba('+rgb+','+a*.4+')');g.addColorStop(1,'rgba('+rgb+',0)');const q2=r/2,x0=Math.max(0,x/2-q2),y0=Math.max(0,y/2-q2);LX.fillStyle=g;LX.fillRect(x0,y0,q2*2,q2*2)};
  L(p.x,p.y,340*f,'255,224,168',.95);
  if(G.r<5)L(200,24,170,G.doorOpen?'255,225,150':'255,70,50',G.doorOpen?.75:.5);
  for(const e of o.e)if(!e.dead)L(e.x,e.y,60,e.k?KIND[e.k].rgb:(e.t=='c'?'255,90,60':'170,110,255'),.28);
@@ -351,7 +351,7 @@ function dust(){if(!G.ds.length)return;X.save();for(const q of G.ds){X.globalAlp
 const BP={tree:{k:130,c:12,lg:8,sh:3,sq:.12},kraken:{k:140,c:11,lg:12,sh:3,sq:.14},golem:{k:80,c:9,lg:6,sh:8,sq:.18},robe:{k:150,c:13,lg:16,sh:2,sq:.08,fly:1},beast:{k:210,c:13,lg:28,sh:5,sq:.2,cr:1},wing:{k:170,c:10,lg:14,sh:3,sq:.1,fly:1},void:{k:110,c:8,lg:0,sh:5,sq:.18,fly:1,im:1}};
 function spg(s,t,k,c,dt){const n=Math.max(1,Math.ceil(dt/.006)),h=dt/n;for(let i=0;i<n;i++){s.v+=((t-s.p)*k-s.v*c)*h;s.p+=s.v*h}}
 function bossAnim(b,dt){const ty=BA[G.d],P=BP[ty],p=G.p;dt=Math.min(dt,.05);let a=b.an;if(!a)a=b.an={sx:{p:1,v:0},sy:{p:1,v:0},rot:{p:0,v:0},ox:{p:0,v:0},oy:{p:0,v:0},st:'',hh:0,rings:[],tr:[],tt:0};
- if(G.d==0&&b.hp>0)rdSegAnim(b,a,dt);
+ if(b.hp>0){if(G.d==0)rdSegAnim(b,a,dt);else rdSegAnimG(b,a,dt)}
  const dx=(b.y-p.y)>=0?1:-1,kind=b.pend?b.pend[1]:(b.lk||'');if(b.pend)b.lk=b.pend[1];
  const u=b.stT,kw=b.st=='wind'?cl(u/(b.wl||.5),0,1):0,ka=b.st=='atk'?1-cl(u/.35,0,1):0,br=Math.sin(G.t*1.6);
  if(a.st!==b.st){a.st=b.st;if(b.st=='wind')A.fx('bwind');if(b.st=='atk'){const kk=kind;A.fx(kk=='ring'||kk=='wall'||kk=='mines'||kk=='wave'?'boom':kk=='charge'?'rumble':kk=='summon'?'summon':'bolt')}
@@ -387,9 +387,9 @@ function drawBoss(b){const a=b.an;if(!a)return;const d=G.d,ty=BA[d],P=BP[ty],z=d
   for(let i=0;i<10;i++){const an=T*2+i*.628,r=(1-kw)*80+14;X.globalAlpha=.4+.5*kw;X.drawImage(glow(b.col),b.x+Math.cos(an)*r-6,b.y+Math.sin(an)*r-6,12,12)}X.globalAlpha=1}
  for(const r of a.rings){if(r.t<0)continue;X.save();X.translate(b.x+50,b.y);X.scale(.55,1);X.strokeStyle='rgba(255,235,200,'+(.7*(1-r.t/.8))+')';X.lineWidth=5*(1-r.t/.8)+1;X.beginPath();X.arc(0,0,r.t*320,0,6.283);X.stroke();X.restore()}
  X.globalAlpha=(.3+.15*Math.sin(T*3)+gl*.4)*(dead?1-pd:1);X.drawImage(glow(st=='wind'?'#ff4a3a':b.col),b.x-z*.8,b.y-z*.8,z*1.6,z*1.6);X.restore();
- const seg=d==0&&!dead&&!!rdSegParts(d),sliced=mode=='sway'||mode=='tent'||mode=='flut'||dead,iw=im.width,ih=im.height,N=22;
+ const seg=!dead&&(d==0?!!rdSegParts(d):!!SGB[d]),sliced=mode=='sway'||mode=='tent'||mode=='flut'||dead,iw=im.width,ih=im.height,N=22;
  const body=al=>{X.globalAlpha=al;if(sliced){for(let i=0;i<N;i++){const f=i/N;let off=mode=='sway'?6*Math.sin(T*1.6+f*3)*(1-f):mode=='tent'?7*Math.sin(T*2.2+f*5)*f:mode=='flut'?5*Math.sin(T*3+f*6)*(.4+.6*f):0,ex=0,ey=0,sa=1;off*=amp;if(dead){const r=((i*7919)%97)/97;ex=(r-.5)*70*pd*pd;ey=pd*pd*50*(.4+f);sa=cl(1-(pd-(.25+f*.6))*8,0,1)}X.globalAlpha=al*sa;X.drawImage(im,0,f*ih,iw,ih/N+1,-z/2+off+ex,-z/2+f*z+ey,z,z/N+.6)}}else X.drawImage(im,-z/2,-z/2,z,z)};
  // images rémanentes pendant la charge
  a.tr.forEach((t,j)=>{X.save();X.translate(t.x,t.y);X.rotate(-Math.PI/2);X.translate(ox,oy);X.rotate(a.rot.p);X.scale(sx,sy);body(.22-j*.05);X.restore()});
- X.save();X.translate(b.x,b.y);X.rotate(-Math.PI/2);X.translate(ox,oy);X.rotate(a.rot.p);X.scale(sx,sy);if(seg)rdBossSeg(b,a,z,T,kw,ka);else body(1);if(!dead)rdBossFx(b,z,T);
- if(fl>0&&(!sliced||seg)){X.globalCompositeOperation='lighter';X.globalAlpha=Math.min(1,fl);X.drawImage(im,-z/2,-z/2,z,z)}X.restore()}
+ X.save();X.translate(b.x,b.y);X.rotate(-Math.PI/2);X.translate(ox,oy);X.rotate(a.rot.p);X.scale(sx,sy);if(seg){if(d==0)rdBossSeg(b,a,z,T,kw,ka);else rdBossSegG(b,a,z)}else body(1);if(!dead)rdBossFx(b,z,T);
+ if(fl>0&&seg){X.globalCompositeOperation='lighter';X.globalAlpha=Math.min(1,fl);if(d==0)X.drawImage(im,-z/2,-z/2,z,z);else rdBossSegG(b,a,z)}else if(fl>0&&!sliced){X.globalCompositeOperation='lighter';X.globalAlpha=Math.min(1,fl);X.drawImage(im,-z/2,-z/2,z,z)}X.restore()}

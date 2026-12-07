@@ -1,6 +1,6 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v34. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v68. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
 
 ## 1. Demandé mais pas réalisé
 - **Bestiaire** : fiche de chaque monstre et boss rencontré, nombre de victoires.
@@ -18,7 +18,6 @@ Point d'attention : le dossier `assets/` n'est pas fourni ; le cache hors ligne 
 
 ## 3. Améliorations possibles
 - **Effets de combat** : étincelles d'impact, traînée d'épée, éclats à la mort des monstres.
-- **Animation des monstres** : séparer les parties (bras, mâchoire, tentacules, ailes) au lieu d'un seul dessin déformé.
 - **Variété d'ennemis** : chargeur, téléporteur, soigneur et protecteur sont faits (v21). Idées restantes : invocateur, kamikaze, tireur d'élite, ennemi qui se divise ; ennemis spéciaux dans les invocations de boss ; sprites propres à chaque type (ils réutilisent ceux du corps-à-corps et du lanceur, distingués par l'aura et l'icône).
 - **Progression** : arbre de talents, compétences actives, forge ou boutique.
 - **Interface** : boutons, barre de vie et menus à harmoniser avec une charte visuelle.
@@ -37,6 +36,7 @@ Plusieurs énigmes ont exactement la même règle (seuls le nom et les nombres c
 - **Équilibrage** : les 21 boss, le rythme de l'équipement et la difficulté n'ont pas été joués de bout en bout.
 - **Énigmes** : les 42 sont résolubles (vérifié par simulation) et leurs consignes décrivent leur vraie règle. Non testé à la main sur téléphone (déplacements, frappes).
 - **Cinématiques d'arrivée et de mort des boss (v25)** : jouées en entier pour les 21 boss sans erreur et toutes différentes ; le rendu a été regardé sur planches d'images pour une partie des boss seulement (cadrage, lisibilité du texte, intensité des flashs à juger à l'œil sur téléphone).
+- **Segmentation des personnages (v68)** : faite pour les 20 boss restants et les 8 familles de monstres (pièces articulées avec pivots et ressorts), en plus du boss 0 de la v67. Non vérifiée image par image pour chaque boss dans toutes ses phases en combat réel, ni sur un vrai téléphone.
 - **Commandes PC (v25)** : clavier et souris testés par simulation (déplacements, esquive Q/Espace, clic gauche/droit) ; pas essayé avec une vraie souris ni un vrai clavier AZERTY.
 
 ## 5. Limites connues
