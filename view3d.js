@@ -11,14 +11,19 @@
    La vue classique reste intacte (menu → Vue 3D, ou touche V). */
 let V3M=(typeof S!='undefined'&&S&&S.v3===0)?0:1;  // 1 = vue 3D
 let V3F=0;                                         // 1 = calque monde (up() sans rotation)
+/* Note : ce module est la 3D *de jeu* (caméra derrière le héros, sol mode 7, murs
+   extrudés, acteurs en billboards). Le moteur de cine3d.js sert aux cinématiques
+   (plans de coupe scriptés) et n'a ni le même repère ni le même pipeline ; les deux
+   restent séparés pour ne pas toucher au rendu des cinématiques. */
 const V3T={},SCR=mkc(400,640),SCX=SCR.getContext('2d');
-const V3R=2;                                       // hauteur d'une bande de sol (px écran)
-const V3C={p:.60,d:208,h0:26,oy:44,f:298,wh:152,ca:-80,cb:200,SP:0,CP:1,H:0,F:262,cx:320,cy:244,snap:1,key:'',k:0};
+const V3R=3;                                       // hauteur d'une bande de sol (px écran)
+const V3C={p:.60,d:208,h0:26,oy:44,f:298,wh:152,ca:-80,cb:200,SP:0,CP:1,H:0,F:262,cx:320,cy:244,snap:1,key:''};
 const V3X={ca:-80,cb:200,SP:.5646,CP:.8253,H:129,F:262,cx:320,cy:244,wh:152};
 
 function v3Pal(d){const K=DKN[d==null?G.d:d],P=K.p;
- return V3T['p'+d]||(V3T['p'+d]={P,wall:mx(P[1],-.30),wallHi:mx(P[1],-.02),wallLo:mx(P[0],-.04),
-  trim:mx(P[2],-.25),deep:mx(P[0],-.30),glow:K.tc,fog:mx(P[0],.06),door:G&&G.doorOpen?'#ffd890':'#ff5a3c'})}
+ return V3T['p'+d]||(V3T['p'+d]={P,glow:K.tc,fog:mx(P[0],.06),door:G&&G.doorOpen?'#ffd890':'#ff5a3c'})}
+/* cache de textures borné : 3 donjons au plus (chaque paire sol+mur ≈ 2 Mo) */
+function v3Keep(k){const q=V3T.q||(V3T.q=[]);q.push(k);while(q.length>6)delete V3T[q.shift()]}
 /* couleurs du décor figées au chargement de la salle (G.doorOpen change) */
 function v3PalRoom(){const q=v3Pal(G.d);q.door=G.doorOpen?'#ffd890':'#ff5a3c';return q}
 
@@ -36,10 +41,10 @@ function v3Cam(dt){
  c.H=DT(c)*c.SP+c.h0;
  const key=G.d+':'+G.r;
  if(c.snap||c.key!==key){c.key=key;c.ca=a-DT(c)*c.CP;c.cb=b;c.snap=0}
- else{const k=1-Math.exp(-10*dt||-.16),ka=1-Math.exp(-16*dt||-.25);
+ else{const k=1-Math.exp(-10*dt),ka=1-Math.exp(-16*dt);
   c.cb+=(b-c.cb)*Math.min(1,k);c.ca+=((a-DT(c)*c.CP)-c.ca)*Math.min(1,ka)}
  c.cb=cl(c.cb,34,366);
- V3X.ca=c.ca;V3X.cb=c.cb;V3X.SP=c.SP;V3X.CP=c.CP;V3X.H=c.H;V3X.F=c.F;V3X.cx=c.cx;V3X.cy=c.cy;V3X.wh=c.wh;
+ for(const q of ['SP','CP','F','cx','cy','H','ca','cb','wh'])V3X[q]=c[q];
 }
 const DT=c=>c.d*(G&&G.r==5?.92:1);
 /* écran -> sol (le point cliqué/touché est posé sur le plancher) */
@@ -82,7 +87,7 @@ function v3FloorT(d){
  x.fillStyle=gn;x.fillRect(0,540,400,100);
  const gl=x.createLinearGradient(0,0,62,0);gl.addColorStop(0,'rgba(0,0,0,.5)');gl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gl;x.fillRect(0,0,62,640);
  const gr=x.createLinearGradient(400,0,338,0);gr.addColorStop(0,'rgba(0,0,0,.5)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(338,0,62,640);
- return V3T['f'+d]=c}
+ V3T['f'+d]=c;v3Keep('f'+d);return c}
 /* mur : pierre appareillée propre à chaque donjon */
 function v3WallT(d){
  if(V3T['w'+d])return V3T['w'+d];
@@ -104,7 +109,7 @@ function v3WallT(d){
  x.fillStyle=ra(mx(P[0],-.4),.5);x.fillRect(0,H-26,W,26);
  x.fillStyle=ra(mx(P[2],-.1),.16);x.fillRect(0,9,W,3);
  x.fillStyle='rgba(255,255,255,.05)';x.fillRect(0,0,W,2);
- return V3T['w'+d]=c}
+ V3T['w'+d]=c;v3Keep('w'+d);return c}
 
 /* ---------- sol + calque monde ---------- */
 function v3Warp(src){
@@ -171,10 +176,9 @@ function exGravel(e){for(const r of e.rocks)if(r.hit&&r.t<1.01){X.save();X.globa
  X.beginPath();X.ellipse(r.x,r.y,15,11,0,0,7);X.fill();X.restore()}}
 
 function v3Shadows(){
- const o=G.room,p=G.p,P=v3PalRoom();
- const blob=(x,y,rx,ry,al)=>{X.save();const g=X.createRadialGradient(x,y,0,x,y,rx);
-  g.addColorStop(0,'rgba(4,2,8,'+al+')');g.addColorStop(.65,'rgba(4,2,8,'+(al*.55)+')');g.addColorStop(1,'rgba(4,2,8,0)');
-  X.translate(x,y);X.scale(1,ry/rx);X.fillStyle=g;X.beginPath();X.arc(0,0,rx,0,7);X.fill();X.restore()};
+ const o=G.room,p=G.p,im=spr('shadow',gShadow);
+ X.save();
+ const blob=(x,y,rx,ry,al)=>{X.globalAlpha=al*1.4;X.drawImage(im,x-rx,y-ry,rx*2,ry*2)};
  blob(p.x,p.y,22,15,.42);
  for(const e of o.e)if(!e.dead)blob(e.x,e.y,e.k=='pr'?26:20,e.k=='pr'?17:13,.34);
  if(o.bs&&o.bs.hp>0)blob(o.bs.x,o.bs.y,62,40,.36);
@@ -188,14 +192,17 @@ function v3Shadows(){
  if(o.wall)blob(o.wall.x,o.wall.y,20,13,.3);
  if(o.tch)blob(o.tch.x,o.tch.y,22,14,.3);
  if(o.port)blob(o.port.x,o.port.y,20,12,.3);
+ X.restore();
 }
 
 /* ---------- murs ---------- */
 function v3Quad(a,b,c,d){X.beginPath();X.moveTo(a[0],a[1]);X.lineTo(b[0],b[1]);X.lineTo(c[0],c[1]);X.lineTo(d[0],d[1]);X.closePath()}
 function v3Ceil(){
  const h=V3X.wh-1,P=v3PalRoom();
- /* bords hauts des murs latéraux : la voûte est la surface au-dessus */
- const A=v3Proj(38,h,22),B=v3Proj(38,h,378),C=v3Proj(300,h,22),D=v3Proj(300,h,378);
+ /* mur du fond (a=602) = bord lointain de la voûte ; a2 = repère proche toujours
+    devant la caméra, pour prolonger les arêtes latérales jusqu'en haut de l'écran */
+ const a2=Math.min(560,Math.max(V3X.ca+70,420));
+ const A=v3Proj(602,h,22),B=v3Proj(602,h,378),C=v3Proj(a2,h,22),D=v3Proj(a2,h,378);
  if(!A||!B||!C||!D)return;
  const up=(p,q)=>{const dy=q[1]-p[1];if(Math.abs(dy)<.01)return [p[0],-14];const t=(-14-p[1])/dy;return [p[0]+(q[0]-p[0])*t,-14]};
  const L=up(A,C),R=up(B,D);
@@ -206,7 +213,7 @@ function v3Ceil(){
  X.fillStyle=g;X.fill();
  /* nervures vers le fond */
  X.strokeStyle='rgba(255,235,200,.045)';X.lineWidth=1;
- for(const b of [90,150,250,310]){const l=v3Proj(300,h-2,b);if(l){X.beginPath();X.moveTo(l[0],l[1]);X.lineTo(A[0]+(b-22)/356*(B[0]-A[0]),A[1]);X.stroke()}}
+ for(const b of [90,150,250,310]){const l=v3Proj(a2,h-2,b);if(l){X.beginPath();X.moveTo(l[0],l[1]);X.lineTo(A[0]+(b-22)/356*(B[0]-A[0]),A[1]);X.stroke()}}
  X.restore();
 }
 function v3WallSeg(a0,a1,b,tex,shade){
@@ -241,7 +248,7 @@ function v3Walls(){
   X.restore();
   if(G.r<5)v3Door(f0,f1,f2,f3);
  }
- /* voûte : ferme le haut de la salle, poutres et chaînes */
+ /* voûte : ferme le haut de la salle au-dessus des murs */
  v3Ceil();
  /* murs latéraux : segments du fond vers l'avant */
  const N=16;
@@ -340,8 +347,6 @@ function v3Props(){
  for(const y of [112,300]){v3Pillar(46,y,19);v3Pillar(354,y,19)}
  /* torches */
  for(const y of [190,390]){v3Torch(28,y,104);v3Torch(372,y,104)}
- /* grand brasero près de la porte */
- const c=v3P(200,80,0);
  /* cristaux / orbes flottants selon le thème */
  const pr=(DKN[G.d].pr||[]).join(' '),colo=P.P[2];
  let kind='gem';
@@ -424,11 +429,10 @@ function v3Boss(b){
  X.save();X.globalCompositeOperation='lighter';X.globalAlpha=.42+.1*Math.sin(G.t*3);
  X.drawImage(glow(b.st=='wind'?'#ff4a3a':b.col),pr[0]-z*k,pr[1]-z*k,z*2*k,z*2*k);X.restore();
  /* télégraphes au sol */
- if(b.pend&&!b.hp){} // garde
  v3Telegraph(b);
  v3At(b.x,b.y,52,()=>drawBoss(b));
 }
-function v3Ring(cx,cy,r,col,a,w,flat){
+function v3Ring(cx,cy,r,col,a,w){
  X.save();X.globalCompositeOperation='lighter';X.strokeStyle=ra(col,a);X.lineWidth=w;
  X.beginPath();
  for(let j=0;j<=32;j++){const an=j/32*6.283,q=v3P(cx+Math.cos(an)*r,cy+Math.sin(an)*r,1);if(!q)continue;j?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])}
@@ -682,7 +686,6 @@ function v3World(){
  v3Fx();
  v3Skfx();
 }
-function v3Draw(){v3World();}
 
 /* bascule 2D / 3D */
 function v3Set(on){

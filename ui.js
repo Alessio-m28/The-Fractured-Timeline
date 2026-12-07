@@ -38,7 +38,7 @@ const pd=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();A.i
 pd('#bA',()=>{inp.tx=null;inp.a=1});pd('#bH',()=>{inp.tx=null;inp.h=1});pd('#bD',()=>inp.dash=1);pd('#bE',()=>inp.use=1);pd('#bP',()=>panel(true));pd('#bQ',()=>inp.q=1);pd('#bX',()=>inp.sk=1);
 /* v26 : joystick fixe en bas à gauche, mais qui vient se placer sous le doigt quand on appuie n'importe où sur la moitié gauche de l'écran */
 const jy=$('#joy'),kn=$('#knob'),jz=$('#jz');let jid=null,jcx=0,jcy=0,jh=60;
-const jm=e=>{let dx=e.clientX-jcx,dy=e.clientY-jcy;const l=Math.hypot(dx,dy),m=jh*.8;if(l>m){dx=dx/l*m;dy=dy/l*m}joy.x=dx/m;joy.y=dy/m;kn.style.transform='translate('+dx+'px,'+dy+'px)'};
+const jm=e=>{let dx=e.clientX-jcx,dy=e.clientY-jcy;const l=Math.hypot(dx,dy),m=jh*.8;if(!(m>0))return;if(l>m){dx=dx/l*m;dy=dy/l*m}joy.x=dx/m;joy.y=dy/m;kn.style.transform='translate('+dx+'px,'+dy+'px)'};
 const jhome=()=>{jy.style.left=jy.style.top=jy.style.bottom='';kn.style.transform='';jy.classList.remove('on')};
 jz.addEventListener('pointerdown',e=>{if(jid!=null)return;A.init();jid=e.pointerId;try{jz.setPointerCapture(jid)}catch(x){}
  jhome();const r=jy.getBoundingClientRect();jh=r.width/2;const hx=r.left+jh,hy=r.top+jh;
