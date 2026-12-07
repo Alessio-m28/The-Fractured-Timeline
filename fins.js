@@ -6,7 +6,7 @@
 const FEND=[
 
 /* 0 · Le Temps Éternel — le monde se répare, puis se défait, et tout recommence */
-{id:0,t:'Le Temps Éternel',c:'#7fe0b0',T:19,w:1,
+{id:0,t:'Le Temps Éternel',c:'#7fe0b0',T:19,
  d:'La timeline se stabilise… mais le monde reste prisonnier d\'un cycle sans fin : les mêmes jours, la même fracture, le même combat.',
  hint:'Un cycle parfait n\'a ni commencement ni fin.',
  fin:'Le monde survit — mais il survivra encore, et encore, identique à lui-même.',
@@ -32,11 +32,11 @@ const FEND=[
  cues:[[1.4,'solve',0,.2],[6.6,'boom',.5,.3],[10,'bwind',.4,0],[15.8,'riser',0,0],[17,'solve',0,.2]]},
 
 /* 1 · La Fracture Absolue — le Fil cède et la réalité se divise en éclats */
-{id:1,t:'La Fracture Absolue',c:'#c9a6ff',T:19,w:1,
+{id:1,t:'La Fracture Absolue',c:'#c9a6ff',T:19,
  d:'La timeline se brise complètement : la réalité se divise en fragments et le monde disparaît dans une dimension instable.',
  hint:'Ce qui est trop tendu finit par céder.',
  fin:'Il ne reste rien à sauver. Tu as vu la dernière seconde du monde.',
- cond:()=>((S.ex&&S.ex.frag)||[]).length>=3,
+ cond:()=>((S.ex&&S.ex.frag)||[]).length>=1,
  sky:[[8,4,18],[30,10,52]],fog:[16,8,34],fd:.02,
  cam:(t,T)=>{const u=sm(t/T);return{p:[lp(0,2,u)*0,lp(2.4,9,u),lp(7,26,u)],t:[0,lp(3,5.5,u),-2],fov:lp(52,66,u)}},
  scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[8,4,18],[30,10,52]];E.fog=[16,8,34];E.fd=.02;
@@ -60,7 +60,7 @@ const FEND=[
  cues:[[3,'crack',.6,0],[5,'crack',.8,.4],[7.5,'boom',1.4,.8],[10,'bwind',1,0],[13,'hitbig',.8,.3],[15.4,'bdeath',1.2,.6]]},
 
 /* 2 · Le Roi du Temps — le héros absorbe le pouvoir du boss final */
-{id:2,t:'Le Roi du Temps',c:'#ffd24a',T:19,w:1,
+{id:2,t:'Le Roi du Temps',c:'#ffd24a',T:19,
  d:'Tu absorbes le pouvoir temporel du boss final et deviens le nouveau maître du temps : la timeline entière attend tes ordres.',
  hint:'Il faut avoir vu la fin une première fois pour oser la prendre.',
  fin:'Tu tiens le Fil. Personne ne t\'a demandé si tu en voulais.',
@@ -85,7 +85,7 @@ const FEND=[
  cues:[[1.6,'riser',0,0],[4.8,'heart',.6,0],[7.6,'boom',1.2,.7],[9.2,'bdeath',.8,.5],[13.4,'solve',0,.4]]},
 
 /* 3 · Le Sacrifice — le héros donne sa vie pour sauver le monde */
-{id:3,t:'Le Sacrifice',c:'#bfe8ff',T:19,w:1,
+{id:3,t:'Le Sacrifice',c:'#bfe8ff',T:19,
  d:'Tu choisis de sacrifier ta propre existence : ta vie contre celle du monde, ton instant contre tous les autres.',
  hint:'Un cœur qui donne tout ne laisse rien derrière lui.',
  fin:'Ton nom ne figure nulle part. C\'est la seule trace que tu pouvais laisser.',
@@ -111,7 +111,7 @@ const FEND=[
  cues:[[1.6,'heart',.5,0],[5,'solve',0,.3],[7.2,'bwind',.8,.6],[9.4,'riser',0,0],[13.4,'solve',0,.4],[16.4,'heal',0,0]]},
 
 /* 4 · Le Monde Perdu — échec, ruines qui dérivent */
-{id:4,t:'Le Monde Perdu',c:'#e8c880',T:19,w:1,
+{id:4,t:'Le Monde Perdu',c:'#e8c880',T:19,
  d:'Tu échoues à sauver la timeline : le monde est détruit, mais certains fragments de réalité subsistent dans le vide.',
  hint:'Il faut avoir beaucoup marché, et survivre de justesse, pour voir ce qui reste quand tout est tombé.',
  fin:'Les ruines dérivent. Quelque part, quelqu\'un finira par les trouver.',
@@ -141,7 +141,7 @@ const FEND=[
  cues:[[2.4,'step',.3,0],[9.6,'boom',.9,.2],[11,'crack',.5,0],[14,'bwind',.3,0]]},
 
 /* 5 · L'Ère du Néant — le Néant prend le monde */
-{id:5,t:'L\'Ère du Néant',c:'#9a6aff',T:19,w:1,
+{id:5,t:'L\'Ère du Néant',c:'#9a6aff',T:19,
  d:'Le pouvoir du Néant prend le contrôle de la réalité : le monde devient une dimension sombre, lente et hostile.',
  hint:'Le vide n\'est pas un lieu. C\'est une faim.',
  fin:'Le Néant a gagné. Il ne lui manquait que toi.',
@@ -169,7 +169,7 @@ const FEND=[
  cues:[[1.6,'heart',.4,0],[4.4,'mgrowl',.6,0],[7.6,'roar',1,0],[10.4,'boom',1.2,.5],[13.4,'bdeath',1,.4],[15.6,'heart',.5,0]]},
 
 /* 6 · Le Retour aux Origines — remonter avant la fracture */
-{id:6,t:'Le Retour aux Origines',c:'#9fe8a0',T:19,w:1,
+{id:6,t:'Le Retour aux Origines',c:'#9fe8a0',T:19,
  d:'Tu remontes jusqu\'au commencement de la timeline et modifies l\'événement qui a provoqué la fracture : le monde repart, différent.',
  hint:'On ne répare bien que ce qu\'on a vu naître.',
  fin:'Tu remontes le Fil jusqu\'à la graine, et tu la laisses pousser autrement.',
@@ -195,11 +195,11 @@ const FEND=[
  cues:[[1.4,'riser',0,0],[5,'tick',.3,0],[8.4,'bwind',.4,0],[11.6,'solve',0,.4],[15,'solve',0,.3]]},
 
 /* 7 · Le Gardien des Fragments — rester entre les timelines */
-{id:7,t:'Le Gardien des Fragments',c:'#a8d8ff',T:20,w:1,
+{id:7,t:'Le Gardien des Fragments',c:'#a8d8ff',T:20,
  d:'Tu décides de rester dans la dimension temporelle pour empêcher les timelines de se perdre : gardien éternel des fragments du temps.',
  hint:'Veiller sur ce qui n\'existe plus est encore une façon d\'exister.',
  fin:'Tu restes entre les éclats. Gardien de ce qui n\'existe plus.',
- cond:()=>((S.ex&&S.ex.frag)||[]).length>=8,
+ cond:()=>((S.ex&&S.ex.frag)||[]).length>=1&&Object.keys((S.ex&&S.ex.sec)||{}).length>=2,
  sky:[[2,6,20],[10,34,70]],fog:[8,20,44],fd:.02,
  cam:(t,T)=>{const u=t/T,a=u*6.283,r=12.5;return{p:[Math.sin(a)*r,lp(3.4,6.6,sm(u)),Math.cos(a)*r],t:[0,3.4,0],fov:52}},
  scene:(c)=>{const t=c.t,E=c.E;E.sky=[[2,6,20],[10,34,70]];E.fog=[8,20,44];E.fd=.02;
@@ -219,7 +219,7 @@ const FEND=[
  cues:[[1.6,'riser',0,0],[5.6,'solve',0,.3],[9.6,'bwind',.4,0],[11.4,'boom',.8,.5],[14,'solve',0,.3]]},
 
 /* 8 · La Réalité Inversée — le Fil tourne à l'envers */
-{id:8,t:'La Réalité Inversée',c:'#ff7ac8',T:19,w:1,
+{id:8,t:'La Réalité Inversée',c:'#ff7ac8',T:19,
  d:'Tu provoques une inversion complète de la timeline : les événements se déroulent à l\'envers et révèlent une réalité alternative.',
  hint:'Il faut avoir recommencé la timeline pour oser la retourner.',
  fin:'Tout tient debout. Tout est à l\'envers.',
@@ -245,7 +245,7 @@ const FEND=[
  cues:[[1.4,'tick',.3,0],[4.4,'bwind',.6,0],[7.6,'boom',1,.6],[10.4,'solve',0,.4],[14,'riser',0,0]]},
 
 /* 9 · La Dernière Timeline — une timeline qui n'a jamais existé */
-{id:9,t:'La Dernière Timeline',c:'#d8e8ff',T:20,w:1,
+{id:9,t:'La Dernière Timeline',c:'#d8e8ff',T:20,
  d:'Tu découvres une timeline cachée qui n\'avait jamais existé : elle devient la nouvelle réalité du monde, et personne ne sait ce qu\'elle contient.',
  hint:'Il faut avoir traversé tous les éclats pour trouver celui qui manquait.',
  fin:'Une timeline que personne n\'avait tissée. Elle t\'attendait.',
@@ -291,10 +291,7 @@ const FinS={
     let p=d===20?.35:.22;
     p+=.04*Math.min(4,S.finStreak||0);
     if(Math.random()>=p)return-1;
-    let tot=0;for(const i of el)tot+=(FEND[i].w||1);
-    let r=Math.random()*tot,k=0;
-    while(k<el.length-1&&r>(FEND[el[k]].w||1)){r-=(FEND[el[k]].w||1);k++}
-    return el[k];
+    return el[Math.floor(Math.random()*el.length)];
   },
   /* enregistre une fin (une seule fois) et renvoie vrai si c'est une découverte */
   record(i){
@@ -338,7 +335,7 @@ const FinS={
     const d=$('#dlg');d.hidden=false;d.onclick=null;
     let h='<div class="box fg"><h3>Galerie des fins</h3><p class="fgn">'+this.n()+' / '+FEND.length+
       ' fins découvertes<small>Les fins s\'ouvrent au hasard après certains boss, au fil des timelines.</small></p><div class="fgrid">';
-    for(const F of FEND){const ok=this.has(F.id);
+    for(const F of this.all()){const ok=this.has(F.id);
       h+='<button class="fcard'+(ok?' ok':'')+'" data-f="'+F.id+'" style="--c:'+F.c+'">'+
         '<span class="fpt">'+(ok?'<img alt="" src="'+this.art(F.id)+'">':'?')+'</span>'+
         '<b>'+(ok?F.t:'???')+'</b><em>'+(ok?'▶ Revoir':'Fin secrète')+'</em></button>'}

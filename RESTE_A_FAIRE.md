@@ -5,6 +5,7 @@
 ## 0. Fins alternatives et cinématiques (v73) — ce qui reste ouvert
 - **Rythme** : deux transitions de phase par boss (trois pour le final) coupent le combat 3,2 s (5 s). Elles sont sautables au doigt, mais un joueur qui enchaîne les phases d'un boss les verra trois fois de suite.
 - **Probabilités** : 22 % par boss de fin d'ère et 35 % au boss final, +4 % par occasion manquée. Réglées au jugé : à ajuster si les fins sortent trop souvent (ou pas assez) sur de vraies parties longues.
+- **Fragments temporels** : l'événement qui les donne est tiré par le hash du donjon, si bien qu'une timeline n'en contient que deux ou trois. Les conditions des fins 1 et 7 sont calées là-dessus (1 fragment, puis 1 fragment + 2 chambres secrètes) et non sur un total inatteignable.
 - **Déclenchement** : une fin alternative peut couper une partie au 2e, 4e… 20e donjon. La progression du donjon est conservée et la timeline se rouvre, mais le joueur perd le fil de sa partie en cours (c'est le principe de la fin, il faut le savoir).
 - **Contenu** : les dix cinématiques utilisent les primitives 3D du jeu (pas de nouvelles images). Les scènes sont volontairement sobres côté décor : ce sont des tableaux symboliques, pas des niveaux joués.
 - **Galerie** : pas de défilement animé ni de tri (ordre fixe des dix fins) ; les indices sont textuels.
