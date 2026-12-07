@@ -171,7 +171,7 @@ const FEND=[
 /* 6 · Le Retour aux Origines — remonter avant la fracture */
 {id:6,t:'Le Retour aux Origines',c:'#9fe8a0',T:19,
  d:'Tu remontes jusqu\'au commencement de la timeline et modifies l\'événement qui a provoqué la fracture : le monde repart, différent.',
- hint:'On ne répare bien que ce qu\'on a vu naître.',
+ hint:'Un monde recommencé plus dur, en Timeline +, laisse voir sa graine.',
  fin:'Tu remontes le Fil jusqu\'à la graine, et tu la laisses pousser autrement.',
  cond:()=>!!S.tp,
  sky:[[40,22,10],[160,190,120]],fog:[90,110,70],fd:.035,
@@ -221,7 +221,7 @@ const FEND=[
 /* 8 · La Réalité Inversée — le Fil tourne à l'envers */
 {id:8,t:'La Réalité Inversée',c:'#ff7ac8',T:19,
  d:'Tu provoques une inversion complète de la timeline : les événements se déroulent à l\'envers et révèlent une réalité alternative.',
- hint:'Il faut avoir recommencé la timeline pour oser la retourner.',
+ hint:'Il faut avoir vu la fin deux fois — ou une fois en Timeline + — pour oser la retourner.',
  fin:'Tout tient debout. Tout est à l\'envers.',
  cond:()=>(S.clr||0)>=2||(S.clrp||0)>=1,
  sky:[[24,4,30],[90,30,110]],fog:[50,16,64],fd:.03,
@@ -296,9 +296,8 @@ const FinS={
   /* enregistre une fin (une seule fois) et renvoie vrai si c'est une découverte */
   record(i){
     if(!S.fin)S.fin={};
-    S.finStreak=0;
     if(S.fin[i]){Save.write(S);return false}
-    S.fin[i]=1;Save.write(S);return true;
+    S.fin[i]=1;S.finStreak=0;Save.write(S);return true;
   },
   /* démarre la cinématique d'une fin sur le moteur existant : la définition est
      passée au moteur (c.fd) pour qu'il n'ait pas à connaître ce module. */
@@ -353,9 +352,12 @@ const FinS={
   /* revoir une cinématique depuis la galerie (le moteur existant fait tout) */
   replay(i){
     if(!FEND[i])return;
-    if(G&&!confirm('Revoir cette fin quittera la partie en cours. Continuer ?'))return;
+    /* depuis la timeline on part d'une partie neuve ; depuis une partie en cours on
+       demande confirmation et on joue la fin sans remplacer la partie avant coup. */
+    const tl=!$('#tl').hidden;
+    if(!tl&&G&&!confirm('Revoir cette fin quittera la partie en cours. Continuer ?'))return;
     const d=$('#dlg');d.hidden=true;d.onclick=null;
-    if(!G){$('#tl').hidden=true;$('#ctl').hidden=false;enter(20)}
+    if(tl||!G){$('#tl').hidden=true;$('#ctl').hidden=false;enter(20)}
     this.open(i,20,1);
   },
   /* miniature propre à chaque fin (200×120), générée une fois puis gardée */

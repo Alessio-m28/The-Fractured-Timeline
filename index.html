@@ -293,13 +293,13 @@ input[type=range]::-moz-range-thumb{width:15px;height:24px;border-radius:3px;bac
 .box.fg{border-color:#8a7ac0;max-width:440px}
 .box .fgn{font-size:14px;opacity:.95;margin-bottom:6px}
 .box .fgn small{display:block;opacity:.7;font-size:12px;margin-top:4px}
-.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:8px 0}
-.box .fcard{display:flex;align-items:center;gap:9px;background:#170f2e;border:1px solid #3a2f5e;border-radius:12px;padding:7px;color:#b9aed6;text-align:left;font:inherit;margin:0;min-height:52px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0}
+.box .fcard{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;column-gap:9px;row-gap:1px;align-items:center;background:#170f2e;border:1px solid #3a2f5e;border-radius:12px;padding:7px;color:#b9aed6;text-align:left;font:inherit;margin:0;min-height:52px;min-width:0;overflow:hidden}
 .box .fcard.ok{border-color:var(--c);color:#f1e6c8;box-shadow:0 0 12px -4px var(--c)}
-.fcard .fpt{width:56px;height:36px;border-radius:8px;background:#0a0714;display:flex;align-items:center;justify-content:center;font:bold 19px serif;color:#6a5a9a;overflow:hidden;flex:0 0 auto}
+.fcard .fpt{grid-row:1/3;grid-column:1;width:56px;height:36px;border-radius:8px;background:#0a0714;display:flex;align-items:center;justify-content:center;font:bold 19px serif;color:#6a5a9a;overflow:hidden}
 .fcard .fpt img{width:100%;height:100%;object-fit:cover;display:block}
-.fcard b{display:block;font-size:12.5px;line-height:1.25}
-.fcard em{font-size:10.5px;opacity:.7;font-style:normal}
+.fcard b{grid-column:2;display:block;font-size:12.5px;line-height:1.25;overflow-wrap:anywhere}
+.fcard em{grid-column:2;font-size:10.5px;opacity:.7;font-style:normal}
 .fhint{font-size:12px;opacity:.8;min-height:30px;margin:4px 0 8px}
 .box.fn{text-align:center;border-color:var(--c);max-width:400px}
 .fart{display:block;margin:0 auto 10px;width:210px;max-width:100%}
@@ -2745,7 +2745,7 @@ function openChest(){const o=G.room,id=G.d+':'+(G.r==5?4:G.r),first=!S.ch.includ
  if(first){const xp=15+G.d*3;gain(xp);L.push({t:'+'+xp+' points d\'expérience',c:'#9be'});const tier=G.bossDead?Math.min(5,(G.d>>2)+2):Math.min(5,(G.d>>2)+(Math.random()<.25?1:0)),it=genEquip(G.d,tier),pq=1+(Math.random()<.5?1:0)+(G.bossDead?2:0);if(G.bossDead)G.item={n:it.n,r:RAR[tier]};S.ch.push(id);{const gg=giveGold(30+G.d*10);L.push({t:'+'+fmt(gg)+' pièces',c:'#ffd24a'})}col=RC[tier];addC('heal',pq);
   L.push({t:it.n,c:col},{t:RAR[tier]+' · '+stStr(it),c:col},{t:'Potion de soin x'+pq,c:'#f88'});{const fi={1:0,3:1,5:2}[G.r];L.push({t:'Fragment de mémoire',c:'#9fd'},{q:LORE.d[G.d][1+(fi==null?2:fi)]})}Save.write(S)}
  else L.push({t:'Le reste du coffre est déjà vidé',c:'#999'});
- o.key=true;o.ct0=G.t;G.sh=Math.max(G.sh,2.5);hSet(G.p.h,'interact');if(G.bossDead)G.win=L.some(l=>l.q)?7:2.4;G.fx={t:0,L,col,D:L.some(l=>l.q)?7.5:4.4};for(let k=0;k<60;k++){const a=R(0,6.28),s=R(40,220);G.pt.push({x:o.ch.x,y:o.ch.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,l:R(.6,1.5),c:k%3?col:'#fff'})}
+ o.key=true;o.ct0=G.t;G.sh=Math.max(G.sh,2.5);hSet(G.p.h,'interact');if(G.bossDead&&G.r==5)G.win=L.some(l=>l.q)?7:2.4;G.fx={t:0,L,col,D:L.some(l=>l.q)?7.5:4.4};for(let k=0;k<60;k++){const a=R(0,6.28),s=R(40,220);G.pt.push({x:o.ch.x,y:o.ch.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,l:R(.6,1.5),c:k%3?col:'#fff'})}
  A.fx('chest')}
 function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slow-dt);dt*=.42}if(G.zm>0)G.zm=Math.max(0,G.zm-dt*1.9);if(G.hv>0)G.hv=Math.max(0,G.hv-dt*2.2);if(G.skc){G.skc.t+=dt;if(G.skc.t>G.skc.D)G.skc=null}if(G.stop>0)G.stop=Math.max(0,G.stop-dt);const fdt=G.stop>0?0:dt;const p=G.p,o=G.room;G.t+=dt;G.sh=Math.max(0,G.sh-dt*30);G.fl=Math.max(0,G.fl-dt*2);for(const n of G.dn)n.t+=dt;{let j=0;for(let i=0;i<G.dn.length;i++){const n=G.dn[i];if(n.t<.9)G.dn[j++]=n}G.dn.length=j}
  if(G.p.dash>0&&Math.random()<.9)G.rf.push({k:'ghost',x:G.p.x,y:G.p.y,t0:G.t,c:'#8cf'});
@@ -2770,7 +2770,7 @@ function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slo
  {let j=0;for(let i=0;i<o.e.length;i++){const e=o.e[i];if(!(e.dead&&e.stT>.55))o.e[j++]=e}o.e.length=j}
  for(const e of o.e){e.x=cl(e.x,BX0,BX1);e.y=cl(e.y,BY0,BY1)}
  const b=o.bs;if(b){if(G.stop>0){bossAnim(b,dt*.12)}else{bossAnim(b,dt);b.h-=dt;b.t+=dt;b.cd-=dt;b.stT+=dt;b.iv-=dt;const ph=Math.min(b.N-1,Math.floor((1-b.hp/b.m)*b.N));b.ph=ph;
-  if(ph>b.pi&&b.hp>0){b.pi=ph;b.st='phase';b.stT=0;b.iv=1.1;b.pend=null;o.b.length=0;G.sh=Math.max(G.sh,10);G.fl=.6;G.an={t:0,s:'Phase '+(ph+1)+' !'};b.cd=1.5;A.fx('roar');if(!G.cin&&!G.dead){G.paused=true;G.cin=mkCin('phase',G.d);G.cin.ph=ph}}
+  if(ph>b.pi&&b.hp>0){b.pi=ph;b.st='phase';b.stT=0;b.iv=1.1;b.pend=null;o.b.length=0;G.sh=Math.max(G.sh,10);G.fl=.6;G.an={t:0,s:'Phase '+(ph+1)+' !'};b.cd=1.5;A.fx('roar');if(!G.cin&&!G.dead&&!G.secBoss){G.paused=true;G.cin=mkCin('phase',G.d);G.cin.ph=ph}}
   if(b.dash>0){b.dash-=dt;b.x=cl(b.x+b.vx*dt,BX0+16,BX1-16);b.y=cl(b.y+b.vy*dt,BY0+40,BY1-20)}else if(b.st!='phase'){b.x+=(200+Math.sin(b.t*.8)*110-b.x)*Math.min(1,dt*3);b.y+=(140-b.y)*Math.min(1,dt*2)}
   if(b.st=='phase'&&b.stT>1.1){b.st='idle';b.stT=0}
   if(b.pend){b.wt-=dt;if(b.wt<=0&&b.hp>0){const a=b.pend;b.pend=null;b.st='atk';b.stT=0;b.a+=.4;{const o2=G.room,n0=o2.b.length;pr(a[1],+a[2],b,p);for(let i=n0;i<o2.b.length;i++)o2.b[i].src={k:'boss',a:a[1]}}b.cd=(a[1]=='charge'?1.9:(2-ph*.2)*.75)*(G.d==20?.6:1);if(G.d==20&&ph>=1){const a2=BS[20][(ph+2)%4];b.p2={a:a2,t:.8};G.an={t:0,s:a[0]+' + '+a2[0]}}}}
@@ -2798,9 +2798,12 @@ function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slo
  for(const k in inp)inp[k]=0}
 /* Fin d'un donjon. Une fin alternative peut être tirée ici (jamais ailleurs) ; au boss final,
    elle ne consomme pas le nœud : la fin principale reste jouable juste après. */
-function finish(){const d=G.d;if(S.cp)delete S.cp[d];if(S.bp)delete S.bp[d];S.cur=-1;
+function finish(){const d=G.d;S.cur=-1;
  const fi=FinS.pick(d,G);
+ /* Au boss final, une fin alternative ne consomme pas le nœud : on garde la salle du boss
+    (cp/bp) pour que la fin principale se rejoue tout de suite après. */
  if(fi>=0&&d==20){Save.write(S);FinS.open(fi,d);G.cin.it=G.item;return}
+ if(S.cp)delete S.cp[d];if(S.bp)delete S.bp[d];
  if(d==20&&!S.done.includes(20)){S.clr=(S.clr||0)+1;if(S.tp)S.clrp=(S.clrp||0)+1}
  if(!S.done.includes(d)){S.done.push(d);gain(40+d*15);AC.chk()}
  if(fi>=0){Save.write(S);FinS.open(fi,d);G.cin.it=G.item}
@@ -4074,7 +4077,7 @@ const FEND=[
 /* 6 · Le Retour aux Origines — remonter avant la fracture */
 {id:6,t:'Le Retour aux Origines',c:'#9fe8a0',T:19,
  d:'Tu remontes jusqu\'au commencement de la timeline et modifies l\'événement qui a provoqué la fracture : le monde repart, différent.',
- hint:'On ne répare bien que ce qu\'on a vu naître.',
+ hint:'Un monde recommencé plus dur, en Timeline +, laisse voir sa graine.',
  fin:'Tu remontes le Fil jusqu\'à la graine, et tu la laisses pousser autrement.',
  cond:()=>!!S.tp,
  sky:[[40,22,10],[160,190,120]],fog:[90,110,70],fd:.035,
@@ -4124,7 +4127,7 @@ const FEND=[
 /* 8 · La Réalité Inversée — le Fil tourne à l'envers */
 {id:8,t:'La Réalité Inversée',c:'#ff7ac8',T:19,
  d:'Tu provoques une inversion complète de la timeline : les événements se déroulent à l\'envers et révèlent une réalité alternative.',
- hint:'Il faut avoir recommencé la timeline pour oser la retourner.',
+ hint:'Il faut avoir vu la fin deux fois — ou une fois en Timeline + — pour oser la retourner.',
  fin:'Tout tient debout. Tout est à l\'envers.',
  cond:()=>(S.clr||0)>=2||(S.clrp||0)>=1,
  sky:[[24,4,30],[90,30,110]],fog:[50,16,64],fd:.03,
@@ -4199,9 +4202,8 @@ const FinS={
   /* enregistre une fin (une seule fois) et renvoie vrai si c'est une découverte */
   record(i){
     if(!S.fin)S.fin={};
-    S.finStreak=0;
     if(S.fin[i]){Save.write(S);return false}
-    S.fin[i]=1;Save.write(S);return true;
+    S.fin[i]=1;S.finStreak=0;Save.write(S);return true;
   },
   /* démarre la cinématique d'une fin sur le moteur existant : la définition est
      passée au moteur (c.fd) pour qu'il n'ait pas à connaître ce module. */
@@ -4256,9 +4258,12 @@ const FinS={
   /* revoir une cinématique depuis la galerie (le moteur existant fait tout) */
   replay(i){
     if(!FEND[i])return;
-    if(G&&!confirm('Revoir cette fin quittera la partie en cours. Continuer ?'))return;
+    /* depuis la timeline on part d'une partie neuve ; depuis une partie en cours on
+       demande confirmation et on joue la fin sans remplacer la partie avant coup. */
+    const tl=!$('#tl').hidden;
+    if(!tl&&G&&!confirm('Revoir cette fin quittera la partie en cours. Continuer ?'))return;
     const d=$('#dlg');d.hidden=true;d.onclick=null;
-    if(!G){$('#tl').hidden=true;$('#ctl').hidden=false;enter(20)}
+    if(tl||!G){$('#tl').hidden=true;$('#ctl').hidden=false;enter(20)}
     this.open(i,20,1);
   },
   /* miniature propre à chaque fin (200×120), générée une fois puis gardée */

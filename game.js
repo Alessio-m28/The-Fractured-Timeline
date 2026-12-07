@@ -243,7 +243,7 @@ function openChest(){const o=G.room,id=G.d+':'+(G.r==5?4:G.r),first=!S.ch.includ
  if(first){const xp=15+G.d*3;gain(xp);L.push({t:'+'+xp+' points d\'expérience',c:'#9be'});const tier=G.bossDead?Math.min(5,(G.d>>2)+2):Math.min(5,(G.d>>2)+(Math.random()<.25?1:0)),it=genEquip(G.d,tier),pq=1+(Math.random()<.5?1:0)+(G.bossDead?2:0);if(G.bossDead)G.item={n:it.n,r:RAR[tier]};S.ch.push(id);{const gg=giveGold(30+G.d*10);L.push({t:'+'+fmt(gg)+' pièces',c:'#ffd24a'})}col=RC[tier];addC('heal',pq);
   L.push({t:it.n,c:col},{t:RAR[tier]+' · '+stStr(it),c:col},{t:'Potion de soin x'+pq,c:'#f88'});{const fi={1:0,3:1,5:2}[G.r];L.push({t:'Fragment de mémoire',c:'#9fd'},{q:LORE.d[G.d][1+(fi==null?2:fi)]})}Save.write(S)}
  else L.push({t:'Le reste du coffre est déjà vidé',c:'#999'});
- o.key=true;o.ct0=G.t;G.sh=Math.max(G.sh,2.5);hSet(G.p.h,'interact');if(G.bossDead)G.win=L.some(l=>l.q)?7:2.4;G.fx={t:0,L,col,D:L.some(l=>l.q)?7.5:4.4};for(let k=0;k<60;k++){const a=R(0,6.28),s=R(40,220);G.pt.push({x:o.ch.x,y:o.ch.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,l:R(.6,1.5),c:k%3?col:'#fff'})}
+ o.key=true;o.ct0=G.t;G.sh=Math.max(G.sh,2.5);hSet(G.p.h,'interact');if(G.bossDead&&G.r==5)G.win=L.some(l=>l.q)?7:2.4;G.fx={t:0,L,col,D:L.some(l=>l.q)?7.5:4.4};for(let k=0;k<60;k++){const a=R(0,6.28),s=R(40,220);G.pt.push({x:o.ch.x,y:o.ch.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,l:R(.6,1.5),c:k%3?col:'#fff'})}
  A.fx('chest')}
 function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slow-dt);dt*=.42}if(G.zm>0)G.zm=Math.max(0,G.zm-dt*1.9);if(G.hv>0)G.hv=Math.max(0,G.hv-dt*2.2);if(G.skc){G.skc.t+=dt;if(G.skc.t>G.skc.D)G.skc=null}if(G.stop>0)G.stop=Math.max(0,G.stop-dt);const fdt=G.stop>0?0:dt;const p=G.p,o=G.room;G.t+=dt;G.sh=Math.max(0,G.sh-dt*30);G.fl=Math.max(0,G.fl-dt*2);for(const n of G.dn)n.t+=dt;{let j=0;for(let i=0;i<G.dn.length;i++){const n=G.dn[i];if(n.t<.9)G.dn[j++]=n}G.dn.length=j}
  if(G.p.dash>0&&Math.random()<.9)G.rf.push({k:'ghost',x:G.p.x,y:G.p.y,t0:G.t,c:'#8cf'});
@@ -268,7 +268,7 @@ function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slo
  {let j=0;for(let i=0;i<o.e.length;i++){const e=o.e[i];if(!(e.dead&&e.stT>.55))o.e[j++]=e}o.e.length=j}
  for(const e of o.e){e.x=cl(e.x,BX0,BX1);e.y=cl(e.y,BY0,BY1)}
  const b=o.bs;if(b){if(G.stop>0){bossAnim(b,dt*.12)}else{bossAnim(b,dt);b.h-=dt;b.t+=dt;b.cd-=dt;b.stT+=dt;b.iv-=dt;const ph=Math.min(b.N-1,Math.floor((1-b.hp/b.m)*b.N));b.ph=ph;
-  if(ph>b.pi&&b.hp>0){b.pi=ph;b.st='phase';b.stT=0;b.iv=1.1;b.pend=null;o.b.length=0;G.sh=Math.max(G.sh,10);G.fl=.6;G.an={t:0,s:'Phase '+(ph+1)+' !'};b.cd=1.5;A.fx('roar');if(!G.cin&&!G.dead){G.paused=true;G.cin=mkCin('phase',G.d);G.cin.ph=ph}}
+  if(ph>b.pi&&b.hp>0){b.pi=ph;b.st='phase';b.stT=0;b.iv=1.1;b.pend=null;o.b.length=0;G.sh=Math.max(G.sh,10);G.fl=.6;G.an={t:0,s:'Phase '+(ph+1)+' !'};b.cd=1.5;A.fx('roar');if(!G.cin&&!G.dead&&!G.secBoss){G.paused=true;G.cin=mkCin('phase',G.d);G.cin.ph=ph}}
   if(b.dash>0){b.dash-=dt;b.x=cl(b.x+b.vx*dt,BX0+16,BX1-16);b.y=cl(b.y+b.vy*dt,BY0+40,BY1-20)}else if(b.st!='phase'){b.x+=(200+Math.sin(b.t*.8)*110-b.x)*Math.min(1,dt*3);b.y+=(140-b.y)*Math.min(1,dt*2)}
   if(b.st=='phase'&&b.stT>1.1){b.st='idle';b.stT=0}
   if(b.pend){b.wt-=dt;if(b.wt<=0&&b.hp>0){const a=b.pend;b.pend=null;b.st='atk';b.stT=0;b.a+=.4;{const o2=G.room,n0=o2.b.length;pr(a[1],+a[2],b,p);for(let i=n0;i<o2.b.length;i++)o2.b[i].src={k:'boss',a:a[1]}}b.cd=(a[1]=='charge'?1.9:(2-ph*.2)*.75)*(G.d==20?.6:1);if(G.d==20&&ph>=1){const a2=BS[20][(ph+2)%4];b.p2={a:a2,t:.8};G.an={t:0,s:a[0]+' + '+a2[0]}}}}
@@ -296,9 +296,12 @@ function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slo
  for(const k in inp)inp[k]=0}
 /* Fin d'un donjon. Une fin alternative peut être tirée ici (jamais ailleurs) ; au boss final,
    elle ne consomme pas le nœud : la fin principale reste jouable juste après. */
-function finish(){const d=G.d;if(S.cp)delete S.cp[d];if(S.bp)delete S.bp[d];S.cur=-1;
+function finish(){const d=G.d;S.cur=-1;
  const fi=FinS.pick(d,G);
+ /* Au boss final, une fin alternative ne consomme pas le nœud : on garde la salle du boss
+    (cp/bp) pour que la fin principale se rejoue tout de suite après. */
  if(fi>=0&&d==20){Save.write(S);FinS.open(fi,d);G.cin.it=G.item;return}
+ if(S.cp)delete S.cp[d];if(S.bp)delete S.bp[d];
  if(d==20&&!S.done.includes(20)){S.clr=(S.clr||0)+1;if(S.tp)S.clrp=(S.clrp||0)+1}
  if(!S.done.includes(d)){S.done.push(d);gain(40+d*15);AC.chk()}
  if(fi>=0){Save.write(S);FinS.open(fi,d);G.cin.it=G.item}
