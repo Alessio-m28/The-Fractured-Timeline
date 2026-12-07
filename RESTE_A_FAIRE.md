@@ -1,6 +1,6 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v29. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v34. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
 
 ## 1. Demandé mais pas réalisé
 - **Bestiaire** : fiche de chaque monstre et boss rencontré, nombre de victoires.
@@ -52,3 +52,4 @@ Ennemis spéciaux (v21), décors uniques des 21 donjons (v20), lore, journal, 42
 - **Boutique et marché (v28)** : l'économie (prix, gains) est calculée par simulation mais pas jouée à la main ; à régler en jouant (30 000 pièces pour l'objet ultime, ~33 000 de revenu sur une partie complète). Pas de vente d'objets, pas de monnaie visible sur les ennemis (le gain se lit en haut à gauche).
 - **Musique iPhone et zoom (v28)** : corrections non vérifiées sur un vrai iPhone.
 - **Armes de la boutique (v29)** : toutes plus fortes que les armes de coffre, donc le jeu devient nettement plus facile dès qu'on en achète une (à partir de 1 700 pièces) ; équilibrage des ennemis et des prix à régler en jouant. Les armures et reliques de la boutique n'ont pas de version exclusive (seulement les armes).
+- **Difficulté des boss (v34)** : dégâts du héros ÷5 contre les boss, boule au quart de l'épée ; durée des combats (surtout le boss final, ~960 coups avec l'arme de départ) non jouée à la main, récompenses des boss inchangées.
