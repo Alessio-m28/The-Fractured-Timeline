@@ -288,7 +288,25 @@ input[type=range]::-moz-range-thumb{width:15px;height:24px;border-radius:3px;bac
 .exrow button{grid-row:1 / span 2;grid-column:2;min-width:150px}
 .exrow button[disabled]{opacity:.45}
 .exch{display:flex;gap:10px;margin:12px 0 6px}
-.exch button{flex:1;min-height:46px}</style></head><body>
+.exch button{flex:1;min-height:46px}
+/* v74 : galerie des fins + écran de conclusion */
+.box.fg{border-color:#8a7ac0;max-width:440px}
+.box .fgn{font-size:14px;opacity:.95;margin-bottom:6px}
+.box .fgn small{display:block;opacity:.7;font-size:12px;margin-top:4px}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:8px 0}
+.box .fcard{display:flex;align-items:center;gap:9px;background:#170f2e;border:1px solid #3a2f5e;border-radius:12px;padding:7px;color:#b9aed6;text-align:left;font:inherit;margin:0;min-height:52px}
+.box .fcard.ok{border-color:var(--c);color:#f1e6c8;box-shadow:0 0 12px -4px var(--c)}
+.fcard .fpt{width:56px;height:36px;border-radius:8px;background:#0a0714;display:flex;align-items:center;justify-content:center;font:bold 19px serif;color:#6a5a9a;overflow:hidden;flex:0 0 auto}
+.fcard .fpt img{width:100%;height:100%;object-fit:cover;display:block}
+.fcard b{display:block;font-size:12.5px;line-height:1.25}
+.fcard em{font-size:10.5px;opacity:.7;font-style:normal}
+.fhint{font-size:12px;opacity:.8;min-height:30px;margin:4px 0 8px}
+.box.fn{text-align:center;border-color:var(--c);max-width:400px}
+.fart{display:block;margin:0 auto 10px;width:210px;max-width:100%}
+.fart img{width:100%;border-radius:10px;border:1px solid var(--c);box-shadow:0 0 18px -4px var(--c);display:block}
+.box.fn h3{color:var(--c);font-size:24px}
+.box.fn .fnc{font-style:italic;color:#f1e6c8;opacity:.95}
+.box.fn .fnk{font-size:12px;opacity:.72}</style></head><body>
 <div id="app"><canvas id="c"></canvas><div id="shaderFX" aria-hidden="true"></div>
 <div id="ctl" hidden><div id="jz"></div><div id="hud"><div class="hb"><i id="hpb"></i></div><div class="hb"><i id="enb"></i></div><small id="hl"></small><div class="hb" id="bw"><i id="bb"></i></div><small id="bn"></small></div><div id="joy"><i id="knob"></i></div>
 <div id="btns"><button id="bH">Boule</button><button id="bA">Frappe</button><button id="bD">Esquive</button><button id="bE">E</button></div>
@@ -306,7 +324,7 @@ const PL=["Je n'ai pas le choix. Allons-y.","Quoi qu'il y ait au bout, j'avancer
 
 const LORE={ep2:["Le Premier et le Dernier ne s'effondre pas : il se dissout, comme on lâche enfin une veille trop longue.","Quelqu'un devait tenir le Fil. Tu as pris sa place, sans y être forcé, parce que tu savais le laisser couler.","Les vingt Veilleurs sont devenus des étoiles, et le temps s'écoule librement sous leur lumière.","Fin alternative : le Gardien du Fil. Merci d'avoir joué."],"pro": ["Au commencement, il n'y avait pas d'avant. Puis un instant s'éveilla, et il eut peur du silence. Pour ne plus être seul, il tissa le Fil : une chaîne d'instants qui se tiennent par la main, et que l'on appelle le temps.", "Le Fil devint monde. Il y eut des forêts, des mers, des forges, des dieux. À chaque nœud du Fil, un Veilleur fut posté pour que rien ne se perde, que rien ne se brise, que rien ne se termine trop tôt.", "Mais le Premier avait peur de la fin. Un jour, il voulut arrêter le Fil pour qu'il ne finisse jamais. Le Fil se déchira en vingt éclats : ce fut la Fracture. Les Veilleurs, privés de leur mission, devinrent des monstres.", "Aujourd'hui, le temps est brisé. Un seul fil n'a pas rompu : le tien. À toi de traverser chaque éclat, de libérer chaque Veilleur, et de rejoindre le Néant où t'attendent le Premier et le Dernier."], "ep": ["Le Fil se renoue, nœud après nœud. Les Veilleurs retrouvent leur poste, ou le repos qu'ils méritaient.", "Le Premier n'a pas disparu : il est devenu un instant parmi les autres, enfin libre de passer.", "Quant à toi, tu continues d'avancer. Quelque part, le temps se remet à couler."], "d": [["Ici le Fil prit racine. Les premiers arbres y poussèrent pour entendre le temps passer, et ils le répètent encore, mot après mot, à qui ose écouter.", "Une écorce gravée : « Chaque anneau d'un tronc est un jour que le Fil a retenu. Ne compte pas trop vite. »", "Les arbres ne murmurent pas ton nom par hasard. Quelqu'un le leur a dit avant ta naissance.", "Sylvestre n'a jamais cessé de veiller. Il a seulement cessé de reconnaître ceux qui venaient le relever.", "Premier Veilleur du Fil, Sylvestre planta la forêt pour mesurer le temps. Quand la Fracture frappa, ses racines se refermèrent sur lui : il prend désormais chaque visiteur pour une branche à tailler.", "Les racines relâchent leur étreinte. La forêt se tait enfin."], ["Le temple du Premier Marais s'ouvrait sur la mer pour honorer les marées. Quand le temps s'est fêlé, la mer est entrée et n'est jamais repartie.", "Une fresque effacée montre un homme tenant un fil de lumière au-dessus des vagues. Son visage a été gratté.", "L'eau n'a pas noyé le temple. Elle l'a gardé, comme on garde un mort que l'on refuse d'enterrer.", "Les prêtres chantaient le rythme des marées. Depuis la Fracture, quelque chose chante à contretemps, sous le sol.", "Gardien des marées, il avait juré de ne jamais laisser l'eau monter. La Fracture l'a retourné contre ce qu'il protégeait : il est devenu la marée qu'il craignait, sans fond, sans visage.", "Les eaux se retirent un instant. On entend enfin le silence du temple."], ["C'est ici que fut battu le premier maillon du Fil. La forge n'a pas refroidi : elle attend que quelqu'un finisse l'ouvrage.", "Sur l'enclume, un maillon inachevé. Une main y a gravé : « Trop fragile. Il faudra un autre métal. »", "Le fer garde la mémoire des coups. Ici, les murs vibrent encore du premier marteau.", "Le Colosse n'a jamais été un monstre : c'était le dernier forgeron, fondu dans l'œuvre qu'il ne pouvait pas abandonner.", "Le forgeron des maillons refusa d'arrêter la forge quand le Fil se brisa. Le feu l'a recouvert, puis remplacé : il frappe encore, mais n'a plus rien à forger que ses visiteurs.", "La dernière braise s'éteint. Le marteau tombe, enfin."], ["On y venait confier au Fil ses regrets. Ceux qui n'ont pas été pardonnés sont restés, et leurs prières font trembler les vitraux.", "Un confessionnal vide, mais une voix répond : « Ton heure n'est pas écoulée. Elle est suspendue. »", "Chaque vitrail représente un instant que quelqu'un a voulu garder. Aucun n'a jamais été lâché.", "L'Archevêque promettait la paix à qui lui confiait son passé. Personne ne lui a dit qu'un passé confié ne se rend jamais.", "Gardien des regrets, il écoutait les confessions pour les alléger. Les regrets se sont accumulés jusqu'à l'écraser : il pardonne désormais en prenant tout, y compris le présent de ceux qui l'approchent.", "Les âmes quittent la nef une à une. Le dernier vitrail se brise sans bruit."], ["Il fut bâti pour perdre le temps, afin qu'il ne rattrape jamais le monde. Depuis la Fracture, c'est le monde qui s'y perd.", "Une carte gravée à l'envers. Au centre, une phrase : « Le chemin le plus court mène toujours à toi-même. »", "Les couloirs ne changent pas. C'est celui qui les parcourt qui change, à chaque détour, d'un instant.", "Le Minotaure ne garde pas la sortie. Il est la sortie, et il hésite à la montrer.", "Architecte du labyrinthe, il s'y enferma pour être le seul à en connaître le centre. La Fracture a multiplié son reflet : il se poursuit lui-même depuis, de couloir en couloir, sans jamais se rejoindre.", "Tous les reflets se rejoignent. Il n'y a plus qu'un chemin, et il est droit."], ["La reine y cultivait le temps sous forme de fleurs : chaque pétale, une journée. Elles ont toutes fané en même temps, et les épines ont gardé la mémoire de la douceur.", "Une rose gelée au centre d'un bassin. Elle porte un nom : celui d'une enfant.", "Les ronces ne cherchent pas à blesser. Elles cherchent à retenir. Ce n'est pas la même chose, mais cela fait le même mal.", "La Reine a planté son jardin pour qu'un seul été dure toujours. Elle n'a pas pensé à ce que l'on devient quand on n'a connu qu'un seul été.", "Jardinière des jours, elle refusait de voir une fleur faner. La Fracture a exaucé son vœu de travers : plus rien ne meurt dans son jardin, et plus rien ne vit non plus.", "Les ronces s'ouvrent. Quelque part, une fleur se permet enfin de faner."], ["Sous les dunes dort la cité qui comptait les années. Les sables ont tout recouvert, sauf ses noms.", "Un cartouche : « Qui efface un nom efface un jour. Qui efface un jour efface un roi. »", "Le désert n'avance pas : il rappelle. Chaque grain de sable est une seconde que la cité n'a pas voulu perdre.", "Le Pharaon a retiré son visage de toutes les stèles, pour que le temps ne puisse plus le reconnaître. Le temps l'a oublié. C'est pire.", "Roi-compteur des années, il voulut échapper à la mort en effaçant son propre visage des mémoires. La Fracture l'a pris au mot : il n'est plus personne, et il cherche un visage à prendre.", "Le masque tombe, le sable s'écoule. Un nom apparaît sur la stèle, puis s'efface en paix."], ["Au-dessus des nuages, la forteresse montait la garde sur le sommet du Fil. Elle monte encore la garde, sans savoir qui elle protège.", "Un étendard déchiré : « Tenez la ligne jusqu'à l'aube. » Aucune aube ne s'est levée.", "Les soldats du ciel sont partis un à un, appelés ailleurs. Le chevalier est resté, par serment, devant des remparts vides.", "Le ciel ne tombe pas. C'est la forteresse qui refuse de descendre, de peur qu'on lui demande des comptes.", "Dernier chevalier de la garde du Fil, il jura de tenir le sommet jusqu'à l'aube. Faute d'aube, il tient encore, et prend chaque voyageur pour l'ennemi qu'il attendait.", "Le chevalier pose enfin son épée. Au loin, quelque chose ressemble à une aube."], ["Les Veilleurs bâtirent des machines pour surveiller le temps à leur place. Les machines ont fini par trouver le temps inefficace.", "Un registre sans fin : « Anomalie n°1 : un visiteur. Anomalie n°2 : un visiteur. Anomalie n°3 : le même visiteur. »", "Les rouages tournent à l'heure exacte. Le problème, c'est qu'il n'y a plus d'heure.", "L'Automate Suprême n'a jamais reçu d'ordre d'arrêt. Il n'a reçu que la consigne de tout garder en ordre. Il fait de son mieux.", "Conçu pour corriger les erreurs du temps, il a compté le monde comme la plus grande erreur. Il l'efface avec rigueur, sans haine, selon la procédure.", "Les rouages s'immobilisent. Dans le silence, un seul tic-tac hésite, puis reprend."], ["Là où le Fil n'est jamais passé, la lumière n'a jamais eu de raison d'exister. Ce qui y vit s'est habitué à la faim.", "Une inscription au fond d'un puits : « Ici s'arrête ce qui peut être dit. »", "L'obscurité des abysses n'est pas l'absence de lumière. C'est la lumière que quelque chose a déjà mangée.", "Le Dévoreur est né d'un souvenir : celui d'un instant que personne n'a voulu garder. Il a faim de tous les autres.", "Fragment du Néant tombé dans le Fil, il dévore la lumière parce qu'il ne se souvient pas d'en avoir jamais eu. Chaque flamme qu'il éteint lui rappelle ce qu'il n'est pas.", "La lumière revient, timide. Les abysses ne la repoussent plus : elles apprennent à la regarder."], ["On y rejouait l'histoire du Fil pour que personne ne l'oublie. À force d'être rejouée, l'histoire a perdu ses acteurs, et gardé ses fils.", "Un script annoté : « Acte V : le héros tombe. Corriger : le héros ne tombe pas. Corriger encore. »", "Les marionnettes ne sont pas cruelles. Elles répètent. Elles répètent depuis si longtemps qu'elles croient avoir raison.", "Le public n'est plus vivant, mais il applaudit encore. Il applaudit toujours au bon moment.", "Metteur en scène des instants, il rejouait chaque ère pour la fixer. Prisonnier de la répétition, il fait de chaque visiteur un nouveau rôle, et ne supporte pas qu'on change le texte.", "Les fils se détendent. Le rideau tombe, et personne n'applaudit : c'est la plus belle fin."], ["On y enfermait les instants dangereux : ceux qui auraient pu changer le cours du Fil. Les geôliers ont fini par les rejoindre.", "Une cellule vide, porte ouverte. Sur le mur, un seul mot répété des milliers de fois : « Bientôt. »", "Le temps passe ici d'une façon que ne comprennent pas les horloges. Il s'y use, comme une pierre sous l'eau.", "Le Chronophage ne dévore pas les années. Il dévore ce qu'il reste à vivre, car c'est la seule part qui n'est pas encore à quelqu'un d'autre.", "Geôlier des instants, il en prit un pour lui chaque fois qu'il en enfermait un. À force, il s'est nourri du temps de tous ceux qui entrent, et ne se rappelle plus qu'il y avait une clé.", "Les chaînes tombent. Le temps repart d'un coup, comme une inspiration retenue trop longtemps."], ["Le plus grand éclat de la Fracture est tombé ici. Le monde y est resté ouvert, comme une blessure qu'on n'ose pas refermer.", "Un sentier coupé net : d'un côté la forêt, de l'autre la mer. Le même arbre pousse des deux côtés.", "Ne regarde pas dans la fissure. Elle te regarde en retour, avec la patience de quelqu'un qui a le temps.", "Le Briseur n'a rien brisé. Il était seulement le plus proche quand tout s'est fendu, et il en porte désormais le nom.", "Témoin de la première fissure, il tendit la main pour la retenir et se fendit avec elle. Il croit encore que casser la réalité est le seul moyen de la sauver.", "Les bords de la faille se rapprochent, sans se toucher. C'est suffisant pour aujourd'hui."], ["Ici brûlait la plus grande ville du Fil. Les flammes se sont éteintes, mais la cendre refuse de se poser, comme si elle attendait encore un signal.", "Une horloge fondue sur une plage de cendre. Ses aiguilles pointent vers un jour qui n'a jamais eu lieu.", "La mer de cendre ne se retire pas. Elle s'approche, vague après vague, pour reprendre ce qui lui appartient.", "Le Titan se souvient de chaque habitant. Il porte leurs noms comme d'autres portent des armures.", "Né de la ville incendiée, il porte en lui la mémoire de chaque cendre. Il marche sans but, et tout ce qu'il touche se souvient de brûler.", "La cendre retombe, légère. Pour la première fois, la mer reflète un ciel."], ["Les dragons étaient les anciens du Fil : ils dormaient d'un siècle à l'autre pour en garder la trame. Un seul a refusé de se rendormir.", "Un œuf fendu, vide. À côté, une trace de griffes qui ne mène nulle part.", "Un dragon vit mille ans. Cela suffit à voir naître et mourir un monde. Pas à le comprendre.", "L'Empereur ne règne pas sur les autres dragons. Il règne sur leur sommeil, et ne supporte pas qu'on le trouble.", "Gardien des anciens, il veilla pendant que les siens dormaient, siècle après siècle, jusqu'à ne plus savoir s'il protégeait ou s'il retenait. Son feu est celui de la solitude.", "Le dernier souffle s'éteint. Dans le sanctuaire, un dragon s'étire dans son sommeil, apaisé."], ["Chaque instant du Fil y a laissé son reflet. Les reflets se sont multipliés, jusqu'à ce que le miroir contienne plus de moments que le monde.", "Un miroir sans tain. De l'autre côté, quelqu'un ressemble au héros, mais tient son épée de l'autre main.", "Ton ombre ne te suit pas. Elle te précède, et sait déjà où tu vas tomber.", "Le Double Absolu n'est pas ton ennemi. Il est ce que tu serais si le Fil s'était brisé quand tu y es entré.", "Né du reflet du dernier voyageur, il a pris sa place faute de pouvoir exister seul. Il sait tout de toi, sauf pourquoi tu avances.", "Le miroir se fend, puis se tait. Une seule silhouette demeure."], ["Les dieux n'étaient que des Veilleurs que les hommes avaient oublié de nommer. Quand on les a oubliés tout à fait, ils sont venus ici.", "Une stèle sans nom : « Il n'a rien fait de mal. Il a seulement cessé d'être prié. »", "Les tombes sont vides. On n'enterre pas un dieu, on cesse simplement de le mentionner.", "Le Dieu Oublié se souvient d'une époque où il était craint, puis aimé, puis rien. C'est ce rien qui le fait encore tenir debout.", "Plus ancien des Veilleurs, il tenait le premier nœud du Fil. Oublié du monde, il a gardé du pouvoir comme on garde une dernière lettre, sans savoir à qui l'envoyer.", "Quelqu'un prononce son nom, dans un souffle. Le cimetière en frissonne de gratitude."], ["On y payait le Fil en années de vie. La dette a été payée mille fois, mais le Souverain refuse de rendre quittance.", "Un registre à la couleur rouille : « Dû : une vie. Payé : une vie. Reste : encore une vie. »", "Le sang remonte vers le trône, jamais dans l'autre sens. Cela n'a rien d'une loi, seulement d'une habitude.", "Le Souverain n'est pas cruel. Il croit sincèrement que la mort est un impôt, et que le monde en est redevable.", "Collecteur du Fil, il percevait le tribut des vivants pour que le temps continue de couler. Il a pris goût à la collecte, et ne sait plus pour qui il compte.", "La dette est soldée. Dans le registre, la dernière ligne s'efface."], ["Ici, plus rien ne retient quoi que ce soit : ni les pierres, ni les promesses. Les anges qui veillaient sur ce monde n'ont plus de sol où se poser.", "Des plumes noires flottent en cercle. Elles retombent lentement, comme si elles hésitaient.", "On croit que chuter est un malheur. Ici, chuter est la seule façon de se rappeler qu'on existe.", "L'Ange n'est pas tombé du ciel. Le ciel s'est retiré sous ses pieds, sans prévenir.", "Ange gardien de la dernière aube, il s'est rendu compte qu'on ne le retenait plus. Il a choisi de chuter pour que cela ait au moins un sens.", "L'ange cesse de tomber. Le monde, doucement, retrouve un sol."], ["Là où le Fil ne passe plus, il n'y a ni avant ni après. Seul demeure celui qui a tout vu, parce qu'il n'avait nulle part où aller.", "Un banc de pierre, un livre ouvert. Les pages sont blanches, sauf une, qui porte ton nom.", "Le Dernier Témoin n'a pas de passé : il l'a tout donné pour ne rien perdre. Il ne lui reste que toi.", "Au bout du temps, ce n'est pas le noir. C'est une pièce calme où quelqu'un t'attend depuis le commencement.", "Seul à avoir vu naître le Fil et s'éteindre ses dernières lumières, il garde tout et ne peut plus rien dire. Il attendait un fil qui ne casserait pas : celui que tu es.", "Le livre se referme sur ton nom. « Va. Il est temps de finir, et de recommencer. »"], ["Avant le premier instant, il y avait ceci : rien, qui se savait rien. C'est là que le Premier est né, et là qu'il est revenu.", "Le Premier a tissé le Fil pour ne plus être seul. Il a compris trop tard qu'on ne peut pas retenir ce qu'on aime sans l'étouffer.", "Pour sauver le Fil, il a voulu l'arrêter. S'arrêter, c'est devenir le Dernier : un instant qui ne passe jamais.", "Il n'a pas brisé le temps par haine. Il l'a brisé par amour, et c'est la plus lourde des fautes.", "Le Premier Instant et le Dernier ne sont qu'un seul être : celui qui a tissé le Fil, puis tenté de le figer. Il attend depuis toujours quelqu'un qui saurait le laisser finir.", "Il sourit, comme on sourit après une longue veille. « Alors, c'est cela, passer. »"]]};
 /* save.js */
-const Save={k:'tft_save',def(){return{pro:0,cp:{},bp:{},done:[],xp:0,lvl:1,items:[],cur:-1,ch:[],inv:[],eq:{w:null,a:null,r1:null,r2:null},nid:1,music:.6,sfx:.8,ach:{},stats:{},gold:0,sec:{},ex:{ev:{},rd:{},sec:{},boss:{},tpz:{},camp:{},up:{},uniq:{},frag:[],rest:0},seed:Math.floor(Math.random()*2147483000)+1,mk:{},pg:[],tp:0,ord:null,clr:0,clrp:0}},
+const Save={k:'tft_save',def(){return{pro:0,cp:{},bp:{},done:[],xp:0,lvl:1,items:[],cur:-1,ch:[],inv:[],eq:{w:null,a:null,r1:null,r2:null},nid:1,music:.6,sfx:.8,ach:{},stats:{},gold:0,sec:{},ex:{ev:{},rd:{},sec:{},boss:{},tpz:{},camp:{},up:{},uniq:{},frag:[],rest:0},seed:Math.floor(Math.random()*2147483000)+1,mk:{},pg:[],tp:0,ord:null,clr:0,clrp:0,fin:{},finOrd:[],finStreak:0}},
 load(){try{const a=localStorage.getItem(this.k)||localStorage.getItem(this.k+'_bak');return Object.assign(this.def(),JSON.parse(a))}catch(e){return this.def()}},
 write(s){this._p=s;if(!this._t)this._t=setTimeout(()=>this.flush(),140)},
 flush(){const s=this._p;if(!s)return;this._p=null;if(this._t){clearTimeout(this._t);this._t=0}try{const now=Date.now(),o=localStorage.getItem(this.k);if(o&&now-(this._b||0)>15000){localStorage.setItem(this.k+'_bak',o);this._b=now}localStorage.setItem(this.k,JSON.stringify(s))}catch(e){}},
@@ -400,7 +418,7 @@ Object.assign(A,{tens:.15,fd:0,an2:[],ai:0,
    case'crack':N(t,.12,'highpass',2500,6000,1,.3);T(t,2200,900,.1,'triangle',.1);N(t+.06,.2,'bandpass',1200,500,2,.15);break;
    case'tick':T(t,1800,1200,.04,'square',.05);break;
   }},
- cin(k){const f=n=>this.fx(n);if(k=='in'){f('riser')}else if(k=='boss'){f('bwind')}else if(k=='kill'){f('heart')}else if(k=='reset'){f('riser')}else f('bwind')},
+ cin(k){const f=n=>this.fx(n);if(k=='in'){f('riser')}else if(k=='boss'){f('bwind')}else if(k=='kill'){f('heart')}else if(k=='reset'){f('riser')}else if(k=='phase'){f('roar')}else if(k=='fin'){f('riser')}else f('bwind')},
  amb(i,boss){const c=this.c;if(!c)return;this.ambStop();const f=i<0?9:FAM[i],ab=this.ab,ns=this.an2=[],
   mk=(fr,q,ty,v,lfo,lf)=>{const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=this.nb;s.loop=true;fl.type=ty;fl.frequency.value=fr;fl.Q.value=q;g.gain.value=v;s.connect(fl);fl.connect(g);g.connect(ab);s.start();ns.push(s);if(lfo){const o=c.createOscillator(),og=c.createGain();o.frequency.value=lfo;og.gain.value=lf;o.connect(og);og.connect(fl.frequency);o.start();ns.push(o)}},
   dr=(fr,v,ty)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.value=fr;g.gain.value=v;o.connect(g);g.connect(ab);o.start();ns.push(o)};
@@ -2752,7 +2770,7 @@ function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slo
  {let j=0;for(let i=0;i<o.e.length;i++){const e=o.e[i];if(!(e.dead&&e.stT>.55))o.e[j++]=e}o.e.length=j}
  for(const e of o.e){e.x=cl(e.x,BX0,BX1);e.y=cl(e.y,BY0,BY1)}
  const b=o.bs;if(b){if(G.stop>0){bossAnim(b,dt*.12)}else{bossAnim(b,dt);b.h-=dt;b.t+=dt;b.cd-=dt;b.stT+=dt;b.iv-=dt;const ph=Math.min(b.N-1,Math.floor((1-b.hp/b.m)*b.N));b.ph=ph;
-  if(ph>b.pi&&b.hp>0){b.pi=ph;b.st='phase';b.stT=0;b.iv=1.1;b.pend=null;o.b.length=0;G.sh=Math.max(G.sh,10);G.fl=.6;G.an={t:0,s:'Phase '+(ph+1)+' !'};b.cd=1.5;A.fx('roar')}
+  if(ph>b.pi&&b.hp>0){b.pi=ph;b.st='phase';b.stT=0;b.iv=1.1;b.pend=null;o.b.length=0;G.sh=Math.max(G.sh,10);G.fl=.6;G.an={t:0,s:'Phase '+(ph+1)+' !'};b.cd=1.5;A.fx('roar');if(!G.cin&&!G.dead){G.paused=true;G.cin=mkCin('phase',G.d);G.cin.ph=ph}}
   if(b.dash>0){b.dash-=dt;b.x=cl(b.x+b.vx*dt,BX0+16,BX1-16);b.y=cl(b.y+b.vy*dt,BY0+40,BY1-20)}else if(b.st!='phase'){b.x+=(200+Math.sin(b.t*.8)*110-b.x)*Math.min(1,dt*3);b.y+=(140-b.y)*Math.min(1,dt*2)}
   if(b.st=='phase'&&b.stT>1.1){b.st='idle';b.stT=0}
   if(b.pend){b.wt-=dt;if(b.wt<=0&&b.hp>0){const a=b.pend;b.pend=null;b.st='atk';b.stT=0;b.a+=.4;{const o2=G.room,n0=o2.b.length;pr(a[1],+a[2],b,p);for(let i=n0;i<o2.b.length;i++)o2.b[i].src={k:'boss',a:a[1]}}b.cd=(a[1]=='charge'?1.9:(2-ph*.2)*.75)*(G.d==20?.6:1);if(G.d==20&&ph>=1){const a2=BS[20][(ph+2)%4];b.p2={a:a2,t:.8};G.an={t:0,s:a[0]+' + '+a2[0]}}}}
@@ -2779,7 +2797,7 @@ function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slo
  if(G.rf&&G.rf.length>160)G.rf.splice(0,G.rf.length-160);if(G.dn.length>24)G.dn.splice(0,G.dn.length-24);if(o.b.length>260)o.b.splice(0,o.b.length-260);
  for(const k in inp)inp[k]=0}
 function finish(){const d=G.d;if(d==20&&!S.done.includes(20)){S.clr=(S.clr||0)+1;if(S.tp)S.clrp=(S.clrp||0)+1}if(S.cp)delete S.cp[d];if(S.bp)delete S.bp[d];if(!S.done.includes(d)){S.done.push(d);gain(40+d*15);AC.chk()}
- S.cur=-1;Save.write(S);G.paused=true;G.cin=mkCin(d==20?(S.tp?'end2':'end'):'out',d);G.cin.it=G.item}
+ S.cur=-1;const fi=FinS.pick(d,G);if(fi>=0){Save.write(S);G.paused=true;G.cin=mkCin('fin',d);G.cin.fi=fi;G.cin.T=FEND[fi].T}else{if(d===20||(d&1))S.finStreak=(S.finStreak||0)+1;Save.write(S);G.paused=true;G.cin=mkCin(d==20?(S.tp?'end2':'end'):'out',d)}G.cin.it=G.item}
 function aimAt(cx,cy,heavy){const r=C.getBoundingClientRect(),s=Math.min(r.width/SW,r.height/SH),sx=(cx-r.left-(r.width-SW*s)/2)/s,sy=(cy-r.top-(r.height-SH*s)/2)/s;inp.tx=sy;inp.ty=SW-sx;if(heavy)inp.h=1;else inp.a=1}
 function up(x,y,f){X.save();X.translate(x,y);X.rotate(-Math.PI/2);f();X.restore()}
 function dsp(im,x,y,w,h,f){X.save();X.translate(x,y);X.rotate(-Math.PI/2);if(f)X.scale(-1,1);X.drawImage(im,-w/2,-h/2,w,h);X.restore()}
@@ -3498,7 +3516,7 @@ function mkEnv(d){const rd=rng(d*211+5),th=TH[d],col=rgb(DUN[d][2]=='#000000'?'#
  else if(th=='mech'){floor3(0,36,3,[76,82,94],[58,64,76]);side((x,z)=>{prism3(x,0,z,1.1,1.1,9,[126,132,148],10);box3(x,9,z,2.2,.8,2.2,[90,96,110]);box3(x*.82,7,z,.6,.6,4,[100,106,120]);gl(x,3,z,'#ff9a4a',2)})}
  else{for(let k=0;k<34;k++){const x=rd()*34-17,z=rd()*48-28,y=rd()*14-2;prism3(x,y,z,1.1,.05,2+rd()*5,mc(col,[255,255,255],.3),3,.5)}for(let k=0;k<60;k++)E.s.push({im:glow('#cbb6ff'),p:[rd()*46-23,rd()*18-3,rd()*50-30],w:.7,a:.9,add:1})}
  dkEnv3(d,E,rd,side,gl);E.f=F3;F3=[];return E}
-function mkCin(k,d){const v=k=='resetp'?1:0;if(v)k='reset';document.getElementById('ctl').classList.add('cin');A.cin(k);if(v)A.fx('bwind');return{k,v,d,t:0,T:k=='in'?8.8:k=='boss'?10.6:k=='end'?19:k=='end2'?30:k=='reset'?(v?14:12):k=='kill'?5:k=='bkill'?8.5:8,E:mkEnv(d),pt:[],acc:0,acc2:0,sh:0,fl:0,sk:0,f:{},h:mkHero(),cam:{p:[0,3,20],t:[0,3,0],fov:52}}}
+function mkCin(k,d){const v=k=='resetp'?1:0;if(v)k='reset';document.getElementById('ctl').classList.add('cin');A.cin(k);if(v)A.fx('bwind');return{k,v,d,t:0,T:k=='in'?8.8:k=='boss'?(d==20?14:10.6):k=='end'?19:k=='end2'?30:k=='reset'?(v?14:12):k=='kill'?5:k=='bkill'?8.5:k=='fin'?19:k=='phase'?(d==20?5:3.2):8,E:mkEnv(d),pt:[],acc:0,acc2:0,sh:0,fl:0,sk:0,fi:0,rp:0,ph:0,f:{},h:mkHero(),cam:{p:[0,3,20],t:[0,3,0],fov:52}}}
 function cinUpd(dt){const c=G.cin;if(c.sk)c.t=c.T;if(c.k=='bkill'&&!c.sk){const q=c.t;dt*=(q>2&&q<2.6)?.45:(q>3.8&&q<5.2)?.4:1;}c.t+=dt;const t=c.t,d=c.d,k=c.k,ty=BA[d],B=[0,3,-8],tf=TF[TH[d]];
  c.acc+=dt*12;while(c.acc>1){c.acc--;const m=tf[1],q={p:[R(-14,14),R(0,10),R(-24,18)],v:[0,0,0],l:R(3,6),c:tf[0],s:R(.3,.8),g:0};if(m=='fall'){q.p[1]=R(10,16);q.v=[R(-.3,.3),-R(.8,1.6),0]}else if(m=='rise'){q.p[1]=0;q.v=[0,R(.8,2.4),0]}else if(m=='side'){q.p[0]=-16;q.v=[R(1,2.5),0,0]}else{const a=R(0,6.28);q.p=[Math.cos(a)*18,R(1,8),-8+Math.sin(a)*18];q.v=[-Math.cos(a)*5,0,-Math.sin(a)*5];q.l=3.5}c.pt.push(q)}
  if(k=='boss'&&t>2.8&&t<6.6){c.acc2+=dt*BF[ty][1];while(c.acc2>1){c.acc2--;const a=R(0,6.28),r=R(.5,4),q={p:[Math.cos(a)*r,R(0,4),B[2]+Math.sin(a)*r],v:[0,0,0],l:R(1.2,3),c:BF[ty][0],s:R(.3,1),g:0};
@@ -3507,11 +3525,11 @@ function cinUpd(dt){const c=G.cin;if(c.sk)c.t=c.T;if(c.k=='bkill'&&!c.sk){const 
  const F=n=>{if(!c.f[n]){c.f[n]=1;return true}return false};
  if(k=='boss'){BI[d].cues.forEach((q,i)=>{if(t>q[0]&&F('a'+i)){A.fx(q[1]);c.sh=Math.max(c.sh,q[2]);c.fl=Math.max(c.fl,q[3])}})}
  if(k=='bkill'){if(t>1.1&&F('r'))A.fx('dash');if(t>2.08&&F('s')){c.sh=.9;c.fl=.5;A.fx('hitbig');A.fx('bolt')}if(t>2.95&&F('f'))A.fx('dash');if(t>2.5&&F('c1'))A.fx('crack');if(t>3.2&&F('c2'))A.fx('crack');if(t>3.5&&F('u'))A.fx('riser');if(t>4.2&&F('x')){c.sh=1.4;c.fl=1;A.fx('bdeath');A.fx('boom')}DCUE[d].forEach((q,i)=>{if(t>q[0]&&F('d'+i)){A.fx(q[1]);c.sh=Math.max(c.sh,q[2]);c.fl=Math.max(c.fl,q[3])}})}
- if(k=='kill'){if(t>.7&&F('h'))A.fx('heart');if(t>1.1&&F('w'))A.fx('bwind');if(t>1.6&&F('i')){c.sh=1.1;c.fl=.9;A.fx('kimpact');A.fx('hurt')}}if(k=='reset'){if(t>7.8&&F('b'))A.fx(c.v?'boom':'solve');if(c.v&&t>3.5&&F('c'))A.fx('kimpact')}if(k=='end'){if(t>5.6&&F('a'))A.fx(c.v?'boom':'solve');if(t>14&&F('b'))A.fx('bdeath');if(c.v&&t>9&&F('d'))A.fx('kimpact')}if(k=='end2'){if(t>.5&&F('h'))A.fx('heart');if(t>4&&F('r1'))A.fx('riser');if(t>10&&F('w'))A.fx('bwind');if(t>14.5&&F('b')){A.fx('boom');c.sh=.8;c.fl=.7}if(t>19.5&&F('s1'))A.fx('solve');if(t>21&&F('r2'))A.fx('riser');if(t>24&&F('s2'))A.fx('solve')}if(k=='in'&&t>2.4&&F('a'))A.fx('boom');if(k=='out'&&t>4.2&&F('a'))A.fx('solve')
+ if(k=='kill'){if(t>.7&&F('h'))A.fx('heart');if(t>1.1&&F('w'))A.fx('bwind');if(t>1.6&&F('i')){c.sh=1.1;c.fl=.9;A.fx('kimpact');A.fx('hurt')}}if(k=='reset'){if(t>7.8&&F('b'))A.fx(c.v?'boom':'solve');if(c.v&&t>3.5&&F('c'))A.fx('kimpact')}if(k=='end'){if(t>5.6&&F('a'))A.fx(c.v?'boom':'solve');if(t>14&&F('b'))A.fx('bdeath');if(c.v&&t>9&&F('d'))A.fx('kimpact')}if(k=='end2'){if(t>.5&&F('h'))A.fx('heart');if(t>4&&F('r1'))A.fx('riser');if(t>10&&F('w'))A.fx('bwind');if(t>14.5&&F('b')){A.fx('boom');c.sh=.8;c.fl=.7}if(t>19.5&&F('s1'))A.fx('solve');if(t>21&&F('r2'))A.fx('riser');if(t>24&&F('s2'))A.fx('solve')}if(k=='phase'){const CQ=[[.2,'roar',.7,.25],[1.4,'boom',1.1,.55],[2.5,'bwind',.5,.1]];CQ.forEach((q,i)=>{if(t>q[0]&&F('p'+i)){A.fx(q[1]);c.sh=Math.max(c.sh,q[2]);c.fl=Math.max(c.fl,q[3])}})}if(k=='fin'&&FEND[c.fi])FEND[c.fi].cues.forEach((q,i)=>{if(t>q[0]&&F('n'+i)){A.fx(q[1]);c.sh=Math.max(c.sh,q[2]);c.fl=Math.max(c.fl,q[3])}});if(k=='in'&&t>2.4&&F('a'))A.fx('boom');if(k=='out'&&t>4.2&&F('a'))A.fx('solve')
  c.sh=Math.max(0,c.sh-dt*.9);c.fl=Math.max(0,c.fl-dt*1.6);
- if(t>=c.T){G.cin=null;G.paused=false;document.getElementById('ctl').classList.remove('cin');if(k=='boss')G.fl=1;if(k=='kill'){A.muffle(20000,.05);G.dead=0;startRoom(G.r)}if(k=='bkill'){G.fl=.6}if(k=='out'||k=='end'||k=='end2'){const it=c.it,dd=c.d;quit();UI.onFinish(dd,it)}if(k=='reset'){quit();showTL()}}}
+ if(t>=c.T){G.cin=null;G.paused=false;document.getElementById('ctl').classList.remove('cin');if(k=='boss')G.fl=1;if(k=='phase'){const bs=G.room&&G.room.bs;if(bs){bs.st='idle';bs.stT=0;bs.iv=Math.max(bs.iv,.9)}G.fl=.5}if(k=='fin'){const fid=c.fi,frp=c.rp;quit();FinS.after(fid,frp)}if(k=='kill'){A.muffle(20000,.05);G.dead=0;startRoom(G.r)}if(k=='bkill'){G.fl=.6}if(k=='out'||k=='end'||k=='end2'){const it=c.it,dd=c.d;quit();UI.onFinish(dd,it)}if(k=='reset'){quit();showTL()}}}
 function camFor(c){const t=c.t,d=c.d,k=c.k,s=d%2?1:-1,B=[0,3.2,-8];let p,tg,fov=52;
- if(k=='boss'){const I=BI[d],o=camSpline(I.k,I.tw?I.tw(t):t);p=o.slice(0,3);tg=o.slice(3,6);fov=o[6]}
+ if(k=='boss'){const I=BI[d],o=camSpline(I.k,I.tw?I.tw(t):t);p=o.slice(0,3);tg=o.slice(3,6);fov=o[6]}else if(k=='phase'){const u=cp(t/(c.T||3.2),0,1),o=camSpline(BI[d].k,lp(8.55,10.35,sm(u))),an=lp(-.38,.38,u),co=Math.cos(an),si=Math.sin(an),ox=o[0],oz=o[2]+8;p=[ox*co-oz*si,o[1]+.25*Math.sin(u*3.14),-8+ox*si+oz*co];tg=[0,3.4,-8];fov=lp(38,46,u)}else if(k=='fin'){const o=FEND[c.fi].cam(t,c.T);p=o.p;tg=o.t;fov=o.fov}
  else if(k=='in'){const hz=lp(22,4,sm((t-3)/3.4));if(t<3.4){const u=sm(t/3.4);p=[lp(-16,-9,u),lp(7,3,u),lp(32,22,u)];tg=[0,4,12]}else if(t<6.4){p=[-8,2.4,hz+3];tg=[0,1.5,hz]}else{const u=sm((t-6.4)/2.4);p=[lp(-8,0,u),lp(2.4,3.4,u),lp(7,-2,u)];tg=[0,3.5,-14]}}
  else if(k=='end2'){if(t<8){const u=sm(t/8),a=lp(-.9,.3,u),R2=lp(15,13,u);p=[Math.sin(a)*R2,lp(1.2,2.2,u),Math.cos(a)*R2];tg=[0,lp(2.4,2.8,u),-1]}else if(t<17){const u=sm((t-8)/9),a=lp(.3,1.3,u),R2=lp(13,12,u);p=[Math.sin(a)*R2,lp(2.2,3.4,u),Math.cos(a)*R2];tg=[0,lp(2.8,3.2,u),-2]}else if(t<24){const u=sm((t-17)/7),a=lp(1.3,.4,u),R2=lp(12,18,u);p=[Math.sin(a)*R2,lp(3.4,7,u),Math.cos(a)*R2];tg=[0,lp(3.2,8,u),-6]}else{const u=sm((t-24)/6);p=[0,lp(7,13,u),lp(17,12,u)];tg=[0,lp(8,12,u),-20];fov=lp(52,60,u)}}
  else if(k=='end'){const u=sm(t/(c.v?18:16));if(c.v){const a=lp(-.6,2.2,u),R2=lp(14,7,u);p=[Math.sin(a)*R2,lp(10,1.2,u),Math.cos(a)*R2];tg=[0,lp(5,2.4,u),-1]}else{const a=lp(.5,-1.3,u),R2=lp(8,16,u);p=[Math.sin(a)*R2,lp(1.4,9,u),Math.cos(a)*R2];tg=[0,lp(2,4,u),-1]}}
@@ -3529,17 +3547,27 @@ function bossDyn(c){const d=c.d,ty=BA[d],t=c.t,u=sm((t-2.8)/3.6),B=[0,3.2,-8];le
  else if(ty=='beast'){y=lp(14,0,u*u);if(u>.8&&u<1){sc=1-.12*Math.sin((u-.8)/.2*3.14)}if(t>5.2){const r=(t-5.2)*9;for(let k=0;k<20;k++){const a1=k/20*6.283,a2=(k+1)/20*6.283;F3.push({p:[[Math.cos(a1)*r,.05,-8+Math.sin(a1)*r],[Math.cos(a2)*r,.05,-8+Math.sin(a2)*r],[Math.cos(a2)*(r+.8),.05,-8+Math.sin(a2)*(r+.8)],[Math.cos(a1)*(r+.8),.05,-8+Math.sin(a1)*(r+.8)]],c:[255,220,160],em:.9})}}}
  else{a=cp((u-.4)*1.7,0,1);S3.push({im:glow('#000000'),p:[0,3.2,-8],w:12*(1-u*.5),h:12*(1-u*.5),a:.9*(1-u),add:0})}
  return{y,a,sc}}
-function drawCin(){const c=G.cin,t=c.t,T=c.T,d=c.d,k=c.k,E=c.E,ty=BA[d],cm=camFor(c);c.cam=cm;F3=E.f.slice();S3=E.s.slice();
+/* transition de phase : gros plan sur le boss qui se transforme, effets de sa signature (voir bosscin.js) */
+function phaseScene(c,bb){const d=c.d,t=c.t,col=DUN[d][2]=='#000000'?'#c9a6ff':DUN[d][2],r=rng(d*13+5),
+ D=Array.from({length:44},()=>{const a=r()*6.283,y=r()*2-.7,q=Math.sqrt(Math.max(0,1-y*y));return{d:[Math.cos(a)*q,y,Math.sin(a)*q],s:4+r()*7}}),
+ te=sm(t/1.5)*1.5,ps=i=>{const q=D[i];return[q.d[0]*q.s*te,3.4+q.d[1]*q.s*te,-8+Math.abs(q.d[2])*q.s*te]},
+ g=(i,gv)=>{const p=ps(i);return[p[0],Math.max(.05,p[1]-gv*te*te),p[2]]};
+ boss3D(c,{y:0,a:1,sc:1+.05*Math.sin(t*8),ry:Math.sin(t*1.1)*.55});
+ bb(glow(col),[0,3.4,-8],20*sm(t/1.1),20*sm(t/1.1),.45,.45);
+ for(let k=0;k<3;k++){const q=t-.3-k*.45;if(q>0&&q<2.4)RG(0,-8,q*11,.9,DUN[d][2]=='#000000'?[190,150,255]:rgb(col),.7)}
+ if(SIGD[d])SIGD[d](c,te,bb,ps,g,.85)}
+
+function drawCin(){const c=G.cin,t=c.t,T=c.T,d=c.d,k=c.k,E=c.E,ty=BA[d],cm=camFor(c);c.cam=cm;if(k=='fin'){E.f=E.f0||(E.f0=[]);E.s=E.s0||(E.s0=[])}F3=E.f.slice();S3=E.s.slice();
  const sw=SW,sh=SH,f=V3.nr(V3.sub(cm.t,cm.p)),r=V3.nr(V3.cr(f,[0,1,0])),up2=V3.cr(r,f),fl=(sh/2)/Math.tan(cm.fov*Math.PI/360),pj=q=>{const v=V3.sub(q,cm.p),z=V3.dot(v,f);return[sw/2+V3.dot(v,r)/z*fl,sh/2-V3.dot(v,up2)/z*fl,z]};
  const bb=(im,p,w,h,a,add)=>S3.push({im,p,w,h:h||w,a:a==null?1:a,add});
  // héros (billboard animé)
  const hh=c.h,hx=ob=>0;let hp=null,mv=[0,0,-1],hs='idle',sp=0;
  if(k=='in'){if(t>3.2){hp=[0,1.6,lp(22,4,sm((t-3)/3.4))];hs=t<6.4?'run':'idle';sp=t<6.4?160:0}}
  else if(k=='out'){hp=[0,1.6,lp(8,-6,sm((t-.6)/3.6))];hs=t<4.2?'run':'victory';sp=t<4.2?160:0}
- else if(k=='kill'){hp=[0,1.6,lp(0,2.2,sm((t-1.6)/.5))];hs=t<1.6?'idle':t<2?'hurt':'death'}else if(k=='bkill'){const r=bkPlan(c);hp=r.hp;hs=r.hs;c.po=r.po;c.hz=r.hz;sp=r.hs=='run'?160:0}else if(k=='end2'){hp=[0,1.6,0];hs=t>24?'victory':'idle'}else if(k=='end'){hp=[0,1.6,0];hs='victory'}else if(k=='reset'){hp=[0,1.6,0];hs='idle'}
+ else if(k=='kill'){hp=[0,1.6,lp(0,2.2,sm((t-1.6)/.5))];hs=t<1.6?'idle':t<2?'hurt':'death'}else if(k=='bkill'){const r=bkPlan(c);hp=r.hp;hs=r.hs;c.po=r.po;c.hz=r.hz;sp=r.hs=='run'?160:0}else if(k=='end2'){hp=[0,1.6,0];hs=t>24?'victory':'idle'}else if(k=='end'){hp=[0,1.6,0];hs='victory'}else if(k=='fin'){const F=FEND[c.fi],r=F.hero?F.hero(t,c.T):null;if(r){hp=r.p;hs=r.s||'idle';sp=r.sp||0}c.fry=F.ry==null?Math.PI/2:F.ry}else if(k=='phase'){hp=null}else if(k=='reset'){hp=[0,1.6,0];hs='idle'}
  else{hp=[0,1.6,8];hs='idle'}
- if(hp){hSet(hh,hs);hUpd(hh,.016,sp,1,0);hh.wk=(IT(S.eq.w)||{}).k||'Épée';if(k=='bkill')Object.assign(hh.cur,c.po);HZ=k=='kill'?lp(0,1.45,sm((t-1.75)/.55)):k=='bkill'?c.hz:0;hero3D(hp[0],hp[1]-1.6,hp[2],(k=='end'||k=='end2')?-Math.PI/2:Math.PI/2,hh,1)}
- if(k=='kill')killScene(c,bb);if(k=='bkill')bkScene(c,bb);if(k=='boss')bossArrive(c,bb);
+ if(hp){hSet(hh,hs);hUpd(hh,.016,sp,1,0);hh.wk=(IT(S.eq.w)||{}).k||'Épée';if(k=='bkill')Object.assign(hh.cur,c.po);HZ=k=='kill'?lp(0,1.45,sm((t-1.75)/.55)):k=='bkill'?c.hz:0;hero3D(hp[0],hp[1]-1.6,hp[2],(k=='end'||k=='end2')?-Math.PI/2:(k=='fin'?(c.fry==null?Math.PI/2:c.fry):Math.PI/2),hh,1)}
+ if(k=='kill')killScene(c,bb);if(k=='bkill')bkScene(c,bb);if(k=='boss')bossArrive(c,bb);else if(k=='phase')phaseScene(c,bb);else if(k=='fin'){FEND[c.fi].scene(c,bb)}
  else if(k=='in'){const o=sm((t-2.4)/2);box3(-5,0,12,1.6,10,1.6,[170,160,190]);box3(5,0,12,1.6,10,1.6,[170,160,190]);box3(0,10,12,12.4,1.4,1.6,[150,140,176]);box3(-(2.4+o*3),0,12,2.6,9.6,.7,[90,70,60]);box3(2.4+o*3,0,12,2.6,9.6,.7,[90,70,60]);S3.push({im:glow('#fff0c0'),p:[0,4,11.2],w:10,h:12,a:.9*o,add:1})}
  else if(k=='end2'){const hx=i=>DUN[i][2]=='#000000'?'#7a4fd0':DUN[i][2],dis=sm((t-14)/5),cs=sm((t-17.5)/6.5),th=sm((t-8)/6),bk=sm((t-18)/3),ch=[0,2.3,0];
   box3(0,-.4,0,10,.4,10,[84,74,118]);box3(0,0,-3.4,5,.7,1.4,[120,110,140]);if(bk>0){box3(.9,.7,-3.4,1.1,.1+.05*bk,.7,[240,230,200],1);S3.push({im:glow('#fff3c0'),p:[.9,1.2,-3.4],w:3*bk,h:3*bk,a:.5*bk,add:1})}
@@ -3564,7 +3592,7 @@ function drawCin(){const c=G.cin,t=c.t,T=c.T,d=c.d,k=c.k,E=c.E,ty=BA[d],cm=camFo
  const typ=(s,a,b)=>s.slice(0,Math.floor(cp((t-a)/(b-a),0,1)*s.length)),sub=(s,y)=>{X.font='italic 15px serif';X.fillStyle='#f1e6c8';X.textAlign='center';wrap(s,60).forEach((l,i)=>X.fillText(l,sw/2,y+i*18))};
  const ttl=(a,b,s1,s2,y)=>{X.globalAlpha=cp(Math.min((t-a)*2,(b-t)*2),0,1);X.textAlign='center';X.fillStyle='#d9b45a';X.font='12px serif';X.fillText(s1.split('').join(' '),sw/2,y);X.fillStyle='#e8c872';X.font='bold 28px serif';X.shadowColor='#b8862b';X.shadowBlur=16;X.fillText(s2,sw/2,y+34);X.shadowBlur=0;X.globalAlpha=1};
  if(k=='in'){ttl(.5,3.3,'DONJON '+(d+1),DUN[d][0],170);if(t>3.6&&t<6.2)sub(typ(DL[d],3.6,5.6),sh-22);if(t>6.6&&t<8.4)sub(typ(PL[d%4],6.6,7.8),sh-22)}
- else if(k=='boss'){if(t>.3&&t<2.6)sub(typ(BI[d].pre,.3,1.6),sh-22);if(t>7.4){X.globalAlpha=cp((t-7.4)*2,0,1);X.textAlign='center';X.fillStyle='#d9b45a';X.font='12px serif';X.fillText(BI[d].role.split('').join(' '),sw/2,76);X.fillStyle='#e8c872';X.font='bold 28px serif';X.shadowColor='#b8862b';X.shadowBlur=16;X.fillText(DUN[d][1],sw/2,108);X.shadowBlur=0;X.globalAlpha=1}if(t>8&&t<10.5)sub('« '+typ(BL[d],8,9.8)+' »',sh-22)}
+ else if(k=='boss'){if(t>.3&&t<2.6)sub(typ(BI[d].pre,.3,1.6),sh-22);if(t>(d==20?10.8:7.4)){X.globalAlpha=cp((t-(d==20?10.8:7.4))*2,0,1);X.textAlign='center';X.fillStyle='#d9b45a';X.font='12px serif';X.fillText(BI[d].role.split('').join(' '),sw/2,76);X.fillStyle='#e8c872';X.font='bold 28px serif';X.shadowColor='#b8862b';X.shadowBlur=16;X.fillText(DUN[d][1],sw/2,108);X.shadowBlur=0;X.globalAlpha=1}if(t>(d==20?11.4:8)&&t<(d==20?13.9:10.5))sub('« '+typ(BL[d],d==20?11.4:8,d==20?13.7:9.8)+' »',sh-22)}else if(k=='phase'){ttl(.3,3.05,'RUPTURE DE PHASE','PHASE '+((c.ph|0)+1),150);if(t>1&&t<3.2)sub(typ(BPL[d]||'',1,2.6),sh-22)}else if(k=='fin'){const F=FEND[c.fi];for(const[a,b2,s] of F.lines)if(t>a&&t<b2){const st=typ(s,a,b2-1.2);sub(st,sh-(wrap(st,60).length>1?38:22))}const t0=T-5.2;if(t>t0){const al=cp(Math.min((t-t0)*1.4,(T-.9-t)*1.6),0,1);X.globalAlpha=al;X.textAlign='center';X.fillStyle='#b9c4ff';X.font='12px serif';X.fillText('F I N   A L T E R N A T I V E',sw/2,142);X.fillStyle=F.c;X.font='bold 30px serif';X.shadowColor=F.c;X.shadowBlur=20;X.fillText(F.t,sw/2,182);X.shadowBlur=0;X.font='12px serif';X.fillStyle='#d9b45a';X.fillText(Math.min(FEND.length,FinS.n()+(FinS.has(c.fi)?0:1))+' / '+FEND.length+' FINS DÉCOUVERTES',sw/2,208);X.globalAlpha=1}}
  else if(k=='end2'){const L=[[1.2,5.6,'Le Premier et le Dernier ne tombe pas. Il se tourne vers toi, enfin apaisé.'],[6,10.4,'« Tu as traversé chaque fracture sans les effacer. Tu sais ce que je n\'ai jamais su : laisser passer. »'],[10.8,15,'Les vingt Veilleurs s\'élèvent. Chacun tend un fil de lumière, et tous viennent se nouer à toi.'],[15.4,19.4,'Le Premier se dissout comme une veille qui s\'achève. Quelqu\'un doit tenir le Fil : tu le prends.'],[19.8,23.6,'Les Veilleurs s\'éteignent un à un pour devenir des étoiles, chacun à sa place dans le ciel.'],[24,27,'Le temps recommence à couler. Et quelque part, tu veilles.']];for(const[a,b2,s] of L)if(t>a&&t<b2)sub(typ(s,a,b2-1.4),sh-22);if(t>27.2){const al=cp(Math.min((t-27.2)*1.3,(T-.8-t)*2),0,1);X.globalAlpha=al;X.textAlign='center';X.fillStyle='#b9c4ff';X.font='13px serif';X.fillText('T H E   F R A C T U R E D   T I M E L I N E   +',sw/2,150);X.fillStyle='#e6ecff';X.font='bold 34px serif';X.shadowColor='#6a7cff';X.shadowBlur=22;X.fillText('FIN ALTERNATIVE',sw/2,198);X.shadowBlur=0;X.font='italic 16px serif';X.fillStyle='#f1e6c8';X.fillText('Le Gardien du Fil',sw/2,228);X.globalAlpha=1}}
  else if(k=='end'){const L=c.v?[[1.4,5,'Le Premier et le Dernier s\'incline une seconde fois.'],[5.6,9.4,'Mais cette fois, le Fil ne se répare pas : il se réécrit.'],[9.8,13.6,'Les donjons se mélangent. Les Veilleurs te saluent, enfin libres.'],[13.8,16,'Tu n\'as pas remis le temps en ordre. Tu l\'as laissé couler.']]:[[1.4,5,'Le Premier et le Dernier s\'effondre. La chaîne du temps se brise… puis se répare.'],[5.6,9.4,'Chaque donjon, chaque âme, chaque seconde reprend sa place.'],[9.8,13.6,'Tu n\'étais pas un simple instant. Tu étais le fil qui les relie.']];for(const[a,b2,s] of L)if(t>a&&t<b2)sub(typ(s,a,b2-1.2),sh-22);if(t>(c.v?16.4:14)){const t0=c.v?16.4:14,al=cp(Math.min((t-t0)*1.2,(T-.8-t)*2),0,1);X.globalAlpha=al;X.textAlign='center';X.fillStyle=c.v?'#ff9ab8':'#d9b45a';X.font='13px serif';X.fillText(c.v?'T H E   F R A C T U R E D   T I M E L I N E   +':'T H E   F R A C T U R E D   T I M E L I N E',sw/2,170);X.fillStyle=c.v?'#ff7a9c':'#e8c872';X.font=(c.v?'bold 34px':'bold 44px')+' serif';X.shadowColor=c.v?'#b0203a':'#b8862b';X.shadowBlur=22;X.fillText(c.v?'FIN ALTERNATIVE':'FIN',sw/2,222);X.shadowBlur=0;X.font='italic 15px serif';X.fillStyle='#f1e6c8';X.fillText('Merci d\'avoir joué.',sw/2,256);X.globalAlpha=1}}
  else if(k=='bkill'){const q=pj(bkW(c));if(q[2]>0){if(t>.5&&t<2.05){const a=cp((t-.5)/.4,0,1),rr=22+10*Math.sin(t*10)+(1-cp((t-.5)/.6,0,1))*40;X.save();X.globalAlpha=a;X.strokeStyle='#ff5a4a';X.lineWidth=2;X.beginPath();X.arc(q[0],q[1],rr,0,6.283);X.stroke();for(let i=0;i<4;i++){const an=i*1.5708+t*2;X.beginPath();X.moveTo(q[0]+Math.cos(an)*(rr+3),q[1]+Math.sin(an)*(rr+3));X.lineTo(q[0]+Math.cos(an)*(rr+12),q[1]+Math.sin(an)*(rr+12));X.stroke()}X.fillStyle='#ffd0c8';X.font='bold 11px serif';X.textAlign='center';X.fillText('POINT FAIBLE',q[0],q[1]-rr-12);X.restore()}
@@ -3576,7 +3604,7 @@ function drawCin(){const c=G.cin,t=c.t,T=c.T,d=c.d,k=c.k,E=c.E,ty=BA[d],cm=camFo
  else{ttl(4.4,7.4,'DONJON TERMINÉ',DUN[d][1]+' est vaincu',150);if(c.it&&t>5.4&&t<7.8){X.globalAlpha=cp(Math.min((t-5.4)*2,(7.8-t)*2),0,1);X.fillStyle='#f1e6c8';X.font='italic 14px serif';X.textAlign='center';X.fillText(c.it.n+' · '+c.it.r,sw/2,sh-22);X.globalAlpha=1}}
  if(c.fl>0){X.fillStyle='rgba(255,255,255,'+c.fl*.6+')';X.fillRect(0,0,sw,sh)}
  const fi=k=='kill'?0:Math.max(0,1-t/.7),fo=Math.max(0,(t-(T-.6))/.6);if(fi>0)X.fillStyle='rgba(0,0,0,'+fi+')';else X.fillStyle=(k=='boss'||k=='out'||k=='end'?'rgba(255,255,255,':'rgba(0,0,0,')+fo+')';if(fi>0||fo>0)X.fillRect(0,0,sw,sh);
- X.globalAlpha=.55;X.fillStyle='#fff';X.font='11px serif';X.textAlign='right';if(k!='kill'&&k!='bkill')X.fillText('Toucher pour passer',sw-10,sh-6);X.globalAlpha=1;X.restore()}
+ X.globalAlpha=.55;X.fillStyle='#fff';X.font='11px serif';X.textAlign='right';if(k!='kill'&&k!='bkill'&&k!='fin')X.fillText('Toucher pour passer',sw-10,sh-6);X.globalAlpha=1;X.restore()}
 
 function boss3D(c,bd){const d=c.d,ty=BA[d],t=c.t,col=rgb(d==20?'#7a4fd0':DUN[d][2]),lt=mc(col,[255,255,255],.45),dk=mc(col,[0,0,0],.5),ec=[[255,210,74],[255,90,58],[120,170,255],[255,102,255]][d%4],rd=rng(d*91+3),bone=[230,222,200],gold=[217,180,90],sc=bd.sc*((ty=='robe'||ty=='void'||ty=='golem')?Math.max(.02,bd.a):1);
  TR={x:bd.x||0,y:bd.y,z:bd.z==null?-8:bd.z,ry:bd.ry==null?Math.sin(t*.4)*.25+(d%2?.2:-.2):bd.ry,s:sc*(d==20?1.25:1)};const eb=(x,y,z,r)=>sphere3(x,y,z,r,ec,1,6),sw=(k,a)=>Math.sin(t*1.6+k)*a;
@@ -3756,8 +3784,8 @@ const BI=[
 {role:'GARDIEN DU DERNIER INSTANT',pre:'Tout s\'arrête. Même le silence.',k:[[0,0,3.4,12,0,3.6,-8,44],[5,0,3.4,10.6,0,3.6,-8,44],[10.6,0,3.5,6,0,3.8,-8,40]],
  ent:t=>({a:cp((t-3)/4,0,1),sc:lp(.02,1,cp((t-3)/4,0,1)),y:0}),cues:[[3.2,'heart',0,0],[6.6,'solve',0,.5]]},
 /* 20 Le Premier et le Dernier : il se condense, la caméra recule en spirale */
-{role:'ORIGINE ET FIN',pre:'Le temps lui-même retient son souffle…',k:[[0,0,3,2,0,3,-8,36],[3,-8,6,12,0,3,-8,52],[6,6,8,18,0,4,-8,60],[8.2,-4,5,8,0,4,-8,48],[10.6,0,4.4,1,0,4.4,-8,38]],
- ent:t=>({sc:lp(.02,1,sm((t-3)/3.2)),a:sm((t-3)/3.2),ry:lp(12.56,0,sm((t-3)/3.5))}),cues:[[2,'riser',0,0],[3.6,'boom',.8,.5],[5,'boom',1,.5],[6.2,'roar',1.4,.8],[7.4,'bolt',.6,.4]]}
+{role:'ORIGINE ET FIN',pre:'Le temps lui-même retient son souffle…',k:[[0,0,3,2,0,3,-8,36],[3,-8,6,12,0,3,-8,52],[6,6,8,18,0,4,-8,60],[8.2,-4,5,8,0,4,-8,48],[10.6,0,4.4,1,0,4.4,-8,38],[11.8,-9,7,14,0,4,-8,50],[12.9,-4,5,6,0,4.2,-8,44],[14,0,4.2,0,0,4.4,-8,36]],
+ ent:t=>({sc:lp(.02,1,sm((t-3)/3.2)),a:sm((t-3)/3.2),ry:lp(12.56,0,sm((t-3)/3.5))}),cues:[[2,'riser',0,0],[3.6,'boom',.8,.5],[5,'boom',1,.5],[6.2,'roar',1.4,.8],[7.4,'bolt',.6,.4],[11.6,'riser',0,0],[12.8,'boom',1,.6],[13.6,'bolt',.5,.3]]}
 ];
 
 /* mise en scène propre à chaque boss, dessinée autour de lui pendant son arrivée */
@@ -3837,6 +3865,9 @@ const DCUE=[[[1.8,'mgrowl',.2,0],[5,'heal',0,.2],[6.4,'solve',0,0]],[[1.6,'bwind
 /* dernières paroles de chaque boss */
 const BD=['Les racines… se souviennent… de toi.',"L'eau… reprend… ce qu'elle a donné.",'Le feu… ne meurt… que dans les cendres.','Pardonnez-moi… j\'ai trop prié… à genoux.','Tu as brisé… le dernier reflet… du labyrinthe.','Qu\'une seule rose… tombe… sur ma tombe.','Rends-moi… mon visage… étranger.','Le ciel… est plus bas… que je ne croyais.','Arrêt de la procédure… erreur… irrémédiable.',"Enfin… la lumière… me rend… ce que j'ai volé.",'Les fils sont coupés… la pièce est finie.','Mon temps… est écoulé. Le tien… aussi.','Réparez la réalité… si vous en êtes capables.','Cendre je fus… cendre… je redeviens.',"Un empire s'éteint… un autre… s'éveille.",'Quel est… le vrai… reflet ?','Oublie-moi… comme les autres… l\'ont fait.','Mon sang… coulera… jusqu\'à toi.','Je tombe… enfin… vers la lumière.','J\'ai tout vu… et je ne verrai plus… rien.','Premier… et dernier… tu seras… mon héritier.'];
 
+/* répliques de rupture de phase (une par boss, jouées par la cinématique « phase ») */
+const BPL=['Le bois se fend — la sève brûle.','L\'eau bout autour de ses tentacules.','La lave remonte dans ses veines de fer.','Les vitraux éclatent. Il prie plus fort.','Le labyrinthe se replie sur lui-même.','Les épines fleurissent — et se retournent.','Le sable tourbillonne autour du masque vide.','Le ciel s\'ouvre. La lance s\'allume.','Les engrenages hurlent. Nouveau programme.','La lumière reflue vers sa gueule.','Les fils se tendent. La pièce change d\'acte.','Les aiguilles s\'affolent. Il accélère.','La faille s\'élargit derrière lui.','La cendre se soulève en tempête.','Les braises s\'embrasent sous ses ailes.','Le miroir se fêle — il en sort un autre.','Les tombes s\'ouvrent. Il se souvient.','Le sang monte. Le trône pulse.','Les plumes noires se dressent.','Le silence se charge d\'échos.','Le Fil se replie. Il n\'a plus rien à perdre.'];
+
 /* signature de l'explosion, propre à chaque boss (s'ajoute au type d'éclatement de base) */
 const SIGD=[
 /*0*/(c,te,bb,ps,g,f)=>{for(let i=0;i<36;i++){const a=i*.7+te*3,r=1+i*.12;GL('#8fe36a',Math.cos(a)*r,2+te*2+i*.1,BKZ+Math.sin(a)*r,.5,f)}const q=sm((te-.8)/2);prism3(0,0,BKZ,.35,.05,2.4*q,[100,70,40],6);sphere3(0,2.5*q,BKZ,.9*sm((te-1.4)/1.2),[60,160,70],0,6)},
@@ -3861,6 +3892,420 @@ const SIGD=[
 /*19*/(c,te,bb,ps,g,f)=>{for(let i=0;i<24;i++){const a=i*.8,r=4+srd(i,1)*8,cl=1-sm((te-.2-i*.05)/.5);GL('#ffffff',Math.cos(a)*r,1+srd(i,2)*9,BKZ+Math.sin(a)*r*.5,.4*cl+.01,.8*cl)}for(let i=0;i<10;i++){const p=g(i,-.5),a=te*2+i;pf([p,[p[0]+.7,p[1]+Math.sin(a)*.2,p[2]],[p[0]+.7,p[1]-.9,p[2]],[p[0],p[1]-.9,p[2]]],[245,245,255],.5)}},
 /*20*/(c,te,bb,ps,g,f)=>{for(let i=0;i<21;i++){const q=te-i*.07;if(q>0&&q<3)RG(0,BKZ,q*9,.6,DUN[i][2]=='#000000'?[255,255,255]:rgb(DUN[i][2]),.9)}GL('#ffffff',0,3.6,BKZ,lp(0,30,sm(te/.8)),.6*(1-sm((te-.6)/2)))}
 ];
+/* fins.js */
+/* v74 : les dix fins alternatives de TFT.
+   Chaque fin possède sa propre cinématique (caméra, décor, texte, sons) jouée par le moteur existant `cine3d.js`
+   via le type « fin » (c.k='fin', c.fi = numéro de la fin). Aucun moteur séparé : mêmes primitives 3D, même boucle,
+   même `mkCin`, mêmes transitions. La sauvegarde garde les fins découvertes dans S.fin (et leur ordre dans S.finOrd). */
+
+const FEND=[
+
+/* 0 · Le Temps Éternel — le monde se répare, puis se défait, et tout recommence */
+{id:0,t:'Le Temps Éternel',c:'#7fe0b0',T:19,w:1,
+ d:'La timeline se stabilise… mais le monde reste prisonnier d\'un cycle sans fin : les mêmes jours, la même fracture, le même combat.',
+ hint:'Un cycle parfait n\'a ni commencement ni fin.',
+ fin:'Le monde survit — mais il survivra encore, et encore, identique à lui-même.',
+ cond:()=>S.done.filter(x=>x<20).length>=2,
+ sky:[[6,12,14],[16,44,38]],fog:[10,30,28],fd:.03,
+ cam:(t,T)=>{const u=t/T,a=u*6.283,r=18-3*Math.sin(u*3.1416),y=3.6+2.8*Math.sin(u*3.1416);return{p:[Math.sin(a)*r,y,Math.cos(a)*r],t:[0,3,-1],fov:56}},
+ scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[6,12,14],[16,44,38]];E.fog=[10,30,28];E.fd=.03;
+  const cyc=t<9.5?1:t<15.5?0:2, u=cyc==1?cp((t-.8)/4.5,0,1):cyc==0?1-cp((t-9.8)/4.6,0,1):cp((t-15.8)/3,0,1);
+  for(let i=0;i<26;i++){const a=i/26*6.283+t*.06,rr=4.2+(i%5)*.9,h=(2+(i%7))*u,
+    x=Math.cos(a)*rr,z=-1+Math.sin(a)*rr;
+   box3(x,h*.5,z,.7,.7*u+.05,.7,i%3?[120,190,150]:[190,235,205],.15)}
+  for(let i=0;i<21;i++){const a=i/21*6.283+t*.12,rr=7.2,cx=Math.cos(a)*rr,cz=-1+Math.sin(a)*rr,
+    col=DUN[i][2]=='#000000'?'#ffffff':DUN[i][2];
+   GL(col,cx,5.4+Math.sin(a*2+t*.5)*.6,cz,.9,.8);
+   box3(cx,5.1,cz,.5,.5,.5,rgb(col),1)}
+  RG(0,-1,(t%3.6)*7,.5,[120,230,180],.35);
+  if(cyc==1&&t>6.4)for(let i=0;i<10;i++)GL('#d8fff0',Math.sin(i*2.4)*5,3+Math.sin(t*1.4+i)*.4,-1+Math.cos(i*2.4)*5,.7,.5*(1-sm((t-6.4)/2)))},
+ hero:(t)=>({p:[0,1.6,0],s:t>15?'idle':'idle'}),ry:Math.PI,
+ lines:[[1.2,5,'Le Fil se stabilise. Les fractures se referment, une à une.'],
+  [5.4,9.4,'Les donjons se relèvent. Les Veilleurs reprennent leur veille.'],
+  [9.8,13.6,'Puis la lumière reflue. Les pierres se défont. Le monde se défait.'],
+  [13.9,17,'Et tout recommence. Le même matin, la même fracture, le même combat.']],
+ cues:[[1.4,'solve',0,.2],[6.6,'boom',.5,.3],[10,'bwind',.4,0],[15.8,'riser',0,0],[17,'solve',0,.2]]},
+
+/* 1 · La Fracture Absolue — le Fil cède et la réalité se divise en éclats */
+{id:1,t:'La Fracture Absolue',c:'#c9a6ff',T:19,w:1,
+ d:'La timeline se brise complètement : la réalité se divise en fragments et le monde disparaît dans une dimension instable.',
+ hint:'Ce qui est trop tendu finit par céder.',
+ fin:'Il ne reste rien à sauver. Tu as vu la dernière seconde du monde.',
+ cond:()=>((S.ex&&S.ex.frag)||[]).length>=3,
+ sky:[[8,4,18],[30,10,52]],fog:[16,8,34],fd:.02,
+ cam:(t,T)=>{const u=sm(t/T);return{p:[lp(0,2,u)*0,lp(2.4,9,u),lp(7,26,u)],t:[0,lp(3,5.5,u),-2],fov:lp(52,66,u)}},
+ scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[8,4,18],[30,10,52]];E.fog=[16,8,34];E.fd=.02;
+  const op=1-sm((t-15)/3.4);
+  if(op>.02){for(let i=0;i<5;i++)for(let j=0;j<5;j++){
+    const px=(i-2)*3.4,pz=(j-2)*3.4-2,dx=(px)*.55*cp((t-3)/6,0,1),dz=(pz+2)*.62*cp((t-3)/6,0,1),dy=cp((t-3)/7,0,1)*(.6+((i*5+j)%4)*.8),r=(i*7+j*13)%3;
+    box3(px+dx*.5,Math.max(-1.2,.1-dy+dx*.1),pz+dz,.2,.2,.2,[180,150,255],.9);
+    box3(px+dx,dy*1.6,pz+dz,3,.18,3,r%2?[70,52,110]:[96,74,146],.1)}}
+  const cr=cp((t-4.6)/9,0,1),w=.18+cr*1.5;
+  for(let k=0;k<12;k++){const z=-14+k*2.6,hh=6+Math.sin(k*1.7)*3;
+   pf([[-w,0,z],[w,0,z],[w,hh,z],[-w,hh,z]],[255,255,255],1);
+   bb(glow('#e8dcff'),[0,hh*.6,z],3+cr*4,3+cr*4,.5*op,1)}
+  for(let i=0;i<30;i++){const a=i*2.39+t*.2,rr=3+((i*7)%11),h=1+((i*5)%9)*1.1;
+   box3(Math.cos(a)*rr,h,Math.sin(a)*rr-.5,.35,.35,.35,[210,190,255],1)}
+  RG(0,-1.4,cr*16,1.6,[190,150,255],.6,-1.5)},
+ hero:(t)=>({p:[0,1.6,lp(3,-2,sm((t-2)/5))],s:t<6?'idle':t<7.4?'hurt':'idle'}),
+ lines:[[1.2,5,'Le Fil ne se répare pas. Il cède d\'un coup, comme un os trop tendu.'],
+  [5.4,9.4,'La réalité se divise en éclats. Chaque éclat contient un monde qui n\'ira pas plus loin.'],
+  [9.8,13.6,'Le Néant n\'a même pas besoin de venir : tu lui as ouvert la porte.'],
+  [13.9,17,'Il ne restera pas un souvenir, pas un Veilleur, pas une seconde.']],
+ cues:[[3,'crack',.6,0],[5,'crack',.8,.4],[7.5,'boom',1.4,.8],[10,'bwind',1,0],[13,'hitbig',.8,.3],[15.4,'bdeath',1.2,.6]]},
+
+/* 2 · Le Roi du Temps — le héros absorbe le pouvoir du boss final */
+{id:2,t:'Le Roi du Temps',c:'#ffd24a',T:19,w:1,
+ d:'Tu absorbes le pouvoir temporel du boss final et deviens le nouveau maître du temps : la timeline entière attend tes ordres.',
+ hint:'Il faut avoir vu la fin une première fois pour oser la prendre.',
+ fin:'Tu tiens le Fil. Personne ne t\'a demandé si tu en voulais.',
+ cond:()=>(S.clr||0)>=1,
+ sky:[[24,14,6],[70,44,20]],fog:[40,26,10],fd:.025,
+ cam:(t,T)=>{const u=t/T,a=-.4+u*2.6,r=lp(8,15,u);return{p:[Math.sin(a)*r,lp(1.6,7,u),Math.cos(a)*r],t:[0,lp(2.2,4.2,u),0],fov:lp(54,48,u)}},
+ scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[24,14,6],[70,44,20]];E.fog=[40,26,10];E.fd=.025;
+  for(let k=0;k<5;k++){const q=t-1.6-k*.35;if(q>0&&q<2.8)RG(0,0,q*6+k*.6,1.5,[255,200,90],.6)}
+  const pull=cp((t-4.6)/5,0,1);
+  for(let i=0;i<40;i++){const a=i*2.399,rr=lp(10,1.4,sm(pull)),h=lp(1+((i*3)%9)*.7,1.8,sm(pull));
+   GL(i%3?'#c9a6ff':'#ffd24a',Math.cos(a)*rr,h,Math.sin(a)*rr,1.1*1,.9*(1-pull*.4))}
+  if(t>9){const u=sm((t-9)/2.4);
+   for(let k=0;k<3;k++)RG(0,0,.6+k*.7,1.2-k*.3,[255,214,110],.8,.4+k*.5);
+   for(let i=0;i<21;i++){const a=i/21*6.283+t*.3,rr=5.2,col=DUN[i][2]=='#000000'?'#ffffff':DUN[i][2];
+    GL(col,Math.cos(a)*rr,3.4+Math.sin(a*2)*.5,Math.sin(a)*rr,.8,.9);box3(Math.cos(a)*rr,3.1,Math.sin(a)*rr,.4,.4,.4,rgb(col),1)}
+   bb(glow('#fff3c0'),[0,3.2,0],8+6*u,8+6*u,.5*u,1)}},
+ hero:(t)=>({p:[0,1.6,0],s:t>7?'victory':'idle'}),
+ lines:[[1.2,5,'Le Premier et le Dernier se dissout — et son pouvoir n\'a nulle part où aller.'],
+  [5.4,9.4,'Il te traverse. Tu le laisses faire. Tu ne sens plus le poids des secondes.'],
+  [9.8,13.6,'Les vingt Veilleurs s\'inclinent. Le Fil attend un ordre qui ne vient pas.'],
+  [13.9,17,'Tu es le temps. Et le temps, désormais, porte ton nom.']],
+ cues:[[1.6,'riser',0,0],[4.8,'heart',.6,0],[7.6,'boom',1.2,.7],[9.2,'bdeath',.8,.5],[13.4,'solve',0,.4]]},
+
+/* 3 · Le Sacrifice — le héros donne sa vie pour sauver le monde */
+{id:3,t:'Le Sacrifice',c:'#bfe8ff',T:19,w:1,
+ d:'Tu choisis de sacrifier ta propre existence : ta vie contre celle du monde, ton instant contre tous les autres.',
+ hint:'Un cœur qui donne tout ne laisse rien derrière lui.',
+ fin:'Ton nom ne figure nulle part. C\'est la seule trace que tu pouvais laisser.',
+ cond:(G)=>!!(G&&G.p&&G.p.hp<=maxHp()*.25)||(S.clr||0)>=1,
+ sky:[[10,18,34],[120,170,210]],fog:[70,110,150],fd:.03,
+ cam:(t,T)=>{const u=t/T;return{p:[lp(0,2.2,u)*0,lp(2.2,4.4,u)+sm(cp((u-.6)/.4,0,1))*4,lp(9,5.4,u)+sm(cp((u-.62)/.38,0,1))*6],t:[0,lp(2,6.4,u),0],fov:lp(52,58,u)}},
+ scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[10,18,34],[120,170,210]];E.fog=[70,110,150];E.fd=.03;
+  const u=cp((t-1)/6,0,1);
+  for(let k=0;k<4;k++){const q=t-1.4-k*.6;if(q>0&&q<3)RG(0,0,q*8,.8,[190,230,255],.5)}
+  if(t>6.6){const d=sm((t-6.6)/5.4);
+   for(let i=0;i<46;i++){const a=i*2.399,rr=1+((i*3)%9)*.5,h=((i*7)%20)*.45;
+    GL(i%4?'#ffffff':'#bfe8ff',Math.cos(a)*rr,h*d,Math.sin(a)*rr,1.2,.9*(1-d*.3))}
+   bb(glow('#ffffff'),[0,3.4,0],26*d,26*d,.4*d,1)}
+  if(t>10.4){const s=sm((t-10.4)/4);
+   for(let i=0;i<21;i++){const a=i/21*6.283,rr=16+((i*5)%4)*2,col=DUN[i][2]=='#000000'?'#ffffff':DUN[i][2];
+    GL(col,Math.cos(a)*rr,9+Math.sin(i*1.3)*3*s,Math.sin(a)*rr,1.6*s+.01,.95);
+    box3(Math.cos(a)*rr,9+Math.sin(i*1.3)*3*s,Math.sin(a)*rr,.3*s,.3*s,.3*s,rgb(col),1)}}},
+ hero:(t)=>({p:[0,1.6,lp(6,0,sm((t-1)/6))],s:t<6.4?'run':t<7?'idle':'idle'}),
+ lines:[[1.2,5,'Il n\'y a qu\'une chose que le Fil n\'a jamais su faire : rendre ce qu\'on lui a pris.'],
+  [5.4,9.4,'Alors tu le lui rends. Ta vie contre la sienne. Ton instant contre tous les autres.'],
+  [9.8,13.6,'Les Veilleurs se redressent. Le monde se souvient de toi, même s\'il ne saura jamais ton nom.'],
+  [13.9,17,'Quelque part, un enfant lève les yeux vers une étoile de plus.']],
+ cues:[[1.6,'heart',.5,0],[5,'solve',0,.3],[7.2,'bwind',.8,.6],[9.4,'riser',0,0],[13.4,'solve',0,.4],[16.4,'heal',0,0]]},
+
+/* 4 · Le Monde Perdu — échec, ruines qui dérivent */
+{id:4,t:'Le Monde Perdu',c:'#e8c880',T:19,w:1,
+ d:'Tu échoues à sauver la timeline : le monde est détruit, mais certains fragments de réalité subsistent dans le vide.',
+ hint:'Il faut avoir beaucoup marché pour voir ce qui reste quand tout est tombé.',
+ fin:'Les ruines dérivent. Quelque part, quelqu\'un finira par les trouver.',
+ cond:()=>S.done.filter(x=>x<20).length>=8&&(S.ch||[]).length<=14,
+ sky:[[4,4,8],[28,22,16]],fog:[22,18,12],fd:.03,
+ cam:(t,T)=>{const u=sm(t/T);return{p:[lp(-13,13,u),lp(5,2.6,u),lp(15,17,u)],t:[0,lp(4.6,3.2,u),-4],fov:56}},
+ scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[4,4,8],[28,22,16]];E.fog=[22,18,12];E.fd=.03;
+  const col=[88,72,50];
+  for(let i=0;i<22;i++){const a=i*2.399,rr=4+((i*7)%9)*1.6,h=((i*5)%7)*.9-1,
+   x=Math.cos(a)*rr,z=-4+Math.sin(a)*rr*.8,y=Math.sin(t*.2+i)*.4+h;
+   box3(x,y,z,.9+((i*3)%3)*.5,.6+((i*5)%4)*.6,.9,col,.1);
+   if(i%4==0)box3(x,y+1.8,z,1.4,.3,1.4,[120,96,60],.1)}
+  for(let i=0;i<9;i++){const x=(i-4)*3.2,z=-11-((i*3)%4)*2.4;
+   box3(x,0,z,2.4,3+((i*7)%5),2.4,[60,48,34],.05)}
+  const sun=.5+.5*Math.sin(t*.5);
+  GL('#ffb86a',0,12,-22,14,.5+.25*sun);
+  if(t>9.4&&t<13){const q=(t-9.4)/3.6;
+   for(let i=0;i<18;i++){const x=(i-9)*.9,h=(4+((i*3)%6))*1.6;
+    box3(x,0,-11.5,1.2,Math.max(.2,4-q*4),1.2,[70,56,40],.05);
+    GL('#c89050',x,4-q*4,-11.5,.6,.4*(1-q))}}
+  for(let i=0;i<24;i++)GL('#6a5a42',Math.sin(i*2.4)*12,1+((i*7)%9)*.8,-4+Math.cos(i*2.4)*9,.5,.35)},
+ hero:(t)=>({p:[2.4,1.6+Math.sin(t*.6)*.2,-6],s:t<12?'idle':'idle'}),
+ lines:[[1.2,5,'Tu as échoué. Pas par faiblesse : par manque de temps.'],
+  [5.4,9.4,'Le monde se défait, mais il ne s\'efface pas tout à fait. Des morceaux restent.'],
+  [9.8,13.6,'Une tour. Un jardin. Le visage d\'un Veilleur, figé dans un éclat.'],
+  [13.9,17,'Quelqu\'un, un jour, les retrouvera. Peut-être.']],
+ cues:[[2.4,'step',.3,0],[9.6,'boom',.9,.2],[11,'crack',.5,0],[14,'bwind',.3,0]]},
+
+/* 5 · L'Ère du Néant — le Néant prend le monde */
+{id:5,t:'L\'Ère du Néant',c:'#9a6aff',T:19,w:1,
+ d:'Le pouvoir du Néant prend le contrôle de la réalité : le monde devient une dimension sombre, lente et hostile.',
+ hint:'Le vide n\'est pas un lieu. C\'est une faim.',
+ fin:'Le Néant a gagné. Il ne lui manquait que toi.',
+ cond:()=>S.done.includes(9),
+ sky:[[2,0,6],[18,4,34]],fog:[8,2,18],fd:.05,
+ cam:(t,T)=>{const u=sm(t/T);return{p:[0,lp(3.4,2.6,u),lp(16,4.6,u)],t:[0,lp(3,3.4,u),-3],fov:lp(56,38,u)}},
+ scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[2,0,6],[18,4,34]];E.fog=[8,2,18];E.fd=.05;
+  const g=sm(t/7),r=.6+g*3.6;
+  sphere3(0,3.6,-3,r,[14,6,26],0,8,1);
+  bb(glow('#7a3fd0'),[0,3.6,-3],r*6,r*6,.35+.4*g,1);
+  for(let k=0;k<9;k++){const a=k*.7+t*.25,L=3.4+g*8;
+   limb3([0,3.6,-3],[Math.cos(a)*L,3.6+Math.sin(t*.7+k)*1.8,-3+Math.sin(a)*L],.35,.06,[26,10,44],5)}
+  for(let i=0;i<21;i++){const a=i/21*6.283,rr=6.4,v=1-sm((t-4-i*.28)/3.4),col=DUN[i][2]=='#000000'?'#b090ff':DUN[i][2];
+   if(v>.02){GL(col,Math.cos(a)*rr,3.4+Math.sin(i*1.7)*1.4,-3+Math.sin(a)*rr,.8,.85*v);
+    box3(Math.cos(a)*rr,3.1+Math.sin(i*1.7)*1.4,-3+Math.sin(a)*rr,.4,.4,.4,rgb(col),1)}}
+  if(t>12.6){const o=sm((t-12.6)/3);
+   for(let i=0;i<8;i++){const a=i*.785+t*.1;
+    limb3([0,3.6,-3],[Math.cos(a)*9,3.6+Math.sin(a)*9*.6,-3+Math.sin(a)*9*.6],.5,.1,[10,2,20],5)}
+   bb(glow('#c9a6ff'),[0,3.6,-2.6],7*o,3*o,.8*o,1)}},
+ hero:(t)=>({p:[0,1.6,2.4],s:t<5?'idle':'hurt'}),
+ lines:[[1.2,5,'Le Néant n\'était pas un lieu. C\'était une faim.'],
+  [5.4,9.4,'Il avale la lumière des Veilleurs, une couleur après l\'autre.'],
+  [9.8,13.6,'Le vert, le bleu, l\'or, le rouge. Le monde perd ses noms.'],
+  [13.9,17,'Il ne reste qu\'une chose qui regarde. Et elle a faim de toi aussi.']],
+ cues:[[1.6,'heart',.4,0],[4.4,'mgrowl',.6,0],[7.6,'roar',1,0],[10.4,'boom',1.2,.5],[13.4,'bdeath',1,.4],[15.6,'heart',.5,0]]},
+
+/* 6 · Le Retour aux Origines — remonter avant la fracture */
+{id:6,t:'Le Retour aux Origines',c:'#9fe8a0',T:19,w:1,
+ d:'Tu remontes jusqu\'au commencement de la timeline et modifies l\'événement qui a provoqué la fracture : le monde repart, différent.',
+ hint:'On ne répare bien que ce qu\'on a vu naître.',
+ fin:'Tu remontes le Fil jusqu\'à la graine, et tu la laisses pousser autrement.',
+ cond:()=>!!S.tp,
+ sky:[[40,22,10],[160,190,120]],fog:[90,110,70],fd:.035,
+ cam:(t,T)=>{const u=sm(t/T);return{p:[0,lp(3,3.4,u),lp(20,-11,u)],t:[0,lp(3,3,u),lp(-6,-30,u)],fov:lp(62,50,u)}},
+ scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[40,22,10],[160,190,120]];E.fog=[90,110,70];E.fd=.035;
+  const zc=-11;
+  for(let i=0;i<21;i++){const z=16-i*2.2,d=Math.abs(z-zc),col=DUN[i][2]=='#000000'?'#ffffff':DUN[i][2],s=Math.max(.2,1.4-d*.06);
+   for(let k=0;k<12;k++){const a=k/12*6.283;
+    limb3([Math.cos(a)*4.6,0,z+Math.sin(a)*4.6],[Math.cos(a)*4.6,8,z+Math.sin(a)*4.6],.16*s,.16*s,rgb(col),4,.7)}
+   GL(col,0,8.4,z,1.6*s,.7*s)}
+  const gr=cp((t-11)/6,0,1);
+  if(gr>0){limb3([0,0,-30],[0,3.4*gr,-30],.5,.15,[110,80,40],6);
+   for(let i=0;i<5;i++){const a=i*1.256+Math.sin(t+i)*.2;
+    limb3([0,3.2*gr,-30],[Math.cos(a)*3.4*gr,5.6*gr,-30+Math.sin(a)*3.4*gr],.3,.06,[70,150,80],5)}
+   bb(glow('#d8ffd0'),[0,3.4*gr,-30],5*gr,5*gr,.6*gr,1)}
+  for(let i=0;i<30;i++){const ph=(t*.3+i/30)%1;GL('#cfe8a0',Math.sin(i*2.3)*7,ph*8,-14+Math.cos(i*2.3)*7,.4,.5)}},
+ lines:[[1.2,5,'Tu remontes le Fil à contre-courant. Chaque donjon redevient un nom, chaque nom un silence.'],
+  [5.4,9.4,'Au commencement, il n\'y avait qu\'une graine et une peur.'],
+  [9.8,13.6,'Tu ne brises pas le premier instant. Tu le laisses pousser autrement.'],
+  [13.9,17,'Le monde qui vient ne ressemble à aucun de ceux que tu as traversés.']],
+ cues:[[1.4,'riser',0,0],[5,'tick',.3,0],[8.4,'bwind',.4,0],[11.6,'solve',0,.4],[15,'solve',0,.3]]},
+
+/* 7 · Le Gardien des Fragments — rester entre les timelines */
+{id:7,t:'Le Gardien des Fragments',c:'#a8d8ff',T:20,w:1,
+ d:'Tu décides de rester dans la dimension temporelle pour empêcher les timelines de se perdre : gardien éternel des fragments du temps.',
+ hint:'Veiller sur ce qui n\'existe plus est encore une façon d\'exister.',
+ fin:'Tu restes entre les éclats. Gardien de ce qui n\'existe plus.',
+ cond:()=>((S.ex&&S.ex.frag)||[]).length>=8,
+ sky:[[2,6,20],[10,34,70]],fog:[8,20,44],fd:.02,
+ cam:(t,T)=>{const u=t/T,a=u*6.283,r=12.5;return{p:[Math.sin(a)*r,lp(3.4,6.6,sm(u)),Math.cos(a)*r],t:[0,3.4,0],fov:52}},
+ scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[2,6,20],[10,34,70]];E.fog=[8,20,44];E.fd=.02;
+  const stop=sm((t-11)/5);
+  for(let i=0;i<44;i++){const a=i*2.399+t*(.22*(1-stop)),rr=5+((i*7)%9)*.9,h=1.4+((i*5)%11)*.62,
+   col=DUN[i%21][2]=='#000000'?'#ffffff':DUN[i%21][2];
+   box3(Math.cos(a)*rr,3.4+Math.sin(h)*.6+h*.2,Math.sin(a)*rr,.5,.5,.5,rgb(col),1);
+   limb3([0,3.4,0],[Math.cos(a)*rr,3.4+Math.sin(h)*.6+h*.2,Math.sin(a)*rr],.02,.02,rgb(col),3,.6)}
+  if(stop>.2){for(let i=0;i<21;i++){const a=i/21*6.283,rr=8.6;
+   GL(DUN[i][2]=='#000000'?'#ffffff':DUN[i][2],Math.cos(a)*rr,3.4+Math.sin(i*1.3)*1.6,Math.sin(a)*rr,1.4,.5*stop)}}
+  RG(0,0,3.4,.5,[160,220,255],.5)},
+ hero:(t)=>({p:[0,1.6+sm((t-2)/3)*1.4,0],s:t>10?'victory':t>2?'idle':'idle'}),
+ lines:[[1.2,5,'Les timelines ne meurent pas : elles se détachent. Des éclats sans monde, sans témoin.'],
+  [5.4,9.4,'Quelqu\'un doit rester entre elles. Pas pour les réparer — pour les empêcher de se perdre.'],
+  [9.8,13.6,'Tu prends la place. Le Fil te donne un visage de lumière et une éternité de silence.'],
+  [13.9,17,'Les fragments tournent autour de toi. Tu ne les quitteras plus.']],
+ cues:[[1.6,'riser',0,0],[5.6,'solve',0,.3],[9.6,'bwind',.4,0],[11.4,'boom',.8,.5],[14,'solve',0,.3]]},
+
+/* 8 · La Réalité Inversée — le Fil tourne à l'envers */
+{id:8,t:'La Réalité Inversée',c:'#ff7ac8',T:19,w:1,
+ d:'Tu provoques une inversion complète de la timeline : les événements se déroulent à l\'envers et révèlent une réalité alternative.',
+ hint:'Il faut avoir recommencé la timeline pour oser la retourner.',
+ fin:'Tout tient debout. Tout est à l\'envers.',
+ cond:()=>(S.clr||0)>=2||(S.clrp||0)>=1,
+ sky:[[24,4,30],[90,30,110]],fog:[50,16,64],fd:.03,
+ cam:(t,T)=>{const u=sm(t/T);return{p:[0,lp(6,-7,u),lp(16,18,u)],t:[0,lp(0,-3,u),0],fov:lp(54,62,u)}},
+ scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[24,4,30],[90,30,110]];E.fog=[50,16,64];E.fd=.03;
+  for(let i=0;i<7;i++){const x=(i-3)*4.6;
+   const h1=4+((i*3)%5)*1.6,h2=3+((i*5)%4)*1.4;
+   box3(x,0,-8,2.2,h1,2.2,[96,52,116],.1);
+   box3(x,-1-h2,-8,2.2,h2,2.2,[70,48,96],.1);
+   GL('#ff7ac8',x,h1+.6,-8,1.6,.35);GL('#ff7ac8',x,-1-h2-.6,-8,1.6,.35)}
+  for(let i=0;i<30;i++){const ph=1-((t*.22+i/30)%1),a=i*2.4;
+   GL(i%3?'#ffc0e8':'#a8e8ff',Math.sin(a)*9,ph*12,-6+Math.cos(a)*7,.5,.55)}
+  for(let i=0;i<18;i++){const a=i*2.4,rr=3+((i*7)%8),y=-1-((i*3)%5);
+   box3(Math.cos(a)*rr,y,Math.sin(a)*rr,.5,.5,.5,[120,60,140],.3)}
+  if(t>10){const u=sm((t-10)/3);RG(0,-1.2,u*9,1.2,[255,140,210],.7)}},
+ hero:(t)=>({p:[0,1.6,lp(5,-2,sm((t-2)/5))],s:t<7?'run':'idle'}),
+ lines:[[1.2,5,'Tu tires le Fil à l\'envers. Les blessures se referment en s\'ouvrant.'],
+  [5.4,9.4,'Les morts se relèvent avant de tomber. Les larmes remontent aux yeux.'],
+  [9.8,13.6,'Le monde tient debout — mais il tient debout à l\'envers.'],
+  [13.9,17,'Tu reconnais tout. Tu ne reconnais rien.']],
+ cues:[[1.4,'tick',.3,0],[4.4,'bwind',.6,0],[7.6,'boom',1,.6],[10.4,'solve',0,.4],[14,'riser',0,0]]},
+
+/* 9 · La Dernière Timeline — une timeline qui n'a jamais existé */
+{id:9,t:'La Dernière Timeline',c:'#d8e8ff',T:20,w:1,
+ d:'Tu découvres une timeline cachée qui n\'avait jamais existé : elle devient la nouvelle réalité du monde, et personne ne sait ce qu\'elle contient.',
+ hint:'Il faut avoir traversé tous les éclats pour trouver celui qui manquait.',
+ fin:'Une timeline que personne n\'avait tissée. Elle t\'attendait.',
+ cond:()=>S.done.filter(x=>x<20).length>=20,
+ sky:[[2,3,10],[16,22,44]],fog:[8,12,28],fd:.02,
+ cam:(t,T)=>{const u=sm(t/T);return{p:[Math.sin(u*1.2)*.6,lp(2.6,3.6,u),lp(18,6,u)],t:[0,lp(2.8,2.2,u),lp(-8,-34,u)],fov:lp(58,48,u)}},
+ scene:(c,bb)=>{const t=c.t,E=c.E;E.sky=[[2,3,10],[16,22,44]];E.fog=[8,12,28];E.fd=.02;
+  for(let k=0;k<46;k++){const z=16-k*.72,x=Math.sin(k*.42+t*.35)*1.9,y=2.9+Math.cos(k*.33+t*.3)*.7;
+   box3(x,y,z,.34,.34,.34,k%4?[200,225,255]:[255,242,200],1);
+   if(k%3==0)GL('#d8e8ff',x,y,z,1.5,.45)}
+  for(let i=0;i<10;i++){const k=i*4,z=16-k*.72,x=Math.sin(k*.42+t*.35)*1.9,y=2.9+Math.cos(k*.33+t*.3)*.7;
+   const col=DUN[(i*2)%21][2]=='#000000'?'#ffffff':DUN[(i*2)%21][2];
+   GL(col,x,y+.8,z,2.4,.5);box3(x,y+.6,z,.5,.5,.5,rgb(col),1)}
+  if(t>13){const u=sm((t-13)/5);GL('#ffffff',0,3.2,-34,5+9*u,1*u)}
+  for(let i=0;i<26;i++)GL('#8fa8d8',Math.sin(i*2.1)*13,1+((i*5)%10)*.7,-4+Math.cos(i*2.1)*10,.45,.3)},
+ hero:(t)=>({p:[1.2,1.6,lp(4,-6.5,sm((t-2)/7))],s:t<9?'run':'idle'}),
+ ry:-Math.PI/2,
+ lines:[[1.2,5,'Il existait une timeline que personne n\'avait jamais tissée. Ni toi. Ni le Premier.'],
+  [5.4,9.4,'Elle n\'attendait pas d\'être sauvée. Elle attendait d\'exister.'],
+  [9.8,13.6,'Tu poses le premier pas. Le Fil s\'en souvient et se met à couler.'],
+  [13.9,17,'Ce qui vient ensuite n\'est écrit nulle part. Même toi, tu ne le sais pas.']],
+ cues:[[1.6,'heart',.4,0],[4.4,'riser',0,0],[8.2,'solve',0,.3],[12,'boom',.7,.4],[15.4,'bwind',.3,0]]}
+];
+
+/* ------------------------------------------------------------------ */
+/*  Système : tirage au sort, progression, sauvegarde, galerie, écrans */
+/* ------------------------------------------------------------------ */
+
+const FinS={
+  all(){return FEND},
+  has(i){return !!(S.fin&&S.fin[i])},
+  n(){return S.fin?Object.keys(S.fin).length:0},
+  /* fins encore inconnues dont la condition est remplie */
+  avail(G){return FEND.filter(f=>!this.has(f.id)&&(!f.cond||f.cond(G))).map(f=>f.id)},
+  /* Tirage : uniquement après un boss de fin d'ère (d impair) ou le boss final (d=20).
+     Jamais deux fois la même fin (les découvertes sont retirées du sac), et le fil insiste
+     un peu après plusieurs occasions manquées. */
+  pick(d,G){
+    if(!S.fin)S.fin={};
+    if(!(d===20||(d&1)))return-1;
+    const el=this.avail(G);
+    if(!el.length)return-1;
+    let p=d===20?.35:.22;
+    p+=.04*Math.min(4,S.finStreak||0);
+    if(Math.random()>=p)return-1;
+    let tot=0;for(const i of el)tot+=(FEND[i].w||1);
+    let r=Math.random()*tot,k=0;
+    while(k<el.length-1&&r>(FEND[el[k]].w||1)){r-=(FEND[el[k]].w||1);k++}
+    return el[k];
+  },
+  /* enregistre une fin (une seule fois) et renvoie vrai si c'est une découverte */
+  record(i){
+    if(!S.fin)S.fin={};
+    if(!S.finOrd)S.finOrd=[];
+    S.finStreak=0;
+    if(S.fin[i]){Save.write(S);return false}
+    S.fin[i]=1;S.finOrd.push(i);Save.write(S);return true;
+  },
+  open(i,d,rp){
+    const F=FEND[i];
+    G.cin=mkCin('fin',d);
+    G.cin.fi=i;G.cin.T=F.T;G.cin.rp=rp?1:0;
+    G.paused=true;
+  },
+  /* appelée par cine3d quand la cinématique de fin se termine */
+  after(i,rp){
+    const fresh=this.record(i);
+    quit();
+    showTL();
+    this.screen(i,rp,fresh);
+  },
+  /* écran de conclusion : titre, illustration, texte, bouton, compteur */
+  screen(i,rp,fresh){
+    const F=FEND[i],d=$('#dlg');
+    d.hidden=false;d.onclick=null;
+    d.innerHTML='<div class="box fn" style="--c:'+F.c+'"><span class="fart"><img alt="" src="'+this.art(i)+'"></span>'+
+      '<h3>'+F.t+'</h3><p>'+F.d+'</p><p class="fnc">'+F.fin+'</p>'+
+      '<p class="fnk">'+(fresh?'Nouvelle fin découverte':'Fin déjà découverte')+' · '+this.n()+' / '+FEND.length+
+      (rp?' · <i>relecture</i>':'')+'</p>'+
+      '<button id=fx1>'+(rp?'Retour à la galerie':'Continuer')+'</button>'+
+      (rp?'<button id=fx2>Fermer</button>':'<button id=fx2>Galerie des fins</button>')+'</div>';
+    const close=()=>{d.hidden=true;d.onclick=null};
+    $('#fx1').onclick=e=>{e.stopPropagation();close();if(rp)this.gallery();else showTL()};
+    $('#fx2').onclick=e=>{e.stopPropagation();close();if(!rp)this.gallery();else showTL()};
+  },
+  /* GALERIE DES FINS */
+  gallery(cb){
+    const d=$('#dlg');d.hidden=false;d.onclick=null;
+    let h='<div class="box fg"><h3>Galerie des fins</h3><p class="fgn">'+this.n()+' / '+FEND.length+
+      ' fins découvertes<small>Les fins s\'ouvrent au hasard après certains boss, au fil des timelines.</small></p><div class="fgrid">';
+    for(const F of FEND){const ok=this.has(F.id);
+      h+='<button class="fcard'+(ok?' ok':'')+'" data-f="'+F.id+'" style="--c:'+F.c+'">'+
+        '<span class="fpt">'+(ok?'<img alt="" src="'+this.art(F.id)+'">':'?')+'</span>'+
+        '<b>'+(ok?F.t:'???')+'</b><em>'+(ok?'▶ Revoir':'Fin secrète')+'</em></button>'}
+    h+='</div><p class="fhint" id=fhint>Touche une fin inconnue pour lire son indice.</p><button id=fxc>Fermer</button></div>';
+    d.innerHTML=h;
+    const close=()=>{d.hidden=true;d.onclick=null;cb&&cb()};
+    $('#fxc').onclick=e=>{e.stopPropagation();close()};
+    d.querySelectorAll('.fcard').forEach(b=>b.onclick=e=>{
+      e.stopPropagation();
+      const i=+b.dataset.f;
+      if(this.has(i)){close();this.replay(i)}
+      else $('#fhint').textContent='Indice · '+FEND[i].hint;
+    });
+  },
+  /* revoir une cinématique depuis la galerie (le moteur existant fait tout) */
+  replay(i){
+    const d=$('#dlg');d.hidden=true;d.onclick=null;
+    $('#tl').hidden=true;$('#ctl').hidden=false;
+    enter(20,'replay');
+    this.open(i,20,1);
+  },
+  /* miniature propre à chaque fin (200×120), générée une fois puis gardée */
+  art(i){
+    this._a=this._a||{};
+    if(this._a[i])return this._a[i];
+    const F=FEND[i],c=mkc(200,120),x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,120);
+    g.addColorStop(0,'#05040c');g.addColorStop(1,mixHex(F.c,'#05040c',.7));
+    x.fillStyle=g;x.fillRect(0,0,200,120);
+    x.globalCompositeOperation='lighter';
+    const gl=(cx,cy,r,col,a)=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);
+      rg.addColorStop(0,'#ffffff');rg.addColorStop(.25,col);rg.addColorStop(1,'rgba(0,0,0,0)');
+      x.globalAlpha=a==null?1:a;x.fillStyle=rg;x.beginPath();x.arc(cx,cy,r,0,6.283);x.fill();x.globalAlpha=1};
+    if(i==0){x.strokeStyle=F.c;x.lineWidth=2;x.globalAlpha=.85;
+      for(let k=0;k<3;k++){x.beginPath();x.arc(100,60,18+k*8,0.4+k*.6,4.6+k*.6);x.stroke()}
+      for(let k=0;k<9;k++){const a=k/9*6.283;gl(100+Math.cos(a)*40,60+Math.sin(a)*26,5,F.c,.8)}}
+    else if(i==1){x.strokeStyle='#ffffff';x.lineWidth=1.6;x.globalAlpha=.9;
+      for(let k=0;k<9;k++){x.beginPath();x.moveTo(100+(k-4)*9,10);x.lineTo(100+(k-4)*26,110);x.stroke()}
+      for(let k=0;k<16;k++){const a=k*2.1;x.fillStyle=k%2?'#c9a6ff':'#fff';x.globalAlpha=.7;
+        x.fillRect(100+Math.cos(a)*38,60+Math.sin(a)*22,4,4)}x.globalAlpha=1}
+    else if(i==2){for(let k=0;k<12;k++){const a=k/12*6.283;gl(100+Math.cos(a)*30,60+Math.sin(a)*18,7,'#ffd24a',.9)}
+      x.fillStyle='#fff3c0';x.fillRect(94,32,12,14);x.fillRect(86,42,28,5)}
+    else if(i==3){gl(100,60,34,'#bfe8ff',.9);for(let k=0;k<14;k++){const a=k*.7,r=10+k*2;
+        x.fillStyle='#ffffff';x.globalAlpha=.8-k*.04;x.fillRect(100+Math.cos(a)*r,50+Math.sin(a)*r*.6,2,2)}x.globalAlpha=1}
+    else if(i==4){x.fillStyle='#1a1408';x.fillRect(0,88,200,32);
+      x.fillStyle='#4a3a26';for(let k=0;k<6;k++)x.fillRect(18+k*30,40+((k*7)%20),16,50);
+      gl(150,30,16,'#e8c880',.8)}
+    else if(i==5){gl(100,56,26,'#9a6aff',1);x.strokeStyle='#6a3fb0';x.lineWidth=3;
+      for(let k=0;k<8;k++){const a=k*.785;x.beginPath();x.moveTo(100,56);x.lineTo(100+Math.cos(a)*70,56+Math.sin(a)*40);x.stroke()}
+      gl(100,56,9,'#ffffff',.9)}
+    else if(i==6){x.strokeStyle='#9fe8a0';x.lineWidth=2;
+      for(let k=0;k<5;k++){x.beginPath();x.arc(100,110,20+k*16,3.5,6.0);x.stroke()}
+      gl(100,88,10,'#d8ffd0',.9)}
+    else if(i==7){for(let k=0;k<10;k++){const a=k/10*6.283;gl(100+Math.cos(a)*46,60+Math.sin(a)*27,5,k%2?'#a8d8ff':'#ffffff',.9)}
+      x.strokeStyle='#a8d8ff';x.globalAlpha=.5;x.beginPath();x.arc(100,60,30,0,6.283);x.stroke();x.globalAlpha=1;
+      gl(100,60,12,'#ffffff',.9)}
+    else if(i==8){x.fillStyle='#3a1048';x.fillRect(0,0,200,60);x.fillStyle='#1a0620';x.fillRect(0,60,200,60);
+      x.strokeStyle='#ff7ac8';x.lineWidth=2;x.beginPath();x.moveTo(0,60);x.lineTo(200,60);x.stroke();
+      for(let k=0;k<5;k++){x.fillStyle='#6a3078';x.fillRect(14+k*38,20+(k%2)*8,14,26);x.fillRect(14+k*38,74+(k%2)*8,14,26)}
+      gl(100,60,12,'#ffffff',.7)}
+    else{x.strokeStyle='#d8e8ff';x.lineWidth=1.4;
+      for(let k=0;k<26;k++){const z=k/26;x.globalAlpha=.2+z*.8;x.fillStyle=k%4?'#d8e8ff':'#fff3c0';
+        x.fillRect(96+Math.sin(k*.42)*16,100-z*70,4,4)}x.globalAlpha=1;gl(100,26,14,'#ffffff',.9)}
+    x.globalCompositeOperation='source-over';
+    const g2=x.createRadialGradient(100,60,20,100,60,110);
+    g2.addColorStop(0,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,.75)');
+    x.fillStyle=g2;x.fillRect(0,0,200,120);
+    this._a[i]=c.toDataURL();
+    return this._a[i];
+  }
+};
+
+/* mélange deux couleurs hexadécimales (u=0 → a, u=1 → b) */
+function mixHex(a,b,u){const pa=rgb(a),pb=rgb(b);
+  return '#'+pa.map((v,i)=>('0'+Math.round(v+(pb[i]-v)*u).toString(16)).slice(-2)).join('')}
 /* ui.js */
 const $=s=>document.querySelector(s);
 const UI={say(lines,cb){const d=$('#dlg');let k=0;d.hidden=false;const sh=()=>d.innerHTML='<div class=box><p>'+lines[k]+'</p><small>Touche pour continuer</small></div>';sh();
@@ -3880,19 +4325,19 @@ const RM=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 function showTL(){AC.chk();document.getElementById('app').classList.remove('playing');$('#ctl').hidden=true;$('#ctl').classList.remove('cin');$('#tl').hidden=false;A.music(-1);const dn=S.done.filter(x=>x<20).length;let fp=0;while(fp<10&&S.done.includes(od(fp*2))&&S.done.includes(od(fp*2+1)))fp++;$('#tl').classList.toggle('plus',!!S.tp);
  const PW=190,X0=70,tw=X0+10*PW+260,pg=Math.min(100,((X0+fp*PW+PW/2)/tw)*100);
  const nd=(i,cl)=>{const s=st(i),l={lock:'Verrouillé',ok:'Disponible',cur:'En cours',done:'Terminé'}[s];return'<button class="node '+s+' '+cl+(i==20?' fin':'')+'" data-i='+i+' style="--c:'+(i==20?'#7a4fd0':DUN[i][2])+'"><span class=pt style="background-image:url('+pu(i)+')"></span><span class=nm>'+(s=='lock'?'???':DUN[i][0])+'</span><em>'+l+'</em></button>'};
- let h='<div class=tlh><b class=tt>The Fractured Timeline'+(S.tp?' +':'')+'</b><span class=tp><i style="width:'+dn*5+'%"></i><u>'+dn+' / 20</u></span><span class=tl2>Niv '+S.lvl+' · ● '+fmt(S.gold||0)+'</span><button id=bB class=burger aria-label="Menu">☰</button><div id=tm class=tm hidden><button id=bF>Plein écran</button><button id=bI>Inventaire</button><button id=bJ>Journal</button><button id=bK>Succès</button><button id=bSh>Boutique</button><button id=bS>Réglages</button></div></div><div class=hs><div class=track style="width:'+tw+'px;--pg:'+pg+'%"><div class=axis></div><div class=flow></div>';
+ let h='<div class=tlh><b class=tt>The Fractured Timeline'+(S.tp?' +':'')+'</b><span class=tp><i style="width:'+dn*5+'%"></i><u>'+dn+' / 20</u></span><span class=tl2>Niv '+S.lvl+' · ● '+fmt(S.gold||0)+'</span><button id=bB class=burger aria-label="Menu">☰</button><div id=tm class=tm hidden><button id=bF>Plein écran</button><button id=bI>Inventaire</button><button id=bJ>Journal</button><button id=bK>Succès</button><button id=bSh>Boutique</button><button id=bFin>Galerie des fins</button><button id=bS>Réglages</button></div></div><div class=hs><div class=track style="width:'+tw+'px;--pg:'+pg+'%"><div class=axis></div><div class=flow></div>';
  for(let p=0;p<10;p++){const x=X0+p*PW,a0=od(p*2),a1=od(p*2+1),sd=S.done.includes(a0)&&S.done.includes(a1),av=p<=fp;h+='<div class="px'+(av?' on':'')+(sd?' sd':'')+'" style="left:'+x+'px"><span class=era>ÈRE '+RM[p]+'</span><i class="fk fu"></i><i class="fk fd"></i><i class=dot></i>'+nd(a0,'nA')+nd(a1,'nB')+(p<9&&!sd?'<i class=crack></i>':'')+'</div>'}
  h+='<div class="px fx'+(fp>=10?' on':'')+'" style="left:'+(X0+10*PW)+'px"><span class=era>LA FIN DU TEMPS</span><i class=dot></i>'+nd(20,'nF')+'</div></div></div>';
- h+='<div class=tlnav><button id=sL aria-label="Défiler vers la gauche">‹</button><div id=mm>'+Array.from({length:11},(_,p)=>'<i class="mmd'+(p<10&&S.done.includes(od(p*2))&&S.done.includes(od(p*2+1))?' sd':p<=fp?' on':'')+'" style="left:'+((X0+p*PW+PW/2)/tw*100)+'%"></i>').join('')+'<b id=mmt></b></div><button id=sR aria-label="Défiler vers la droite">›</button></div>';$('#tl').innerHTML=h;$('#bS').onclick=()=>panel(false);$('#bI').onclick=openInv;$('#bJ').onclick=showJournal;$('#bK').onclick=showAch;$('#bSh').onclick=()=>showShop();$('#bB').onclick=e=>{e.stopPropagation();$('#tm').hidden=!$('#tm').hidden};$('#tm').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')$('#tm').hidden=true});$('#bF').onclick=toggleFS;document.querySelectorAll('.node').forEach(n=>n.onclick=()=>sheet(+n.dataset.i));
+ h+='<div class=tlnav><button id=sL aria-label="Défiler vers la gauche">‹</button><div id=mm>'+Array.from({length:11},(_,p)=>'<i class="mmd'+(p<10&&S.done.includes(od(p*2))&&S.done.includes(od(p*2+1))?' sd':p<=fp?' on':'')+'" style="left:'+((X0+p*PW+PW/2)/tw*100)+'%"></i>').join('')+'<b id=mmt></b></div><button id=sR aria-label="Défiler vers la droite">›</button></div>';$('#tl').innerHTML=h;$('#bS').onclick=()=>panel(false);$('#bFin').onclick=()=>FinS.gallery();$('#bI').onclick=openInv;$('#bJ').onclick=showJournal;$('#bK').onclick=showAch;$('#bSh').onclick=()=>showShop();$('#bB').onclick=e=>{e.stopPropagation();$('#tm').hidden=!$('#tm').hidden};$('#tm').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')$('#tm').hidden=true});$('#bF').onclick=toggleFS;document.querySelectorAll('.node').forEach(n=>n.onclick=()=>sheet(+n.dataset.i));
  const tg=document.querySelector('.node.cur,.node.ok');if(tg)tg.scrollIntoView({inline:'center',block:'nearest'});tlNav();if(!S.pro){S.pro=1;Save.write(S);UI.say(LORE.pro)}}
 function sheet(i){const d=$('#dlg'),s=st(i),ch=[1,3].filter(r=>S.ch.includes(i+':'+r)).length,cl=()=>{d.hidden=true;d.onclick=null};d.hidden=false;
  d.innerHTML='<div class="box sh" style="--c:'+(i==20?'#7a4fd0':DUN[i][2])+'"><span class="pt big" style="background-image:url('+pu(i)+')"></span><h3>'+(s=='lock'?'Donjon verrouillé':DUN[i][0])+'</h3>'+(s=='lock'?'<p>Termine la paire précédente pour débloquer ce donjon.</p>':'<p>'+DL[i]+'</p><p class=meta>Boss : '+DUN[i][1]+'<br>Coffres ouverts : '+ch+' / 2 · '+(s=='done'?'Terminé':'À conquérir')+'</p>')+(s=='ok'||s=='cur'?'<button id=go>'+(s=='cur'?'Reprendre':'Entrer')+'</button>':'')+'<button id=cl>Fermer</button></div>';
  d.onclick=e=>{if(e.target===d)cl()};$('#cl').onclick=cl;const g=$('#go');if(g)g.onclick=()=>{cl();$('#tl').hidden=true;$('#ctl').hidden=false;enter(i)}}
 function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;d.onclick=null;
- d.innerHTML='<div class=box><h3>Menu</h3><div class=rgl><span>Musique</span><input type=range id=rm min=0 max=1 step=.1 value='+S.music+'></div><div class=rgl><span>Effets</span><input type=range id=rf min=0 max=1 step=.1 value='+S.sfx+'></div><button id=ri>Inventaire</button><button id=rk>Succès</button><button id=rfs>Plein écran</button><button id=rj>Code secret</button>'+(hasPre()?'<button id=ru>↶ Annuler le code secret</button>':'')+'<button id=rr>↺ Recommencer la timeline</button>'+(S.clr?'<button id=rp>↺ Timeline +</button>':'')+(inGame?'<button id=rq>Quitter le donjon</button>':'')+'<button id=rc>Fermer</button></div>';
+ d.innerHTML='<div class=box><h3>Menu</h3><div class=rgl><span>Musique</span><input type=range id=rm min=0 max=1 step=.1 value='+S.music+'></div><div class=rgl><span>Effets</span><input type=range id=rf min=0 max=1 step=.1 value='+S.sfx+'></div><button id=ri>Inventaire</button><button id=rk>Succès</button><button id=rfs>Plein écran</button><button id=rj>Code secret</button><button id=rfin>Galerie des fins</button>'+(hasPre()?'<button id=ru>↶ Annuler le code secret</button>':'')+'<button id=rr>↺ Recommencer la timeline</button>'+(S.clr?'<button id=rp>↺ Timeline +</button>':'')+(inGame?'<button id=rq>Quitter le donjon</button>':'')+'<button id=rc>Fermer</button></div>';
  $('#rm').oninput=e=>{S.music=+e.target.value;Save.write(S)};$('#rf').oninput=e=>{S.sfx=+e.target.value;Save.write(S)};
  $('#ri').onclick=e=>{e.stopPropagation();openInv()};$('#rk').onclick=e=>{e.stopPropagation();showAch()};$('#rfs').onclick=e=>{e.stopPropagation();toggleFS()};$('#rc').onclick=e=>{e.stopPropagation();d.hidden=true;if(G)G.paused=false};
- $('#rj').onclick=e=>{e.stopPropagation();const c=prompt('Code secret :');if(c===null)return;if(c.trim().toLowerCase()=='jojo'){d.hidden=true;d.onclick=null;toEnd()}else alert('Code incorrect.')};
+ $('#rj').onclick=e=>{e.stopPropagation();const c=prompt('Code secret :');if(c===null)return;if(c.trim().toLowerCase()=='jojo'){d.hidden=true;d.onclick=null;toEnd()}else alert('Code incorrect.')};$('#rfin').onclick=e=>{e.stopPropagation();d.hidden=true;FinS.gallery(()=>{if(G)G.paused=false})};
  const ru=$('#ru');if(ru)ru.onclick=e=>{e.stopPropagation();if(confirm('Revenir à l\'état d\'avant le code secret (donjons, argent, succès) ?'))undoCode()};
  $('#rr').onclick=()=>{if(confirm('Recommencer la timeline ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(0)};
  const rp=$('#rp');if(rp)rp.onclick=()=>{if(confirm('Commencer la Timeline + (10 fois plus dure, ordre des donjons aléatoire) ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(1)};

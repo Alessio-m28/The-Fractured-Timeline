@@ -1,6 +1,15 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v72. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v73. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+
+## 0. Fins alternatives et cinématiques (v73) — ce qui reste ouvert
+- **Rythme** : deux transitions de phase par boss (trois pour le final) coupent le combat 3,2 s (5 s). Elles sont sautables au doigt, mais un joueur qui enchaîne les phases d'un boss les verra trois fois de suite.
+- **Probabilités** : 22 % par boss de fin d'ère et 35 % au boss final, +4 % par occasion manquée. Réglées au jugé : à ajuster si les fins sortent trop souvent (ou pas assez) sur de vraies parties longues.
+- **Déclenchement** : une fin alternative peut couper une partie au 2e, 4e… 20e donjon. La progression du donjon est conservée et la timeline se rouvre, mais le joueur perd le fil de sa partie en cours (c'est le principe de la fin, il faut le savoir).
+- **Contenu** : les dix cinématiques utilisent les primitives 3D du jeu (pas de nouvelles images). Les scènes sont volontairement sobres côté décor : ce sont des tableaux symboliques, pas des niveaux joués.
+- **Galerie** : pas de défilement animé ni de tri (ordre fixe des dix fins) ; les indices sont textuels.
+- **Pas testé sur un vrai téléphone** : lisibilité des miniatures et des textes des fins vérifiée en capture seulement.
+- **Code secret `jojo`** : il saute à la fin du jeu et passe donc aussi par le tirage ; il peut déclencher une fin alternative, ce n'est pas réservé à la fin principale.
 
 ## 0 bis. Optimisation (v72) — ce qui reste ouvert
 - Le bloom reste la passe la plus coûteuse en haute résolution ; il n'est coupé qu'en mode allégé automatique.
@@ -17,7 +26,7 @@
 ## 1. Demandé mais pas réalisé
 - **Bestiaire** : fiche de chaque monstre et boss rencontré, nombre de victoires.
 - **Succès** : liste de succès avec notification à l'obtention.
-- **Timeline +** (nouvelle partie plus difficile) avec **fin alternative**.
+- ~~**Timeline +** (nouvelle partie plus difficile) avec **fin alternative**~~ : fait (Timeline + depuis la v62, et dix fins alternatives en v73).
 - **Réglages de confort** : taille des boutons, sensibilité du joystick, vibrations, qualité graphique, daltonisme.
 - **Export / import de sauvegarde** (la sauvegarde est liée à l'adresse du site : elle est perdue si on change d'appareil ou de navigateur).
 - **Tutoriel** au premier lancement (déplacement, frappe, esquive, coffres, énigmes).

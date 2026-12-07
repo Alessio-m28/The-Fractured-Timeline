@@ -82,7 +82,7 @@ Object.assign(A,{tens:.15,fd:0,an2:[],ai:0,
    case'crack':N(t,.12,'highpass',2500,6000,1,.3);T(t,2200,900,.1,'triangle',.1);N(t+.06,.2,'bandpass',1200,500,2,.15);break;
    case'tick':T(t,1800,1200,.04,'square',.05);break;
   }},
- cin(k){const f=n=>this.fx(n);if(k=='in'){f('riser')}else if(k=='boss'){f('bwind')}else if(k=='kill'){f('heart')}else if(k=='reset'){f('riser')}else f('bwind')},
+ cin(k){const f=n=>this.fx(n);if(k=='in'){f('riser')}else if(k=='boss'){f('bwind')}else if(k=='kill'){f('heart')}else if(k=='reset'){f('riser')}else if(k=='phase'){f('roar')}else if(k=='fin'){f('riser')}else f('bwind')},
  amb(i,boss){const c=this.c;if(!c)return;this.ambStop();const f=i<0?9:FAM[i],ab=this.ab,ns=this.an2=[],
   mk=(fr,q,ty,v,lfo,lf)=>{const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=this.nb;s.loop=true;fl.type=ty;fl.frequency.value=fr;fl.Q.value=q;g.gain.value=v;s.connect(fl);fl.connect(g);g.connect(ab);s.start();ns.push(s);if(lfo){const o=c.createOscillator(),og=c.createGain();o.frequency.value=lfo;og.gain.value=lf;o.connect(og);og.connect(fl.frequency);o.start();ns.push(o)}},
   dr=(fr,v,ty)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.value=fr;g.gain.value=v;o.connect(g);g.connect(ab);o.start();ns.push(o)};

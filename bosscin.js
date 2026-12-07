@@ -75,8 +75,8 @@ const BI=[
 {role:'GARDIEN DU DERNIER INSTANT',pre:'Tout s\'arrête. Même le silence.',k:[[0,0,3.4,12,0,3.6,-8,44],[5,0,3.4,10.6,0,3.6,-8,44],[10.6,0,3.5,6,0,3.8,-8,40]],
  ent:t=>({a:cp((t-3)/4,0,1),sc:lp(.02,1,cp((t-3)/4,0,1)),y:0}),cues:[[3.2,'heart',0,0],[6.6,'solve',0,.5]]},
 /* 20 Le Premier et le Dernier : il se condense, la caméra recule en spirale */
-{role:'ORIGINE ET FIN',pre:'Le temps lui-même retient son souffle…',k:[[0,0,3,2,0,3,-8,36],[3,-8,6,12,0,3,-8,52],[6,6,8,18,0,4,-8,60],[8.2,-4,5,8,0,4,-8,48],[10.6,0,4.4,1,0,4.4,-8,38]],
- ent:t=>({sc:lp(.02,1,sm((t-3)/3.2)),a:sm((t-3)/3.2),ry:lp(12.56,0,sm((t-3)/3.5))}),cues:[[2,'riser',0,0],[3.6,'boom',.8,.5],[5,'boom',1,.5],[6.2,'roar',1.4,.8],[7.4,'bolt',.6,.4]]}
+{role:'ORIGINE ET FIN',pre:'Le temps lui-même retient son souffle…',k:[[0,0,3,2,0,3,-8,36],[3,-8,6,12,0,3,-8,52],[6,6,8,18,0,4,-8,60],[8.2,-4,5,8,0,4,-8,48],[10.6,0,4.4,1,0,4.4,-8,38],[11.8,-9,7,14,0,4,-8,50],[12.9,-4,5,6,0,4.2,-8,44],[14,0,4.2,0,0,4.4,-8,36]],
+ ent:t=>({sc:lp(.02,1,sm((t-3)/3.2)),a:sm((t-3)/3.2),ry:lp(12.56,0,sm((t-3)/3.5))}),cues:[[2,'riser',0,0],[3.6,'boom',.8,.5],[5,'boom',1,.5],[6.2,'roar',1.4,.8],[7.4,'bolt',.6,.4],[11.6,'riser',0,0],[12.8,'boom',1,.6],[13.6,'bolt',.5,.3]]}
 ];
 
 /* mise en scène propre à chaque boss, dessinée autour de lui pendant son arrivée */
@@ -155,6 +155,9 @@ const DCUE=[[[1.8,'mgrowl',.2,0],[5,'heal',0,.2],[6.4,'solve',0,0]],[[1.6,'bwind
 
 /* dernières paroles de chaque boss */
 const BD=['Les racines… se souviennent… de toi.',"L'eau… reprend… ce qu'elle a donné.",'Le feu… ne meurt… que dans les cendres.','Pardonnez-moi… j\'ai trop prié… à genoux.','Tu as brisé… le dernier reflet… du labyrinthe.','Qu\'une seule rose… tombe… sur ma tombe.','Rends-moi… mon visage… étranger.','Le ciel… est plus bas… que je ne croyais.','Arrêt de la procédure… erreur… irrémédiable.',"Enfin… la lumière… me rend… ce que j'ai volé.",'Les fils sont coupés… la pièce est finie.','Mon temps… est écoulé. Le tien… aussi.','Réparez la réalité… si vous en êtes capables.','Cendre je fus… cendre… je redeviens.',"Un empire s'éteint… un autre… s'éveille.",'Quel est… le vrai… reflet ?','Oublie-moi… comme les autres… l\'ont fait.','Mon sang… coulera… jusqu\'à toi.','Je tombe… enfin… vers la lumière.','J\'ai tout vu… et je ne verrai plus… rien.','Premier… et dernier… tu seras… mon héritier.'];
+
+/* répliques de rupture de phase (une par boss, jouées par la cinématique « phase ») */
+const BPL=['Le bois se fend — la sève brûle.','L\'eau bout autour de ses tentacules.','La lave remonte dans ses veines de fer.','Les vitraux éclatent. Il prie plus fort.','Le labyrinthe se replie sur lui-même.','Les épines fleurissent — et se retournent.','Le sable tourbillonne autour du masque vide.','Le ciel s\'ouvre. La lance s\'allume.','Les engrenages hurlent. Nouveau programme.','La lumière reflue vers sa gueule.','Les fils se tendent. La pièce change d\'acte.','Les aiguilles s\'affolent. Il accélère.','La faille s\'élargit derrière lui.','La cendre se soulève en tempête.','Les braises s\'embrasent sous ses ailes.','Le miroir se fêle — il en sort un autre.','Les tombes s\'ouvrent. Il se souvient.','Le sang monte. Le trône pulse.','Les plumes noires se dressent.','Le silence se charge d\'échos.','Le Fil se replie. Il n\'a plus rien à perdre.'];
 
 /* signature de l'explosion, propre à chaque boss (s'ajoute au type d'éclatement de base) */
 const SIGD=[

@@ -268,7 +268,7 @@ function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slo
  {let j=0;for(let i=0;i<o.e.length;i++){const e=o.e[i];if(!(e.dead&&e.stT>.55))o.e[j++]=e}o.e.length=j}
  for(const e of o.e){e.x=cl(e.x,BX0,BX1);e.y=cl(e.y,BY0,BY1)}
  const b=o.bs;if(b){if(G.stop>0){bossAnim(b,dt*.12)}else{bossAnim(b,dt);b.h-=dt;b.t+=dt;b.cd-=dt;b.stT+=dt;b.iv-=dt;const ph=Math.min(b.N-1,Math.floor((1-b.hp/b.m)*b.N));b.ph=ph;
-  if(ph>b.pi&&b.hp>0){b.pi=ph;b.st='phase';b.stT=0;b.iv=1.1;b.pend=null;o.b.length=0;G.sh=Math.max(G.sh,10);G.fl=.6;G.an={t:0,s:'Phase '+(ph+1)+' !'};b.cd=1.5;A.fx('roar')}
+  if(ph>b.pi&&b.hp>0){b.pi=ph;b.st='phase';b.stT=0;b.iv=1.1;b.pend=null;o.b.length=0;G.sh=Math.max(G.sh,10);G.fl=.6;G.an={t:0,s:'Phase '+(ph+1)+' !'};b.cd=1.5;A.fx('roar');if(!G.cin&&!G.dead){G.paused=true;G.cin=mkCin('phase',G.d);G.cin.ph=ph}}
   if(b.dash>0){b.dash-=dt;b.x=cl(b.x+b.vx*dt,BX0+16,BX1-16);b.y=cl(b.y+b.vy*dt,BY0+40,BY1-20)}else if(b.st!='phase'){b.x+=(200+Math.sin(b.t*.8)*110-b.x)*Math.min(1,dt*3);b.y+=(140-b.y)*Math.min(1,dt*2)}
   if(b.st=='phase'&&b.stT>1.1){b.st='idle';b.stT=0}
   if(b.pend){b.wt-=dt;if(b.wt<=0&&b.hp>0){const a=b.pend;b.pend=null;b.st='atk';b.stT=0;b.a+=.4;{const o2=G.room,n0=o2.b.length;pr(a[1],+a[2],b,p);for(let i=n0;i<o2.b.length;i++)o2.b[i].src={k:'boss',a:a[1]}}b.cd=(a[1]=='charge'?1.9:(2-ph*.2)*.75)*(G.d==20?.6:1);if(G.d==20&&ph>=1){const a2=BS[20][(ph+2)%4];b.p2={a:a2,t:.8};G.an={t:0,s:a[0]+' + '+a2[0]}}}}
@@ -295,7 +295,7 @@ function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slo
  if(G.rf&&G.rf.length>160)G.rf.splice(0,G.rf.length-160);if(G.dn.length>24)G.dn.splice(0,G.dn.length-24);if(o.b.length>260)o.b.splice(0,o.b.length-260);
  for(const k in inp)inp[k]=0}
 function finish(){const d=G.d;if(d==20&&!S.done.includes(20)){S.clr=(S.clr||0)+1;if(S.tp)S.clrp=(S.clrp||0)+1}if(S.cp)delete S.cp[d];if(S.bp)delete S.bp[d];if(!S.done.includes(d)){S.done.push(d);gain(40+d*15);AC.chk()}
- S.cur=-1;Save.write(S);G.paused=true;G.cin=mkCin(d==20?(S.tp?'end2':'end'):'out',d);G.cin.it=G.item}
+ S.cur=-1;const fi=FinS.pick(d,G);if(fi>=0){Save.write(S);G.paused=true;G.cin=mkCin('fin',d);G.cin.fi=fi;G.cin.T=FEND[fi].T}else{if(d===20||(d&1))S.finStreak=(S.finStreak||0)+1;Save.write(S);G.paused=true;G.cin=mkCin(d==20?(S.tp?'end2':'end'):'out',d)}G.cin.it=G.item}
 function aimAt(cx,cy,heavy){const r=C.getBoundingClientRect(),s=Math.min(r.width/SW,r.height/SH),sx=(cx-r.left-(r.width-SW*s)/2)/s,sy=(cy-r.top-(r.height-SH*s)/2)/s;inp.tx=sy;inp.ty=SW-sx;if(heavy)inp.h=1;else inp.a=1}
 function up(x,y,f){X.save();X.translate(x,y);X.rotate(-Math.PI/2);f();X.restore()}
 function dsp(im,x,y,w,h,f){X.save();X.translate(x,y);X.rotate(-Math.PI/2);if(f)X.scale(-1,1);X.drawImage(im,-w/2,-h/2,w,h);X.restore()}
