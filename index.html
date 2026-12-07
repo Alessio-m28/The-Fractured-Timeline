@@ -3661,8 +3661,7 @@ function drawCin(){const c=G.cin,t=c.t,T=c.T,d=c.d,k=c.k,E=c.E,ty=BA[d],cm=camFo
 
 function boss3D(c,bd){const d=c.d,ty=BA[d],t=c.t,col=rgb(d==20?'#7a4fd0':DUN[d][2]),lt=mc(col,[255,255,255],.45),dk=mc(col,[0,0,0],.5),ec=[[255,210,74],[255,90,58],[120,170,255],[255,102,255]][d%4],rd=rng(d*91+3),bone=[230,222,200],gold=[217,180,90],sc=bd.sc*((ty=='robe'||ty=='void'||ty=='golem')?Math.max(.02,bd.a):1);
  TR={x:bd.x||0,y:bd.y,z:bd.z==null?-8:bd.z,ry:bd.ry==null?Math.sin(t*.4)*.25+(d%2?.2:-.2):bd.ry,s:sc*(d==20?1.25:1)};
- /* v76 : dans les cinématiques, le boss est le *même dessin* que dans le jeu (sprite), plus un modèle 3D différent */
- {const SZ=9.4*TR.s;S3.push({im:spr('boss_'+d),p:[TR.x,TR.y+4.1*TR.s,TR.z],w:SZ,h:SZ,a:bd.a==null?1:cp(bd.a,0,1)});TR=null;return}
+ /* v77 : le boss des cinématiques est de nouveau un modèle 3D, comme le héros et les décors */
  const eb=(x,y,z,r)=>sphere3(x,y,z,r,ec,1,6),sw=(k,a)=>Math.sin(t*1.6+k)*a;
  if(ty=='tree'){limb3([0,0,0],[0,6,0],1.7,1.1,[84,58,32],7);for(let k=0;k<6;k++){const s=k<3?-1:1,j=k%3,w=sw(k,.4),e=[s*(2.2+j*1.2)+w,6+j*1.2+w,rd()*2-1];limb3([0,5+j*.3,0],e,.6,.2,[70,48,28],5);if(d==5){sphere3(e[0],e[1],e[2],.6,[255,106,168],1,6);limb3(e,[e[0]+s*.4,e[1]+.9,e[2]],.2,0,[200,230,150],4)}else sphere3(e[0],e[1]+.3,e[2],1.5,[44,126,62],0,6)}eb(-.6,4.4,1.3,.28);eb(.6,4.4,1.3,.28);for(let k=0;k<5;k++)limb3([0,.3,0],[Math.cos(k*1.3)*3,0,Math.sin(k*1.3)*3],.7,.1,[70,48,28],5)}
  else if(ty=='kraken'){sphere3(0,5.2,0,2.7,mc(col,[0,0,0],.15),0,8,1.35);eb(-1,5.6,2.2,.55);eb(1,5.6,2.2,.55);for(let k=0;k<8;k++){const a=k*.785;let p0=[Math.cos(a)*1.4,3.6,Math.sin(a)*1.4];for(let j=0;j<5;j++){const p1=[p0[0]+Math.cos(a)*.9+Math.sin(t*2+k+j)*.5,p0[1]-.7,p0[2]+Math.sin(a)*.9+Math.cos(t*2+k+j)*.5];limb3(p0,p1,.55-.08*j,.47-.08*j,dk,6);p0=p1}}}

@@ -2,6 +2,11 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v77 — Les boss des cinématiques repassent en 3D
+- **Modèles 3D rétablis** : la v76 affichait le sprite du jeu sous forme de panneau 2D dans les cinématiques ; c'est annulé. Le boss redevient un **modèle volumétrique** dans l'arrivée, la transition de phase et la mort, comme le héros, les décors et les effets — les 21 mises en scène, caméras, répliques et particules sont celles de la v75 (modèles par famille : arbre, kraken, golem, robe, ailé, bête, vide), avec la palette du donjon et les couleurs d'yeux du sprite.
+- **Le sprite reste pour le jeu** : combat, timeline et bestiaire continuent d'utiliser le dessin du boss (720 px, v76) ; seule la cinématique repasse en 3D.
+- **Vérifications** : cinématiques d'arrivée des donjons 1 (arbre), 9 (machines) et 21 (Néant) capturées en 1728 × 1080, modèles 3D complets et bien cadrés ; aucune erreur console ; le reste du jeu (salles, boss en combat, bestiaire) inchangé.
+
 ## v76 — Le boss des cinématiques est celui du jeu, et le repos ne fait plus refaire la salle
 - **Même boss partout** : les cinématiques d'arrivée, de phase et de mort dessinaient un modèle 3D propre à chaque donjon, sans rapport avec le sprite du combat. `boss3D` affiche maintenant **le sprite du jeu** (`spr('boss_'+d)`) sous forme de panneau orienté vers la caméra, à la position, à l'échelle et avec la transparence que la mise en scène prévoyait — le boss reste donc le même être dans l'intro, le combat, la transition de phase, la mort et le bestiaire. Les 21 mises en scène (caméras, répliques, effets, particules) sont inchangées.
 - **Boss en 720 px** : les boss passent de 480 à 720 px de dessin (`BR = 3`), parce que les cinématiques les montrent en gros plan ; les monstres restent à 256 px. Mémoire négligeable (le boss courant seulement).
