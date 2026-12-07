@@ -262,7 +262,6 @@ function exVeilleur(){
 let EXROCK=null;
 function exDraw(){
  const o=G.room;if(!o)return;
- if(V3M)return;   // en 3D, ces éléments passent par view3d.js (mêmes dessins, projetés)
  if(G.r===6)exRestScene(o);
  if(G.r===7){X.save();X.fillStyle='rgba(12,6,22,.55)';X.fillRect(0,0,400,640);X.fillStyle='rgba(150,110,255,.05)';X.fillRect(0,0,400,640);X.restore();
   X.save();X.globalCompositeOperation='lighter';X.strokeStyle='rgba(190,150,255,.22)';X.lineWidth=2;for(let j=0;j<3;j++){X.beginPath();X.arc(200,200,120+j*46+G.t*8,0,7);X.stroke()}X.restore()}
