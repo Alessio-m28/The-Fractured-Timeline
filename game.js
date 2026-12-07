@@ -1,4 +1,13 @@
-const C=document.getElementById('c'),X=C.getContext('2d'),W=400,H=640,SW=640,SH=400;let RS=Math.min(2,Math.max(1,window.devicePixelRatio||1));C.width=Math.round(SW*RS);C.height=Math.round(SH*RS);X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high';
+const C=document.getElementById('c'),X=C.getContext('2d'),W=400,H=640,SW=640,SH=400;
+/* v75 : le jeu est dessiné en 1080p. Le buffer suit la taille réelle à l'écran (canvas
+   affiché en object-fit:contain), plafonné à 3× : sur un écran 1920×1080 il vaut
+   exactement 1728×1080, sur un écran plus grand il reste à 1920×1200. */
+function rsNeed(){const dpr=window.devicePixelRatio||1,r=C.getBoundingClientRect?C.getBoundingClientRect():null,
+ w=(r&&r.width)||window.innerWidth||SW,h=(r&&r.height)||window.innerHeight||SH;
+ return Math.max(1,Math.min(3,Math.min(w*dpr/SW,h*dpr/SH)))}
+let RS=rsNeed();C.width=Math.round(SW*RS);C.height=Math.round(SH*RS);X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high';
+function fitRS(){const v=rsNeed();if(Math.abs(v-RS)>.02)setRS(v)}
+addEventListener('resize',fitRS);addEventListener('orientationchange',()=>setTimeout(fitRS,150));
 /* v34 : difficulté — le héros inflige 5 fois moins de dégâts aux boss ; la boule fait le quart des dégâts de l'épée */
 const BOSS_TAKE=.2,ORB_RATIO=.25;
 /* v35 Timeline + : difficulté x10 = points de vie des ennemis et boss x TP_HP, dégâts subis par le héros x TP_DMG (2,5 x 4 = 10) */
@@ -326,7 +335,7 @@ function door(open){rdDoor(open)}
 function rune(x,y,on,col){rdRune(x,y,on,col)}
 function draw(){if(!G)return;if(G.cin){drawCin();return}const p=G.p,o=G.room,b=o.bs;X.save();X.scale(RS,RS);
  if(G.sh>0)X.translate(R(-G.sh,G.sh),R(-G.sh,G.sh));if(G.ts>0||G.zm>0){const z=1+.12*Math.min(1,G.ts||0)+Math.min(.13,G.zm||0);X.translate(SW/2,SH/2);X.scale(z,z);X.translate(-SW/2,-SH/2)}
- X.drawImage(spr('bgL_'+G.d,()=>bakeBg(G.d)),0,0,SW,SH);X.drawImage(spr('dcL_'+G.d,()=>gDecor(G.d)),0,0,SW,SH);
+ X.drawImage(bgArt('l',G.d),0,0,SW,SH);X.drawImage(bgArt('c',G.d),0,0,SW,SH);
  X.save();X.translate(SW,0);X.rotate(Math.PI/2);frame();
  
  if(G.r<5)door(G.doorOpen);drawPz();motes();exDraw();
@@ -483,7 +492,10 @@ function groundTex(d){let t=GT[d];if(!t){const w=320,h=200,c=mkc(w,h),x=c.getCon
   for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){const u=xx/w,v=yy/h;let s=vn(0,u,v)*.45+vn(1,u,v)*.3+vn(2,u,v)*.17+vn(3,u,v)*.08;const k=((s-.5)*2.4+.5)*255,i=(yy*w+xx)*4;id.data[i]=id.data[i+1]=id.data[i+2]=Math.max(0,Math.min(255,k));id.data[i+3]=255}
   x.putImageData(id,0,0);t=GT[d]=c}
  return t}
-function bakeBg(d){const c=gBgL(d),x=c.getContext('2d');x.save();x.globalCompositeOperation='overlay';x.globalAlpha=.3;x.imageSmoothingEnabled=true;x.drawImage(groundTex(d),0,0,640,400);const n=mkc(128,128),nx=n.getContext('2d'),im=nx.createImageData(128,128);for(let i=0;i<im.data.length;i+=4){im.data[i]=im.data[i+1]=im.data[i+2]=Math.random()*255;im.data[i+3]=255}nx.putImageData(im,0,0);x.globalAlpha=.07;x.fillStyle=x.createPattern(n,'repeat');x.fillRect(0,0,640,400);x.restore();return c}
+function bakeBg(d){const c=gBgL(d),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.save();x.scale(AR,AR);x.globalCompositeOperation='overlay';x.globalAlpha=.3;x.imageSmoothingEnabled=true;x.drawImage(groundTex(d),0,0,640,400);const n=mkc(128*AR,128*AR),nx=n.getContext('2d'),im=nx.createImageData(128*AR,128*AR);for(let i=0;i<im.data.length;i+=4){im.data[i]=im.data[i+1]=im.data[i+2]=Math.random()*255;im.data[i+3]=255}nx.putImageData(im,0,0);x.globalAlpha=.07;x.fillStyle=x.createPattern(n,'repeat');x.fillRect(0,0,640,400);x.restore();return c}
+/* v75 : un seul décor en mémoire (il est peint en 1280×800, trop lourd pour être gardé pour les 21 donjons) */
+const ABC={d:-1,l:null,c:null};
+function bgArt(kind,d){if(ABC.d!==d){ABC.d=d;ABC.l=null;ABC.c=null}if(!ABC[kind])ABC[kind]=kind=='l'?bakeBg(d):gDecor(d);return ABC[kind]}
 function dust(){if(!G.ds.length)return;X.save();for(const q of G.ds){X.globalAlpha=cl(q.l/q.m,0,1)*.28;X.fillStyle='#b9ab94';X.beginPath();X.arc(q.x,q.y,q.s*(1.6-q.l/q.m*.6),0,6.283);X.fill()}X.restore()}
 
 /* ====== v11 : animation des boss (ressorts, anticipation, frappe, récupération, charge, phase, mort) ====== */

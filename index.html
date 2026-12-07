@@ -460,6 +460,8 @@ Object.assign(A,{tens:.15,fd:0,an2:[],ai:0,
 /* art.js */
 const IM={},CA={};['player','enemy_c','enemy_s'].concat(Array.from({length:21},(_,i)=>'boss_'+i),Array.from({length:21},(_,i)=>'bg_'+i)).forEach(k=>{const i=new Image();i.onload=()=>IM[k]=i;i.src='assets/'+k+'.png'});
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+/* v75 : monstres, boss et décors sont peints au double de leur résolution d'origine (dessin 1080p) */
+const AR=2;
 const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
 function mx(h,t){const n=parseInt(h.slice(1),16),f=t>0?255:0,a=Math.abs(t);return'#'+[n>>16,n>>8&255,n&255].map(v=>('0'+Math.round(v+(f-v)*a).toString(16)).slice(-2)).join('')}
 function ra(h,a){const n=parseInt(h.slice(1),16);return'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')'}
@@ -480,7 +482,7 @@ const BA=['tree','kraken','golem','robe','beast','tree','robe','wing','golem','v
 function th(x,P,w0,w1,col){x.strokeStyle=col;x.lineCap='round';let q=P[0];for(let k=1;k<=14;k++){const t=k/14,u=1-t,p=[0,1].map(j=>u*u*u*P[0][j]+3*u*u*t*P[1][j]+3*u*t*t*P[2][j]+t*t*t*P[3][j]);x.lineWidth=w0+(w1-w0)*t;x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(p[0],p[1]);x.stroke();q=p}}
 function spike(x,px,py,a,l,w,fill){x.fillStyle=fill||'#e9e0c8';x.strokeStyle='#0a0610';x.lineWidth=1.5;const c=Math.cos(a),s=Math.sin(a);x.beginPath();x.moveTo(px-s*w,py+c*w);x.quadraticCurveTo(px+c*l*.6-s*w*.2,py+s*l*.6+c*w*.2,px+c*l,py+s*l);x.quadraticCurveTo(px+c*l*.5+s*w*.3,py+s*l*.5-c*w*.3,px+s*w,py-c*w);x.closePath();x.fill();x.stroke()}
 function gShadow(){const c=mkc(64,24),x=c.getContext('2d');x.translate(32,12);x.scale(1,.38);const g=x.createRadialGradient(0,0,0,0,0,32);g.addColorStop(0,'rgba(0,0,0,.7)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-32,-32,64,64);return c}
-function gBoss(i){const c=mkc(240,240),x=c.getContext('2d'),rd=rng(i*131+7),col=i==20?'#7a4fd0':DUN[i][2],lt=mx(col,.5),md=mx(col,.1),dk=mx(col,-.55),ty=BA[i],ec=['#ffd24a','#ff5a3a','#7af','#f6f'][i%4],ol='#0a0610';
+function gBoss(i){const c=mkc(240*AR,240*AR),x=c.getContext('2d'),rd=rng(i*131+7),col=i==20?'#7a4fd0':DUN[i][2],lt=mx(col,.5),md=mx(col,.1),dk=mx(col,-.55),ty=BA[i],ec=['#ffd24a','#ff5a3a','#7af','#f6f'][i%4],ol='#0a0610';x.scale(AR,AR);
  let g=x.createRadialGradient(120,120,20,120,120,118);g.addColorStop(0,ra(lt,.4));g.addColorStop(1,ra(lt,0));x.fillStyle=g;x.fillRect(0,0,240,240);
  if(rdBossBody(i,x,{col,lt,md,dk,ec,rd,ol}))return c;
  const body=(cx,cy,r,n,j,cc)=>{const a=cc||[lt,md,dk];g=x.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r*1.1);g.addColorStop(0,a[0]);g.addColorStop(.55,a[1]);g.addColorStop(1,a[2]);x.fillStyle=g;blob(x,cx,cy,r,n,j,rd);x.fill();x.strokeStyle=ol;x.lineWidth=3;x.stroke()},ey=(cx,cy,w,h)=>eye(x,cx,cy,w,h,ec);
@@ -529,7 +531,7 @@ function gBg(i){const c=mkc(400,640),x=c.getContext('2d'),rd=rng(i*77+3),col=DUN
 /* ====== v16 : monstres refaits (8 familles x 21 donjons, corps-à-corps et lanceurs) ====== */
 const FAM=[0,1,2,3,0,4,5,2,2,1,3,5,7,6,6,3,5,6,3,7,7],FB=['#7a5a3c','#2a7a8a','#8a6a50','#8a8fb0','#3f8a3c','#b8b098','#b0382a','#3a2a6a'],FE=['#ffb040','#77ffff','#ff7a2a','#aaeeff','#ffdd44','#77ff77','#ffd84a','#c9a0ff'];
 function mixc(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);return'#'+[16,8,0].map(s=>('0'+Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t).toString(16)).slice(-2)).join('')}
-function gMob(d,t){const c=mkc(128,128),x=c.getContext('2d'),rd=rng(d*31+(t=='s'?7:3)),f=FAM[d],c0=DUN[d][2],col=c0=='#000000'?'#4a2a6a':c0,m=mixc(FB[f],col,.45),l=mx(m,.32),k=mx(m,-.5),dk=mx(m,-.72),ey=FE[f],bone='#e9e1c8';
+function gMob(d,t){const c=mkc(128*AR,128*AR),x=c.getContext('2d'),rd=rng(d*31+(t=='s'?7:3)),f=FAM[d],c0=DUN[d][2],col=c0=='#000000'?'#4a2a6a':c0,m=mixc(FB[f],col,.45),l=mx(m,.32),k=mx(m,-.5),dk=mx(m,-.72),ey=FE[f],bone='#e9e1c8';x.scale(AR,AR);
  x.lineJoin='round';x.lineCap='round';
  if(t=='c'){rdMobBody(x,f,{m,l,k,dk,ey,rd});return c}
  if(t=='s'){rdMobCaster(x,f,{m,l,k,dk,ey,rd});return c}
@@ -825,9 +827,9 @@ function dkProps(x,d,rd,L,side,ty){const K=DKN[d],P=K.p;x.save();x.translate(0,t
  sl.forEach((u,i)=>{if(L<500&&(u>L-50||(side&&Math.abs(u-200)<58)))return;DPR[K.pr[(i+(side?2:0))%K.pr.length]](x,u,rd,P)});x.restore()}
 function dkTorches(x,d,ty){const K=DKN[d],t=DTH[DTT[d]];x.save();x.translate(0,ty);for(const u of[150,490])t(x,u,K.p,K.tc);x.restore()}
 function dkDoor(x,d,P){x.save();x.translate(640,0);x.rotate(Math.PI/2);x.fillStyle='#050308';x.beginPath();x.moveTo(150,0);x.lineTo(150,26);x.quadraticCurveTo(150,40,164,40);x.lineTo(236,40);x.quadraticCurveTo(250,40,250,26);x.lineTo(250,0);x.fill();const g=x.createLinearGradient(0,0,0,42);g.addColorStop(0,mx(P[1],-.3));g.addColorStop(1,mx(P[1],.25));x.strokeStyle=g;x.lineWidth=7;x.beginPath();x.moveTo(150,0);x.lineTo(150,26);x.quadraticCurveTo(150,40,164,40);x.lineTo(236,40);x.quadraticCurveTo(250,40,250,26);x.lineTo(250,0);x.stroke();x.strokeStyle='rgba(0,0,0,.6)';x.lineWidth=1;x.stroke();x.fillStyle=mx(P[1],.35);x.beginPath();x.moveTo(190,44);x.lineTo(210,44);x.lineTo(214,50);x.lineTo(200,56);x.lineTo(186,50);x.fill();dkGl(x,200,40,90,P[2],.3);x.restore()}
-function gBgL(d){const c=mkc(640,400),x=c.getContext('2d'),rd=rng(d*77+3),K=DKN[d];DFL[K.f](x,rd,K.p,K.fo||{});K.fd.forEach(([k,n])=>DFD[k]&&n&&DFD[k](x,rd,K.p,n));
+function gBgL(d){const c=mkc(640*AR,400*AR),x=c.getContext('2d'),rd=rng(d*77+3),K=DKN[d];x.scale(AR,AR);DFL[K.f](x,rd,K.p,K.fo||{});K.fd.forEach(([k,n])=>DFD[k]&&n&&DFD[k](x,rd,K.p,n));
  const g=x.createLinearGradient(0,0,0,400);g.addColorStop(0,'rgba(0,0,0,.18)');g.addColorStop(.5,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.18)');x.fillStyle=g;x.fillRect(0,0,640,400);return rdFloor(c,d)}
-function gDecor(d){const c=mkc(640,400),x=c.getContext('2d'),K=DKN[d];
+function gDecor(d){const c=mkc(640*AR,400*AR),x=c.getContext('2d'),K=DKN[d];x.scale(AR,AR);
  x.save();dkBand(x,d,rng(d*53+11),640);dkProps(x,d,rng(d*53+12),640,0,0);dkTorches(x,d,4);x.restore();
  x.save();x.translate(0,400);x.scale(1,-1);dkBand(x,d,rng(d*53+97),640);x.restore();
  x.save();x.beginPath();x.rect(0,352,640,48);x.clip();dkProps(x,d,rng(d*53+98),640,1,354);dkTorches(x,d,360);x.restore();
@@ -1057,12 +1059,12 @@ DKN[20].pr=['voidportal','voidthrone','starshard','voidportal','voidthrone'];
    Les 8 modèles de base sont partagés entre les donjons ; chaque donjon y ajoute maintenant sa « tenue » :
    une matière de surface (mousse, lave, rune, glace…), un accessoire de tête et, pour certains, des ailes ou excroissances.
    Calculé une fois à la création du sprite, avant la passe de peinture de render.js. */
-function rdBB(c){const w=c.width,h=c.height,a=c.getContext('2d').getImageData(0,0,w,h).data,o=(x,y)=>a[(y*w+x)*4+3]>150;let top=h,bot=0,l=w,r=0;
+function rdBB(c){const w=c.width,h=c.height,a=c.getContext('2d').getImageData(0,0,w,h).data,o=(x,y)=>a[(y*w+x)*4+3]>150,R=w/128;let top=h,bot=0,l=w,r=0;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(o(x,y)){if(y<bot||1){}if(y>bot)bot=y;if(x<l)l=x;if(x>r)r=x}
- for(let y=0;y<h&&top==h;y++)for(let x=24;x<=92;x++)if(o(x,y)){top=y;break}
- let sx=0,n=0;for(let y=top;y<top+5;y++)for(let x=24;x<=92;x++)if(o(x,y)){sx+=x;n++}
- const ym=(top+bot)>>1;let ml=w,mr=0;for(let x=0;x<=96;x++)if(o(x,ym)){if(x<ml)ml=x;if(x>mr)mr=x}
- return{top,bot,l,r,cx:n?sx/n:64,ml,mr,ym}}
+ for(let y=0;y<h&&top==h;y++)for(let x=24*R;x<=92*R;x++)if(o(x,y)){top=y;break}
+ let sx=0,n=0;for(let y=top;y<top+5*R;y++)for(let x=24*R;x<=92*R;x++)if(o(x,y)){sx+=x;n++}
+ const ym=(top+bot)>>1;let ml=w,mr=0;for(let x=0;x<=96*R;x++)if(o(x,ym)){if(x<ml)ml=x;if(x>mr)mr=x}
+ return{top:top/R,bot:bot/R,l:l/R,r:r/R,cx:(n?sx/n:64*R)/R,ml:ml/R,mr:mr/R,ym:ym/R}}
 const kLn=(x,pts,w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()};
 const kGl=(x,px,py,r,col,a)=>{const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,ra(col,a));g.addColorStop(1,ra(col,0));x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)};
 const kHorn=(x,cx,ty,s,len,col)=>{x.fillStyle=col;x.strokeStyle='#07040a';x.lineWidth=1.4;x.beginPath();x.moveTo(cx+s*4,ty+5);x.quadraticCurveTo(cx+s*(10+len*.4),ty-len*.3,cx+s*(7+len*.7),ty-len);x.quadraticCurveTo(cx+s*(6+len*.2),ty-len*.2,cx+s*10,ty+6);x.closePath();x.fill();x.stroke()};
@@ -1114,7 +1116,7 @@ const kTop={
 /* table : [matière de surface, accessoire de tête, excroissances latérales] par donjon */
 const KIT=[['moss','antlers',0],['barnacle','coral',0],['molten','ironspk',0],['trim','halogold',0],['runes','shards',0],['plates','thorncrown',0],['wraps','nemes',0],['trim','halowing','wingW'],['plates','antenna',0],['bio','lure',0],['stitch','jester',0],['chains','clockhalo',0],['rift','riftcrown',0],['embers','flames',0],['scales','horns','wingD'],['glass','glasscrown',0],['cracks','brokenhalo',0],['veins','eyecrown',0],['stars','orbit',0],['frost','icespk',0],['voidsw','voideyes',0]];
 function rdKit(d,t,c){const x=c.getContext('2d');let b=rdBB(c);
- if(b.top<30&&b.bot>b.top){const sc=Math.min(1,(b.bot-30)/(b.bot-b.top)),tmp=mkc(128,128);tmp.getContext('2d').drawImage(c,0,0);x.clearRect(0,0,128,128);x.save();x.translate(64,b.bot);x.scale(sc,sc);x.translate(-64,-b.bot);x.drawImage(tmp,0,0);x.restore();b=rdBB(c)}
+ if(b.top<30&&b.bot>b.top){const sc=Math.min(1,(b.bot-30)/(b.bot-b.top)),tmp=mkc(c.width,c.height);tmp.getContext('2d').drawImage(c,0,0);x.clearRect(0,0,128,128);x.save();x.translate(64,b.bot);x.scale(sc,sc);x.translate(-64,-b.bot);x.drawImage(tmp,0,0,128,128);x.restore();b=rdBB(c)}
  const rd=rng(d*53+(t=='s'?9:4)),K=KIT[d];if(!K||b.top>=b.bot)return c;
  x.save();x.globalCompositeOperation='source-atop';kSurf[K[0]](x,rd,b);x.restore();
  if(K[2]=='wingW'){kWing(x,b,-1,'#f4f0e8',26);kWing(x,b,1,'#f4f0e8',26)}else if(K[2]=='wingD'){kWing(x,b,-1,'#7a1a1a',22);kWing(x,b,1,'#7a1a1a',22)}
@@ -2523,7 +2525,16 @@ function exRoomLabel(){return G.r===6?'Salle de repos':G.r===7?(G.secName||'Cham
 /* initialise la sauvegarde d'exploration à la fin du chargement du module */
 exInit();
 /* game.js */
-const C=document.getElementById('c'),X=C.getContext('2d'),W=400,H=640,SW=640,SH=400;let RS=Math.min(2,Math.max(1,window.devicePixelRatio||1));C.width=Math.round(SW*RS);C.height=Math.round(SH*RS);X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high';
+const C=document.getElementById('c'),X=C.getContext('2d'),W=400,H=640,SW=640,SH=400;
+/* v75 : le jeu est dessiné en 1080p. Le buffer suit la taille réelle à l'écran (canvas
+   affiché en object-fit:contain), plafonné à 3× : sur un écran 1920×1080 il vaut
+   exactement 1728×1080, sur un écran plus grand il reste à 1920×1200. */
+function rsNeed(){const dpr=window.devicePixelRatio||1,r=C.getBoundingClientRect?C.getBoundingClientRect():null,
+ w=(r&&r.width)||window.innerWidth||SW,h=(r&&r.height)||window.innerHeight||SH;
+ return Math.max(1,Math.min(3,Math.min(w*dpr/SW,h*dpr/SH)))}
+let RS=rsNeed();C.width=Math.round(SW*RS);C.height=Math.round(SH*RS);X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high';
+function fitRS(){const v=rsNeed();if(Math.abs(v-RS)>.02)setRS(v)}
+addEventListener('resize',fitRS);addEventListener('orientationchange',()=>setTimeout(fitRS,150));
 /* v34 : difficulté — le héros inflige 5 fois moins de dégâts aux boss ; la boule fait le quart des dégâts de l'épée */
 const BOSS_TAKE=.2,ORB_RATIO=.25;
 /* v35 Timeline + : difficulté x10 = points de vie des ennemis et boss x TP_HP, dégâts subis par le héros x TP_DMG (2,5 x 4 = 10) */
@@ -2851,7 +2862,7 @@ function door(open){rdDoor(open)}
 function rune(x,y,on,col){rdRune(x,y,on,col)}
 function draw(){if(!G)return;if(G.cin){drawCin();return}const p=G.p,o=G.room,b=o.bs;X.save();X.scale(RS,RS);
  if(G.sh>0)X.translate(R(-G.sh,G.sh),R(-G.sh,G.sh));if(G.ts>0||G.zm>0){const z=1+.12*Math.min(1,G.ts||0)+Math.min(.13,G.zm||0);X.translate(SW/2,SH/2);X.scale(z,z);X.translate(-SW/2,-SH/2)}
- X.drawImage(spr('bgL_'+G.d,()=>bakeBg(G.d)),0,0,SW,SH);X.drawImage(spr('dcL_'+G.d,()=>gDecor(G.d)),0,0,SW,SH);
+ X.drawImage(bgArt('l',G.d),0,0,SW,SH);X.drawImage(bgArt('c',G.d),0,0,SW,SH);
  X.save();X.translate(SW,0);X.rotate(Math.PI/2);frame();
  
  if(G.r<5)door(G.doorOpen);drawPz();motes();exDraw();
@@ -3008,7 +3019,10 @@ function groundTex(d){let t=GT[d];if(!t){const w=320,h=200,c=mkc(w,h),x=c.getCon
   for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){const u=xx/w,v=yy/h;let s=vn(0,u,v)*.45+vn(1,u,v)*.3+vn(2,u,v)*.17+vn(3,u,v)*.08;const k=((s-.5)*2.4+.5)*255,i=(yy*w+xx)*4;id.data[i]=id.data[i+1]=id.data[i+2]=Math.max(0,Math.min(255,k));id.data[i+3]=255}
   x.putImageData(id,0,0);t=GT[d]=c}
  return t}
-function bakeBg(d){const c=gBgL(d),x=c.getContext('2d');x.save();x.globalCompositeOperation='overlay';x.globalAlpha=.3;x.imageSmoothingEnabled=true;x.drawImage(groundTex(d),0,0,640,400);const n=mkc(128,128),nx=n.getContext('2d'),im=nx.createImageData(128,128);for(let i=0;i<im.data.length;i+=4){im.data[i]=im.data[i+1]=im.data[i+2]=Math.random()*255;im.data[i+3]=255}nx.putImageData(im,0,0);x.globalAlpha=.07;x.fillStyle=x.createPattern(n,'repeat');x.fillRect(0,0,640,400);x.restore();return c}
+function bakeBg(d){const c=gBgL(d),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.save();x.scale(AR,AR);x.globalCompositeOperation='overlay';x.globalAlpha=.3;x.imageSmoothingEnabled=true;x.drawImage(groundTex(d),0,0,640,400);const n=mkc(128*AR,128*AR),nx=n.getContext('2d'),im=nx.createImageData(128*AR,128*AR);for(let i=0;i<im.data.length;i+=4){im.data[i]=im.data[i+1]=im.data[i+2]=Math.random()*255;im.data[i+3]=255}nx.putImageData(im,0,0);x.globalAlpha=.07;x.fillStyle=x.createPattern(n,'repeat');x.fillRect(0,0,640,400);x.restore();return c}
+/* v75 : un seul décor en mémoire (il est peint en 1280×800, trop lourd pour être gardé pour les 21 donjons) */
+const ABC={d:-1,l:null,c:null};
+function bgArt(kind,d){if(ABC.d!==d){ABC.d=d;ABC.l=null;ABC.c=null}if(!ABC[kind])ABC[kind]=kind=='l'?bakeBg(d):gDecor(d);return ABC[kind]}
 function dust(){if(!G.ds.length)return;X.save();for(const q of G.ds){X.globalAlpha=cl(q.l/q.m,0,1)*.28;X.fillStyle='#b9ab94';X.beginPath();X.arc(q.x,q.y,q.s*(1.6-q.l/q.m*.6),0,6.283);X.fill()}X.restore()}
 
 /* ====== v11 : animation des boss (ressorts, anticipation, frappe, récupération, charge, phase, mort) ====== */
@@ -3137,6 +3151,7 @@ function rdGrit(x){if(RDN)return RDN;const c=mkc(64,64),g=c.getContext('2d'),id=
  for(let i=0;i<id.data.length;i+=4){const v=r(),a=r();if(v<.5){id.data[i]=id.data[i+1]=id.data[i+2]=0;id.data[i+3]=a*150}else{id.data[i]=id.data[i+1]=id.data[i+2]=255;id.data[i+3]=a*a*90}}
  g.putImageData(id,0,0);return RDN=c}
 function rdPaint(c){const w=c.width,h=c.height,x=c.getContext('2d'),u=Math.max(1,w/128);
+ x.setTransform(1,0,0,1,0,0);/* pixel : le dessin du sprite est en 2×, le contour doit rester à 1,5 px */
  x.save();x.globalCompositeOperation='source-atop';
  x.globalAlpha=.4;x.fillStyle=x.createPattern(rdGrit(),'repeat');x.fillRect(0,0,w,h);x.globalAlpha=1;
  const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'rgba(190,215,255,.24)');g.addColorStop(.42,'rgba(190,215,255,0)');g.addColorStop(.62,'rgba(0,0,12,.1)');g.addColorStop(1,'rgba(0,0,12,.42)');x.fillStyle=g;x.fillRect(0,0,w,h);
@@ -3366,7 +3381,7 @@ function rdTile(cx,cy,cs,on){const h=cs*.44,T=G&&G.t||0;X.save();X.fillStyle='rg
    À la mort, on revient à l'image entière et à son éclatement en bandes (inchangé). */
 const BSEG={};
 function rdSegParts(i){if(BSEG[i])return BSEG[i];if(i!=0||!BBP[0])return null;
- const names=['aura','roots','armL','armR','trunk','face','canopy'],cv={},cx={};for(const n of names){cv[n]=mkc(240,240);cx[n]=cv[n].getContext('2d');cx[n].lineJoin=cx[n].lineCap='round'}
+ const names=['aura','roots','armL','armR','trunk','face','canopy'],cv={},cx={};for(const n of names){cv[n]=mkc(240*AR,240*AR);cx[n]=cv[n].getContext('2d');cx[n].scale(AR,AR);cx[n].lineJoin=cx[n].lineCap='round'}
  const P=Object.assign({},BBP[0],{rd:rng(777)}),g=cx.aura.createRadialGradient(120,120,20,120,120,118);g.addColorStop(0,ra(P.lt,.4));g.addColorStop(1,ra(P.lt,0));cx.aura.fillStyle=g;cx.aura.fillRect(0,0,240,240);
  bb0(cx,P);for(const n of names)if(n!='aura')rdPaint(cv[n]);return BSEG[i]={cv}}
 function rdSegAnim(b,a,dt){const g=a.sg=a.sg||{L:{p:0,v:0},R:{p:0,v:0},cn:{p:0,v:0},fc:{p:0,v:0},fy:{p:0,v:0},tk:{p:0,v:0}};
@@ -3395,8 +3410,8 @@ const SGS={};
 function rdSegPath(x,p,ox,oy){x.beginPath();for(let i=0;i<p.length;i++){const q=p[i];i?x.lineTo(q[0]+ox,q[1]+oy):x.moveTo(q[0]+ox,q[1]+oy)}x.closePath()}
 /* key : nom de cache ; src : sprite entier ; specs : [[nom,polygone,pivotX,pivotY,{reglages}],...] ; specs.rem : réglages du reste */
 function rdShrink(poly){let cx=0,cy=0;for(const q of poly){cx+=q[0];cy+=q[1]}cx/=poly.length;cy/=poly.length;let r=1;for(const q of poly){const d=Math.hypot(q[0]-cx,q[1]-cy);if(d>r)r=d}const f=Math.max(.7,1-2.6/r);return poly.map(q=>[cx+(q[0]-cx)*f,cy+(q[1]-cy)*f])}
-function rdSegMake(key,src,specs){if(SGS[key])return SGS[key];const W=src.width,H=src.height,out=[],holes=[];let full=0;
- for(const sp of specs){const n=sp[0],poly=sp[1],px=sp[2],py=sp[3],pr=sp[4]||{};let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+function rdSegMake(key,src,specs,base){if(SGS[key])return SGS[key];const W=src.width,H=src.height,out=[],holes=[];let full=0,r=base&&W!==base?W/base:1;
+ for(const sp of specs){const n=sp[0],poly=r==1?sp[1]:sp[1].map(q=>[q[0]*r,q[1]*r]),px=sp[2]*r,py=sp[3]*r,pr=sp[4]||{};let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   for(const q of poly){if(q[0]<x0)x0=q[0];if(q[1]<y0)y0=q[1];if(q[0]>x1)x1=q[0];if(q[1]>y1)y1=q[1]}
   const pad=6;x0=Math.max(0,Math.floor(x0-pad));y0=Math.max(0,Math.floor(y0-pad));x1=Math.min(W,Math.ceil(x1+pad));y1=Math.min(H,Math.ceil(y1+pad));
   const c=mkc(x1-x0,y1-y0),x=c.getContext('2d');x.drawImage(src,-x0,-y0);x.globalCompositeOperation='destination-in';
@@ -3404,7 +3419,7 @@ function rdSegMake(key,src,specs){if(SGS[key])return SGS[key];const W=src.width,
   out.push({n,c,x:x0,y:y0,pv:[px,py],pr});if(pr.full)full=1;else holes.push(poly)}
  if(!full){const c=mkc(W,H),x=c.getContext('2d');x.drawImage(src,0,0);x.globalCompositeOperation='destination-out';x.fillStyle='#fff';
   for(const p of holes){rdSegPath(x,rdShrink(p),0,0);x.fill()}
-  const rp=specs.rem||{},rv=rp.pv||[W/2,H/2];out.push({n:'#',c,x:0,y:0,pv:rv,pr:rp})}
+  const rp=specs.rem||{},rv=rp.pv?[rp.pv[0]*r,rp.pv[1]*r]:[W/2,H/2];out.push({n:'#',c,x:0,y:0,pv:rv,pr:rp})}
  return SGS[key]={parts:out,W,H}}
 const rmA=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
 /* secteur circulaire centré sur l'articulation : la pièce tourne dans son propre secteur, donc elle reste couverte (pas de trou) */
@@ -3518,12 +3533,12 @@ function rdSegAnimG(b,a,dt){const S=SGB[G.d];if(!S)return;const g=a.sg=a.sg||{};
   else if(st=='phase')t+=(pr.q||0)*Math.sin(T*38+(pr.ph||0));
   if(hh){s.v+=(pr.hit||-2.2);s.Y.v+=(pr.hity||0)}
   spg(s,t,pr.spr||90,pr.dmp||8,dt);spg(s.Y,dy,pr.spr||90,pr.dmp||8,dt)}}
-function rdBossSegG(b,a,z){const S=SGB[G.d];if(!S||!a.sg)return false;const im=spr('boss_'+G.d,()=>gBoss(G.d)),B=rdSegMake('boss_'+G.d,im,S),k=z/240,g=a.sg;
+function rdBossSegG(b,a,z){const S=SGB[G.d];if(!S||!a.sg)return false;const im=spr('boss_'+G.d,()=>gBoss(G.d)),B=rdSegMake('boss_'+G.d,im,S,240),k=z/B.W,g=a.sg;
  for(const p of B.parts){const s=g[p.n]||{p:0,Y:{p:0}};X.save();X.scale(k,k);X.translate(p.pv[0],p.pv[1]);X.rotate(s.p);X.translate(0,s.Y.p);X.translate(-p.pv[0],-p.pv[1]);X.drawImage(p.c,p.x,p.y);X.restore()}return true}
-function rdMobSeg(e,dt){const S=SGF[FAM[G.d]];if(!S)return null;const im=spr('mob_'+G.d+e.t,()=>gMob(G.d,e.t)),Sg=rdSegMake('mob_'+G.d+e.t,im,S);
+function rdMobSeg(e,dt){const S=SGF[FAM[G.d]];if(!S)return null;const im=spr('mob_'+G.d+e.t,()=>gMob(G.d,e.t)),Sg=rdSegMake('mob_'+G.d+e.t,im,S,128);
  const st=e.st,T=G.t,kw=st=='wind'?cl(e.stT/(e.t=='c'?.45:.55),0,1):0,ka=st=='atk'?1:0,hh=e.h>0&&!e.sgh;if(hh)e.sgh=1;if(e.h<=0)e.sgh=0;
  rdSegStep(e.sg,Sg,st,kw,ka,dt||.016,T,hh);return Sg}
-function rdMobSegDraw(e,Sg,zs){const k=60*zs/128,g=e.sg||{},h=.44;X.save();X.translate(-30*zs,-34*zs);X.scale(k,k);
+function rdMobSegDraw(e,Sg,zs){const k=60*zs/(Sg.W||128),g=e.sg||{},h=.44;X.save();X.translate(-30*zs,-34*zs);X.scale(k,k);
  for(const p of Sg.parts){const s=g[p.n]||{p:0,Y:{p:0}};X.save();X.translate(p.pv[0],p.pv[1]);X.rotate(s.p);X.translate(0,s.Y.p);X.translate(-p.pv[0],-p.pv[1]);X.drawImage(p.c,p.x,p.y);X.restore()}X.restore()}
 /* cine3d.js */
 // Cinématiques 3D : moteur logiciel (perspective, tri en profondeur, brouillard, ombrage) + mise en scène par donjon/boss
@@ -4438,10 +4453,10 @@ const Best={
   mobArt(m){
     this._mi=this._mi||{};
     if(this._mi[m.id])return this._mi[m.id];
-    const c=mkc(128,128),x=c.getContext('2d');
-    x.drawImage(gMob(0,m.base),0,0);
+    const s=gMob(0,m.base),c=mkc(s.width,s.height),x=c.getContext('2d');
+    x.drawImage(s,0,0);
     if(m.tint){x.globalCompositeOperation='source-atop';x.fillStyle=m.tint;
-      x.fillRect(0,0,128,128);x.globalCompositeOperation='source-over'}
+      x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='source-over'}
     return this._mi[m.id]=c.toDataURL();
   },
   bossArt(d,gold){

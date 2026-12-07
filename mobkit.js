@@ -2,12 +2,12 @@
    Les 8 modèles de base sont partagés entre les donjons ; chaque donjon y ajoute maintenant sa « tenue » :
    une matière de surface (mousse, lave, rune, glace…), un accessoire de tête et, pour certains, des ailes ou excroissances.
    Calculé une fois à la création du sprite, avant la passe de peinture de render.js. */
-function rdBB(c){const w=c.width,h=c.height,a=c.getContext('2d').getImageData(0,0,w,h).data,o=(x,y)=>a[(y*w+x)*4+3]>150;let top=h,bot=0,l=w,r=0;
+function rdBB(c){const w=c.width,h=c.height,a=c.getContext('2d').getImageData(0,0,w,h).data,o=(x,y)=>a[(y*w+x)*4+3]>150,R=w/128;let top=h,bot=0,l=w,r=0;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(o(x,y)){if(y<bot||1){}if(y>bot)bot=y;if(x<l)l=x;if(x>r)r=x}
- for(let y=0;y<h&&top==h;y++)for(let x=24;x<=92;x++)if(o(x,y)){top=y;break}
- let sx=0,n=0;for(let y=top;y<top+5;y++)for(let x=24;x<=92;x++)if(o(x,y)){sx+=x;n++}
- const ym=(top+bot)>>1;let ml=w,mr=0;for(let x=0;x<=96;x++)if(o(x,ym)){if(x<ml)ml=x;if(x>mr)mr=x}
- return{top,bot,l,r,cx:n?sx/n:64,ml,mr,ym}}
+ for(let y=0;y<h&&top==h;y++)for(let x=24*R;x<=92*R;x++)if(o(x,y)){top=y;break}
+ let sx=0,n=0;for(let y=top;y<top+5*R;y++)for(let x=24*R;x<=92*R;x++)if(o(x,y)){sx+=x;n++}
+ const ym=(top+bot)>>1;let ml=w,mr=0;for(let x=0;x<=96*R;x++)if(o(x,ym)){if(x<ml)ml=x;if(x>mr)mr=x}
+ return{top:top/R,bot:bot/R,l:l/R,r:r/R,cx:(n?sx/n:64*R)/R,ml:ml/R,mr:mr/R,ym:ym/R}}
 const kLn=(x,pts,w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()};
 const kGl=(x,px,py,r,col,a)=>{const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,ra(col,a));g.addColorStop(1,ra(col,0));x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)};
 const kHorn=(x,cx,ty,s,len,col)=>{x.fillStyle=col;x.strokeStyle='#07040a';x.lineWidth=1.4;x.beginPath();x.moveTo(cx+s*4,ty+5);x.quadraticCurveTo(cx+s*(10+len*.4),ty-len*.3,cx+s*(7+len*.7),ty-len);x.quadraticCurveTo(cx+s*(6+len*.2),ty-len*.2,cx+s*10,ty+6);x.closePath();x.fill();x.stroke()};
@@ -59,7 +59,7 @@ const kTop={
 /* table : [matière de surface, accessoire de tête, excroissances latérales] par donjon */
 const KIT=[['moss','antlers',0],['barnacle','coral',0],['molten','ironspk',0],['trim','halogold',0],['runes','shards',0],['plates','thorncrown',0],['wraps','nemes',0],['trim','halowing','wingW'],['plates','antenna',0],['bio','lure',0],['stitch','jester',0],['chains','clockhalo',0],['rift','riftcrown',0],['embers','flames',0],['scales','horns','wingD'],['glass','glasscrown',0],['cracks','brokenhalo',0],['veins','eyecrown',0],['stars','orbit',0],['frost','icespk',0],['voidsw','voideyes',0]];
 function rdKit(d,t,c){const x=c.getContext('2d');let b=rdBB(c);
- if(b.top<30&&b.bot>b.top){const sc=Math.min(1,(b.bot-30)/(b.bot-b.top)),tmp=mkc(128,128);tmp.getContext('2d').drawImage(c,0,0);x.clearRect(0,0,128,128);x.save();x.translate(64,b.bot);x.scale(sc,sc);x.translate(-64,-b.bot);x.drawImage(tmp,0,0);x.restore();b=rdBB(c)}
+ if(b.top<30&&b.bot>b.top){const sc=Math.min(1,(b.bot-30)/(b.bot-b.top)),tmp=mkc(c.width,c.height);tmp.getContext('2d').drawImage(c,0,0);x.clearRect(0,0,128,128);x.save();x.translate(64,b.bot);x.scale(sc,sc);x.translate(-64,-b.bot);x.drawImage(tmp,0,0,128,128);x.restore();b=rdBB(c)}
  const rd=rng(d*53+(t=='s'?9:4)),K=KIT[d];if(!K||b.top>=b.bot)return c;
  x.save();x.globalCompositeOperation='source-atop';kSurf[K[0]](x,rd,b);x.restore();
  if(K[2]=='wingW'){kWing(x,b,-1,'#f4f0e8',26);kWing(x,b,1,'#f4f0e8',26)}else if(K[2]=='wingD'){kWing(x,b,-1,'#7a1a1a',22);kWing(x,b,1,'#7a1a1a',22)}

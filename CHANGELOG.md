@@ -2,6 +2,14 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v75 — Le jeu est dessiné en 1080p
+- **Le rendu suit l'écran** : le buffer du canvas n'est plus figé à 640 × 400 agrandi (× 2 au mieux), il est calculé sur la taille réellement affichée — `min(largeur × dpr / 640, hauteur × dpr / 400)`, plafonné à 3×. Sur un écran 1920 × 1080 le jeu est donc dessiné en **1728 × 1080, exactement 1080p**, sans agrandissement ; sur un écran plus grand il reste à 1920 × 1200. La fonction `fitRS()` recalcule ce facteur au redimensionnement et à la rotation.
+- **Les dessins aussi** : monstres 128 → **256 px**, boss 240 → **480 px**, décors 640 × 400 → **1280 × 800 px** (constante `AR = 2`), soit deux fois moins d'agrandissement à l'écran. Les rigs articulés suivent : les régions et pivots de `rdSegMake` sont remis à l'échelle de l'image, les sept pièces du Gardien Sylvestre (v67) et les accessoires de donjon des monstres (`rdBB`) sont peints en 2×, et les illustrations du bestiaire profitent de la nouvelle résolution.
+- **Contour des sprites corrigé** : `rdPaint` trace le liseré d'encre en pixels ; il remettait la transformation du dessin en 2×, l'encre débordait en gros pâté noir dans le coin bas-droit des sprites agrandis. Le contour est maintenant tracé à 1,5 px logique, comme avant.
+- **Mémoire** : les décors 1280 × 800 ne sont plus gardés pour les 21 donjons (≈ 170 Mo) mais pour un seul à la fois (`bgArt`), soit ≈ 8 Mo ; les sprites restent mis en cache normalement.
+- **Qualité adaptative conservée (v72)** : sur un appareil qui ne tient pas 20 ms par image, l'échelle redescend par paliers puis passe en mode allégé, exactement comme avant — le 1080p est un plafond, pas une obligation.
+- **Vérifications** : buffer 1728 × 1080 mesuré sur une fenêtre 1920 × 1080 ; sprites 256/480 et décor 1280 × 800 mesurés ; salle de donjon, salle de boss (Gardien Sylvestre segmenté) et bestiaire capturés en 1728 × 1080 ; aucune erreur console (seuls les 404 des `assets/*.png` déjà absents). Coût mesuré sur la VM de test **sans GPU** : 139 ms par image en 1728 × 1080 contre 20 ms en 640 × 400 — c'est du remplissage logiciel, à revérifier sur un vrai appareil (le repli automatique protège les machines lentes).
+
 ## v74 — Bestiaire : tout ce que tu as tué, monstre par monstre et boss par boss
 - **Nouveau module `bestiaire.js`** : sept monstres (Fonceur, Lanceur de sorts, Chargeur, Téléporteur, Soigneur, Protecteur, Garde d'élite) et **vingt-deux boss** (les vingt et un Veilleurs déchus et le Gardien de la Chambre secrète), soit **29 fiches**. Aucun système à part : les illustrations viennent des dessins existants (`gMob`, `gBoss`), teintées comme en jeu.
 - **Compteurs** : `S.bst = {m:{type:nombre}, b:{donjon:nombre}}` dans la sauvegarde. Chaque ennemi tué est compté au moment de sa mort, chaque boss à la sienne (le boss secret passe par `exSecWin`). Un monstre n'est compté qu'une fois mort, jamais avant.

@@ -1,5 +1,7 @@
 const IM={},CA={};['player','enemy_c','enemy_s'].concat(Array.from({length:21},(_,i)=>'boss_'+i),Array.from({length:21},(_,i)=>'bg_'+i)).forEach(k=>{const i=new Image();i.onload=()=>IM[k]=i;i.src='assets/'+k+'.png'});
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+/* v75 : monstres, boss et décors sont peints au double de leur résolution d'origine (dessin 1080p) */
+const AR=2;
 const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
 function mx(h,t){const n=parseInt(h.slice(1),16),f=t>0?255:0,a=Math.abs(t);return'#'+[n>>16,n>>8&255,n&255].map(v=>('0'+Math.round(v+(f-v)*a).toString(16)).slice(-2)).join('')}
 function ra(h,a){const n=parseInt(h.slice(1),16);return'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')'}
@@ -20,7 +22,7 @@ const BA=['tree','kraken','golem','robe','beast','tree','robe','wing','golem','v
 function th(x,P,w0,w1,col){x.strokeStyle=col;x.lineCap='round';let q=P[0];for(let k=1;k<=14;k++){const t=k/14,u=1-t,p=[0,1].map(j=>u*u*u*P[0][j]+3*u*u*t*P[1][j]+3*u*t*t*P[2][j]+t*t*t*P[3][j]);x.lineWidth=w0+(w1-w0)*t;x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(p[0],p[1]);x.stroke();q=p}}
 function spike(x,px,py,a,l,w,fill){x.fillStyle=fill||'#e9e0c8';x.strokeStyle='#0a0610';x.lineWidth=1.5;const c=Math.cos(a),s=Math.sin(a);x.beginPath();x.moveTo(px-s*w,py+c*w);x.quadraticCurveTo(px+c*l*.6-s*w*.2,py+s*l*.6+c*w*.2,px+c*l,py+s*l);x.quadraticCurveTo(px+c*l*.5+s*w*.3,py+s*l*.5-c*w*.3,px+s*w,py-c*w);x.closePath();x.fill();x.stroke()}
 function gShadow(){const c=mkc(64,24),x=c.getContext('2d');x.translate(32,12);x.scale(1,.38);const g=x.createRadialGradient(0,0,0,0,0,32);g.addColorStop(0,'rgba(0,0,0,.7)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-32,-32,64,64);return c}
-function gBoss(i){const c=mkc(240,240),x=c.getContext('2d'),rd=rng(i*131+7),col=i==20?'#7a4fd0':DUN[i][2],lt=mx(col,.5),md=mx(col,.1),dk=mx(col,-.55),ty=BA[i],ec=['#ffd24a','#ff5a3a','#7af','#f6f'][i%4],ol='#0a0610';
+function gBoss(i){const c=mkc(240*AR,240*AR),x=c.getContext('2d'),rd=rng(i*131+7),col=i==20?'#7a4fd0':DUN[i][2],lt=mx(col,.5),md=mx(col,.1),dk=mx(col,-.55),ty=BA[i],ec=['#ffd24a','#ff5a3a','#7af','#f6f'][i%4],ol='#0a0610';x.scale(AR,AR);
  let g=x.createRadialGradient(120,120,20,120,120,118);g.addColorStop(0,ra(lt,.4));g.addColorStop(1,ra(lt,0));x.fillStyle=g;x.fillRect(0,0,240,240);
  if(rdBossBody(i,x,{col,lt,md,dk,ec,rd,ol}))return c;
  const body=(cx,cy,r,n,j,cc)=>{const a=cc||[lt,md,dk];g=x.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r*1.1);g.addColorStop(0,a[0]);g.addColorStop(.55,a[1]);g.addColorStop(1,a[2]);x.fillStyle=g;blob(x,cx,cy,r,n,j,rd);x.fill();x.strokeStyle=ol;x.lineWidth=3;x.stroke()},ey=(cx,cy,w,h)=>eye(x,cx,cy,w,h,ec);
@@ -69,7 +71,7 @@ function gBg(i){const c=mkc(400,640),x=c.getContext('2d'),rd=rng(i*77+3),col=DUN
 /* ====== v16 : monstres refaits (8 familles x 21 donjons, corps-à-corps et lanceurs) ====== */
 const FAM=[0,1,2,3,0,4,5,2,2,1,3,5,7,6,6,3,5,6,3,7,7],FB=['#7a5a3c','#2a7a8a','#8a6a50','#8a8fb0','#3f8a3c','#b8b098','#b0382a','#3a2a6a'],FE=['#ffb040','#77ffff','#ff7a2a','#aaeeff','#ffdd44','#77ff77','#ffd84a','#c9a0ff'];
 function mixc(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);return'#'+[16,8,0].map(s=>('0'+Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t).toString(16)).slice(-2)).join('')}
-function gMob(d,t){const c=mkc(128,128),x=c.getContext('2d'),rd=rng(d*31+(t=='s'?7:3)),f=FAM[d],c0=DUN[d][2],col=c0=='#000000'?'#4a2a6a':c0,m=mixc(FB[f],col,.45),l=mx(m,.32),k=mx(m,-.5),dk=mx(m,-.72),ey=FE[f],bone='#e9e1c8';
+function gMob(d,t){const c=mkc(128*AR,128*AR),x=c.getContext('2d'),rd=rng(d*31+(t=='s'?7:3)),f=FAM[d],c0=DUN[d][2],col=c0=='#000000'?'#4a2a6a':c0,m=mixc(FB[f],col,.45),l=mx(m,.32),k=mx(m,-.5),dk=mx(m,-.72),ey=FE[f],bone='#e9e1c8';x.scale(AR,AR);
  x.lineJoin='round';x.lineCap='round';
  if(t=='c'){rdMobBody(x,f,{m,l,k,dk,ey,rd});return c}
  if(t=='s'){rdMobCaster(x,f,{m,l,k,dk,ey,rd});return c}

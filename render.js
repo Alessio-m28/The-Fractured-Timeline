@@ -58,6 +58,7 @@ function rdGrit(x){if(RDN)return RDN;const c=mkc(64,64),g=c.getContext('2d'),id=
  for(let i=0;i<id.data.length;i+=4){const v=r(),a=r();if(v<.5){id.data[i]=id.data[i+1]=id.data[i+2]=0;id.data[i+3]=a*150}else{id.data[i]=id.data[i+1]=id.data[i+2]=255;id.data[i+3]=a*a*90}}
  g.putImageData(id,0,0);return RDN=c}
 function rdPaint(c){const w=c.width,h=c.height,x=c.getContext('2d'),u=Math.max(1,w/128);
+ x.setTransform(1,0,0,1,0,0);/* pixel : le dessin du sprite est en 2×, le contour doit rester à 1,5 px */
  x.save();x.globalCompositeOperation='source-atop';
  x.globalAlpha=.4;x.fillStyle=x.createPattern(rdGrit(),'repeat');x.fillRect(0,0,w,h);x.globalAlpha=1;
  const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'rgba(190,215,255,.24)');g.addColorStop(.42,'rgba(190,215,255,0)');g.addColorStop(.62,'rgba(0,0,12,.1)');g.addColorStop(1,'rgba(0,0,12,.42)');x.fillStyle=g;x.fillRect(0,0,w,h);
@@ -287,7 +288,7 @@ function rdTile(cx,cy,cs,on){const h=cs*.44,T=G&&G.t||0;X.save();X.fillStyle='rg
    À la mort, on revient à l'image entière et à son éclatement en bandes (inchangé). */
 const BSEG={};
 function rdSegParts(i){if(BSEG[i])return BSEG[i];if(i!=0||!BBP[0])return null;
- const names=['aura','roots','armL','armR','trunk','face','canopy'],cv={},cx={};for(const n of names){cv[n]=mkc(240,240);cx[n]=cv[n].getContext('2d');cx[n].lineJoin=cx[n].lineCap='round'}
+ const names=['aura','roots','armL','armR','trunk','face','canopy'],cv={},cx={};for(const n of names){cv[n]=mkc(240*AR,240*AR);cx[n]=cv[n].getContext('2d');cx[n].scale(AR,AR);cx[n].lineJoin=cx[n].lineCap='round'}
  const P=Object.assign({},BBP[0],{rd:rng(777)}),g=cx.aura.createRadialGradient(120,120,20,120,120,118);g.addColorStop(0,ra(P.lt,.4));g.addColorStop(1,ra(P.lt,0));cx.aura.fillStyle=g;cx.aura.fillRect(0,0,240,240);
  bb0(cx,P);for(const n of names)if(n!='aura')rdPaint(cv[n]);return BSEG[i]={cv}}
 function rdSegAnim(b,a,dt){const g=a.sg=a.sg||{L:{p:0,v:0},R:{p:0,v:0},cn:{p:0,v:0},fc:{p:0,v:0},fy:{p:0,v:0},tk:{p:0,v:0}};
@@ -316,8 +317,8 @@ const SGS={};
 function rdSegPath(x,p,ox,oy){x.beginPath();for(let i=0;i<p.length;i++){const q=p[i];i?x.lineTo(q[0]+ox,q[1]+oy):x.moveTo(q[0]+ox,q[1]+oy)}x.closePath()}
 /* key : nom de cache ; src : sprite entier ; specs : [[nom,polygone,pivotX,pivotY,{reglages}],...] ; specs.rem : réglages du reste */
 function rdShrink(poly){let cx=0,cy=0;for(const q of poly){cx+=q[0];cy+=q[1]}cx/=poly.length;cy/=poly.length;let r=1;for(const q of poly){const d=Math.hypot(q[0]-cx,q[1]-cy);if(d>r)r=d}const f=Math.max(.7,1-2.6/r);return poly.map(q=>[cx+(q[0]-cx)*f,cy+(q[1]-cy)*f])}
-function rdSegMake(key,src,specs){if(SGS[key])return SGS[key];const W=src.width,H=src.height,out=[],holes=[];let full=0;
- for(const sp of specs){const n=sp[0],poly=sp[1],px=sp[2],py=sp[3],pr=sp[4]||{};let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+function rdSegMake(key,src,specs,base){if(SGS[key])return SGS[key];const W=src.width,H=src.height,out=[],holes=[];let full=0,r=base&&W!==base?W/base:1;
+ for(const sp of specs){const n=sp[0],poly=r==1?sp[1]:sp[1].map(q=>[q[0]*r,q[1]*r]),px=sp[2]*r,py=sp[3]*r,pr=sp[4]||{};let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   for(const q of poly){if(q[0]<x0)x0=q[0];if(q[1]<y0)y0=q[1];if(q[0]>x1)x1=q[0];if(q[1]>y1)y1=q[1]}
   const pad=6;x0=Math.max(0,Math.floor(x0-pad));y0=Math.max(0,Math.floor(y0-pad));x1=Math.min(W,Math.ceil(x1+pad));y1=Math.min(H,Math.ceil(y1+pad));
   const c=mkc(x1-x0,y1-y0),x=c.getContext('2d');x.drawImage(src,-x0,-y0);x.globalCompositeOperation='destination-in';
@@ -325,7 +326,7 @@ function rdSegMake(key,src,specs){if(SGS[key])return SGS[key];const W=src.width,
   out.push({n,c,x:x0,y:y0,pv:[px,py],pr});if(pr.full)full=1;else holes.push(poly)}
  if(!full){const c=mkc(W,H),x=c.getContext('2d');x.drawImage(src,0,0);x.globalCompositeOperation='destination-out';x.fillStyle='#fff';
   for(const p of holes){rdSegPath(x,rdShrink(p),0,0);x.fill()}
-  const rp=specs.rem||{},rv=rp.pv||[W/2,H/2];out.push({n:'#',c,x:0,y:0,pv:rv,pr:rp})}
+  const rp=specs.rem||{},rv=rp.pv?[rp.pv[0]*r,rp.pv[1]*r]:[W/2,H/2];out.push({n:'#',c,x:0,y:0,pv:rv,pr:rp})}
  return SGS[key]={parts:out,W,H}}
 const rmA=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
 /* secteur circulaire centré sur l'articulation : la pièce tourne dans son propre secteur, donc elle reste couverte (pas de trou) */
@@ -439,10 +440,10 @@ function rdSegAnimG(b,a,dt){const S=SGB[G.d];if(!S)return;const g=a.sg=a.sg||{};
   else if(st=='phase')t+=(pr.q||0)*Math.sin(T*38+(pr.ph||0));
   if(hh){s.v+=(pr.hit||-2.2);s.Y.v+=(pr.hity||0)}
   spg(s,t,pr.spr||90,pr.dmp||8,dt);spg(s.Y,dy,pr.spr||90,pr.dmp||8,dt)}}
-function rdBossSegG(b,a,z){const S=SGB[G.d];if(!S||!a.sg)return false;const im=spr('boss_'+G.d,()=>gBoss(G.d)),B=rdSegMake('boss_'+G.d,im,S),k=z/240,g=a.sg;
+function rdBossSegG(b,a,z){const S=SGB[G.d];if(!S||!a.sg)return false;const im=spr('boss_'+G.d,()=>gBoss(G.d)),B=rdSegMake('boss_'+G.d,im,S,240),k=z/B.W,g=a.sg;
  for(const p of B.parts){const s=g[p.n]||{p:0,Y:{p:0}};X.save();X.scale(k,k);X.translate(p.pv[0],p.pv[1]);X.rotate(s.p);X.translate(0,s.Y.p);X.translate(-p.pv[0],-p.pv[1]);X.drawImage(p.c,p.x,p.y);X.restore()}return true}
-function rdMobSeg(e,dt){const S=SGF[FAM[G.d]];if(!S)return null;const im=spr('mob_'+G.d+e.t,()=>gMob(G.d,e.t)),Sg=rdSegMake('mob_'+G.d+e.t,im,S);
+function rdMobSeg(e,dt){const S=SGF[FAM[G.d]];if(!S)return null;const im=spr('mob_'+G.d+e.t,()=>gMob(G.d,e.t)),Sg=rdSegMake('mob_'+G.d+e.t,im,S,128);
  const st=e.st,T=G.t,kw=st=='wind'?cl(e.stT/(e.t=='c'?.45:.55),0,1):0,ka=st=='atk'?1:0,hh=e.h>0&&!e.sgh;if(hh)e.sgh=1;if(e.h<=0)e.sgh=0;
  rdSegStep(e.sg,Sg,st,kw,ka,dt||.016,T,hh);return Sg}
-function rdMobSegDraw(e,Sg,zs){const k=60*zs/128,g=e.sg||{},h=.44;X.save();X.translate(-30*zs,-34*zs);X.scale(k,k);
+function rdMobSegDraw(e,Sg,zs){const k=60*zs/(Sg.W||128),g=e.sg||{},h=.44;X.save();X.translate(-30*zs,-34*zs);X.scale(k,k);
  for(const p of Sg.parts){const s=g[p.n]||{p:0,Y:{p:0}};X.save();X.translate(p.pv[0],p.pv[1]);X.rotate(s.p);X.translate(0,s.Y.p);X.translate(-p.pv[0],-p.pv[1]);X.drawImage(p.c,p.x,p.y);X.restore()}X.restore()}

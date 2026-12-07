@@ -240,9 +240,9 @@ function dkProps(x,d,rd,L,side,ty){const K=DKN[d],P=K.p;x.save();x.translate(0,t
  sl.forEach((u,i)=>{if(L<500&&(u>L-50||(side&&Math.abs(u-200)<58)))return;DPR[K.pr[(i+(side?2:0))%K.pr.length]](x,u,rd,P)});x.restore()}
 function dkTorches(x,d,ty){const K=DKN[d],t=DTH[DTT[d]];x.save();x.translate(0,ty);for(const u of[150,490])t(x,u,K.p,K.tc);x.restore()}
 function dkDoor(x,d,P){x.save();x.translate(640,0);x.rotate(Math.PI/2);x.fillStyle='#050308';x.beginPath();x.moveTo(150,0);x.lineTo(150,26);x.quadraticCurveTo(150,40,164,40);x.lineTo(236,40);x.quadraticCurveTo(250,40,250,26);x.lineTo(250,0);x.fill();const g=x.createLinearGradient(0,0,0,42);g.addColorStop(0,mx(P[1],-.3));g.addColorStop(1,mx(P[1],.25));x.strokeStyle=g;x.lineWidth=7;x.beginPath();x.moveTo(150,0);x.lineTo(150,26);x.quadraticCurveTo(150,40,164,40);x.lineTo(236,40);x.quadraticCurveTo(250,40,250,26);x.lineTo(250,0);x.stroke();x.strokeStyle='rgba(0,0,0,.6)';x.lineWidth=1;x.stroke();x.fillStyle=mx(P[1],.35);x.beginPath();x.moveTo(190,44);x.lineTo(210,44);x.lineTo(214,50);x.lineTo(200,56);x.lineTo(186,50);x.fill();dkGl(x,200,40,90,P[2],.3);x.restore()}
-function gBgL(d){const c=mkc(640,400),x=c.getContext('2d'),rd=rng(d*77+3),K=DKN[d];DFL[K.f](x,rd,K.p,K.fo||{});K.fd.forEach(([k,n])=>DFD[k]&&n&&DFD[k](x,rd,K.p,n));
+function gBgL(d){const c=mkc(640*AR,400*AR),x=c.getContext('2d'),rd=rng(d*77+3),K=DKN[d];x.scale(AR,AR);DFL[K.f](x,rd,K.p,K.fo||{});K.fd.forEach(([k,n])=>DFD[k]&&n&&DFD[k](x,rd,K.p,n));
  const g=x.createLinearGradient(0,0,0,400);g.addColorStop(0,'rgba(0,0,0,.18)');g.addColorStop(.5,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.18)');x.fillStyle=g;x.fillRect(0,0,640,400);return rdFloor(c,d)}
-function gDecor(d){const c=mkc(640,400),x=c.getContext('2d'),K=DKN[d];
+function gDecor(d){const c=mkc(640*AR,400*AR),x=c.getContext('2d'),K=DKN[d];x.scale(AR,AR);
  x.save();dkBand(x,d,rng(d*53+11),640);dkProps(x,d,rng(d*53+12),640,0,0);dkTorches(x,d,4);x.restore();
  x.save();x.translate(0,400);x.scale(1,-1);dkBand(x,d,rng(d*53+97),640);x.restore();
  x.save();x.beginPath();x.rect(0,352,640,48);x.clip();dkProps(x,d,rng(d*53+98),640,1,354);dkTorches(x,d,360);x.restore();

@@ -93,10 +93,10 @@ const Best={
   mobArt(m){
     this._mi=this._mi||{};
     if(this._mi[m.id])return this._mi[m.id];
-    const c=mkc(128,128),x=c.getContext('2d');
-    x.drawImage(gMob(0,m.base),0,0);
+    const s=gMob(0,m.base),c=mkc(s.width,s.height),x=c.getContext('2d');
+    x.drawImage(s,0,0);
     if(m.tint){x.globalCompositeOperation='source-atop';x.fillStyle=m.tint;
-      x.fillRect(0,0,128,128);x.globalCompositeOperation='source-over'}
+      x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='source-over'}
     return this._mi[m.id]=c.toDataURL();
   },
   bossArt(d,gold){
