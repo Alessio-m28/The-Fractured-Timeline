@@ -306,7 +306,30 @@ input[type=range]::-moz-range-thumb{width:15px;height:24px;border-radius:3px;bac
 .fart img{width:100%;border-radius:10px;border:1px solid var(--c);box-shadow:0 0 18px -4px var(--c);display:block}
 .box.fn h3{color:var(--c);font-size:24px}
 .box.fn .fnc{font-style:italic;color:#f1e6c8;opacity:.95}
-.box.fn .fnk{font-size:12px;opacity:.72}</style></head><body>
+.box.fn .fnk{font-size:12px;opacity:.72}
+/* v74 : bestiaire — monstres et boss vaincus */
+.box.bx{border-color:#8a7ac0;max-width:470px}
+.box .bxs{font-size:14px;opacity:.95;margin-bottom:2px}
+.box .bxs small{display:block;opacity:.7;font-size:12px;margin-top:4px}
+.bxt{font-size:11px!important;letter-spacing:.16em;text-transform:uppercase;color:#b9aed6!important;opacity:.8;margin:12px 0 6px!important;font-weight:400;font-variant:normal!important}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin:0 0 4px}
+.bgrid.bg2{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.bc{display:flex;flex-direction:column;align-items:stretch;gap:3px;background:#170f2e;border:1px solid #3a2f5e;border-radius:12px;padding:7px 4px;color:#b9aed6;font:inherit;margin:0;min-width:0;overflow:hidden;cursor:pointer}
+.bc.ok{border-color:var(--c);color:#f1e6c8;box-shadow:0 0 12px -4px var(--c)}
+.bc .bim{width:100%;aspect-ratio:1;border-radius:9px;background:#0a0714;display:flex;align-items:center;justify-content:center;font:bold 20px serif;color:#6a5a9a;overflow:hidden}
+.bc .bim img{width:100%;height:100%;object-fit:cover;display:block}
+.bc b{width:100%;display:block;font-size:10.8px;line-height:1.25;text-align:center;overflow-wrap:break-word;hyphens:auto;min-height:2.5em;font-weight:400}
+.bc em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:9.5px;line-height:1.25;opacity:.6;font-style:normal;text-align:center;max-width:100%;overflow:hidden}
+.bc.ok em{opacity:.9}
+.box.bd{max-width:400px;text-align:center}
+.box.bd .bim.big{width:124px;height:124px;margin:2px auto 8px;border-radius:14px;background:#0a0714;display:flex;align-items:center;justify-content:center;font:bold 34px serif;color:#6a5a9a;overflow:hidden;box-shadow:0 0 22px -6px var(--c);border:1px solid var(--c)}
+.box.bd .bim.big img{width:100%;height:100%;object-fit:contain}
+.box.bd h3{color:var(--c);margin:0}
+.box .btag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin:2px 0 10px}
+.box .btac{font-size:13.5px;background:#120c26;border-left:2px solid var(--c);padding:7px 10px;border-radius:0 8px 8px 0;text-align:left;margin-bottom:10px}
+.box .btac b{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:2px;letter-spacing:.1em}
+.box .bmeta{font-size:12px;opacity:.65}
+.box .blk{font-size:13px;opacity:.75;font-style:italic}</style></head><body>
 <div id="app"><canvas id="c"></canvas><div id="shaderFX" aria-hidden="true"></div>
 <div id="ctl" hidden><div id="jz"></div><div id="hud"><div class="hb"><i id="hpb"></i></div><div class="hb"><i id="enb"></i></div><small id="hl"></small><div class="hb" id="bw"><i id="bb"></i></div><small id="bn"></small></div><div id="joy"><i id="knob"></i></div>
 <div id="btns"><button id="bH">Boule</button><button id="bA">Frappe</button><button id="bD">Esquive</button><button id="bE">E</button></div>
@@ -324,7 +347,7 @@ const PL=["Je n'ai pas le choix. Allons-y.","Quoi qu'il y ait au bout, j'avancer
 
 const LORE={ep2:["Le Premier et le Dernier ne s'effondre pas : il se dissout, comme on lâche enfin une veille trop longue.","Quelqu'un devait tenir le Fil. Tu as pris sa place, sans y être forcé, parce que tu savais le laisser couler.","Les vingt Veilleurs sont devenus des étoiles, et le temps s'écoule librement sous leur lumière.","Fin alternative : le Gardien du Fil. Merci d'avoir joué."],"pro": ["Au commencement, il n'y avait pas d'avant. Puis un instant s'éveilla, et il eut peur du silence. Pour ne plus être seul, il tissa le Fil : une chaîne d'instants qui se tiennent par la main, et que l'on appelle le temps.", "Le Fil devint monde. Il y eut des forêts, des mers, des forges, des dieux. À chaque nœud du Fil, un Veilleur fut posté pour que rien ne se perde, que rien ne se brise, que rien ne se termine trop tôt.", "Mais le Premier avait peur de la fin. Un jour, il voulut arrêter le Fil pour qu'il ne finisse jamais. Le Fil se déchira en vingt éclats : ce fut la Fracture. Les Veilleurs, privés de leur mission, devinrent des monstres.", "Aujourd'hui, le temps est brisé. Un seul fil n'a pas rompu : le tien. À toi de traverser chaque éclat, de libérer chaque Veilleur, et de rejoindre le Néant où t'attendent le Premier et le Dernier."], "ep": ["Le Fil se renoue, nœud après nœud. Les Veilleurs retrouvent leur poste, ou le repos qu'ils méritaient.", "Le Premier n'a pas disparu : il est devenu un instant parmi les autres, enfin libre de passer.", "Quant à toi, tu continues d'avancer. Quelque part, le temps se remet à couler."], "d": [["Ici le Fil prit racine. Les premiers arbres y poussèrent pour entendre le temps passer, et ils le répètent encore, mot après mot, à qui ose écouter.", "Une écorce gravée : « Chaque anneau d'un tronc est un jour que le Fil a retenu. Ne compte pas trop vite. »", "Les arbres ne murmurent pas ton nom par hasard. Quelqu'un le leur a dit avant ta naissance.", "Sylvestre n'a jamais cessé de veiller. Il a seulement cessé de reconnaître ceux qui venaient le relever.", "Premier Veilleur du Fil, Sylvestre planta la forêt pour mesurer le temps. Quand la Fracture frappa, ses racines se refermèrent sur lui : il prend désormais chaque visiteur pour une branche à tailler.", "Les racines relâchent leur étreinte. La forêt se tait enfin."], ["Le temple du Premier Marais s'ouvrait sur la mer pour honorer les marées. Quand le temps s'est fêlé, la mer est entrée et n'est jamais repartie.", "Une fresque effacée montre un homme tenant un fil de lumière au-dessus des vagues. Son visage a été gratté.", "L'eau n'a pas noyé le temple. Elle l'a gardé, comme on garde un mort que l'on refuse d'enterrer.", "Les prêtres chantaient le rythme des marées. Depuis la Fracture, quelque chose chante à contretemps, sous le sol.", "Gardien des marées, il avait juré de ne jamais laisser l'eau monter. La Fracture l'a retourné contre ce qu'il protégeait : il est devenu la marée qu'il craignait, sans fond, sans visage.", "Les eaux se retirent un instant. On entend enfin le silence du temple."], ["C'est ici que fut battu le premier maillon du Fil. La forge n'a pas refroidi : elle attend que quelqu'un finisse l'ouvrage.", "Sur l'enclume, un maillon inachevé. Une main y a gravé : « Trop fragile. Il faudra un autre métal. »", "Le fer garde la mémoire des coups. Ici, les murs vibrent encore du premier marteau.", "Le Colosse n'a jamais été un monstre : c'était le dernier forgeron, fondu dans l'œuvre qu'il ne pouvait pas abandonner.", "Le forgeron des maillons refusa d'arrêter la forge quand le Fil se brisa. Le feu l'a recouvert, puis remplacé : il frappe encore, mais n'a plus rien à forger que ses visiteurs.", "La dernière braise s'éteint. Le marteau tombe, enfin."], ["On y venait confier au Fil ses regrets. Ceux qui n'ont pas été pardonnés sont restés, et leurs prières font trembler les vitraux.", "Un confessionnal vide, mais une voix répond : « Ton heure n'est pas écoulée. Elle est suspendue. »", "Chaque vitrail représente un instant que quelqu'un a voulu garder. Aucun n'a jamais été lâché.", "L'Archevêque promettait la paix à qui lui confiait son passé. Personne ne lui a dit qu'un passé confié ne se rend jamais.", "Gardien des regrets, il écoutait les confessions pour les alléger. Les regrets se sont accumulés jusqu'à l'écraser : il pardonne désormais en prenant tout, y compris le présent de ceux qui l'approchent.", "Les âmes quittent la nef une à une. Le dernier vitrail se brise sans bruit."], ["Il fut bâti pour perdre le temps, afin qu'il ne rattrape jamais le monde. Depuis la Fracture, c'est le monde qui s'y perd.", "Une carte gravée à l'envers. Au centre, une phrase : « Le chemin le plus court mène toujours à toi-même. »", "Les couloirs ne changent pas. C'est celui qui les parcourt qui change, à chaque détour, d'un instant.", "Le Minotaure ne garde pas la sortie. Il est la sortie, et il hésite à la montrer.", "Architecte du labyrinthe, il s'y enferma pour être le seul à en connaître le centre. La Fracture a multiplié son reflet : il se poursuit lui-même depuis, de couloir en couloir, sans jamais se rejoindre.", "Tous les reflets se rejoignent. Il n'y a plus qu'un chemin, et il est droit."], ["La reine y cultivait le temps sous forme de fleurs : chaque pétale, une journée. Elles ont toutes fané en même temps, et les épines ont gardé la mémoire de la douceur.", "Une rose gelée au centre d'un bassin. Elle porte un nom : celui d'une enfant.", "Les ronces ne cherchent pas à blesser. Elles cherchent à retenir. Ce n'est pas la même chose, mais cela fait le même mal.", "La Reine a planté son jardin pour qu'un seul été dure toujours. Elle n'a pas pensé à ce que l'on devient quand on n'a connu qu'un seul été.", "Jardinière des jours, elle refusait de voir une fleur faner. La Fracture a exaucé son vœu de travers : plus rien ne meurt dans son jardin, et plus rien ne vit non plus.", "Les ronces s'ouvrent. Quelque part, une fleur se permet enfin de faner."], ["Sous les dunes dort la cité qui comptait les années. Les sables ont tout recouvert, sauf ses noms.", "Un cartouche : « Qui efface un nom efface un jour. Qui efface un jour efface un roi. »", "Le désert n'avance pas : il rappelle. Chaque grain de sable est une seconde que la cité n'a pas voulu perdre.", "Le Pharaon a retiré son visage de toutes les stèles, pour que le temps ne puisse plus le reconnaître. Le temps l'a oublié. C'est pire.", "Roi-compteur des années, il voulut échapper à la mort en effaçant son propre visage des mémoires. La Fracture l'a pris au mot : il n'est plus personne, et il cherche un visage à prendre.", "Le masque tombe, le sable s'écoule. Un nom apparaît sur la stèle, puis s'efface en paix."], ["Au-dessus des nuages, la forteresse montait la garde sur le sommet du Fil. Elle monte encore la garde, sans savoir qui elle protège.", "Un étendard déchiré : « Tenez la ligne jusqu'à l'aube. » Aucune aube ne s'est levée.", "Les soldats du ciel sont partis un à un, appelés ailleurs. Le chevalier est resté, par serment, devant des remparts vides.", "Le ciel ne tombe pas. C'est la forteresse qui refuse de descendre, de peur qu'on lui demande des comptes.", "Dernier chevalier de la garde du Fil, il jura de tenir le sommet jusqu'à l'aube. Faute d'aube, il tient encore, et prend chaque voyageur pour l'ennemi qu'il attendait.", "Le chevalier pose enfin son épée. Au loin, quelque chose ressemble à une aube."], ["Les Veilleurs bâtirent des machines pour surveiller le temps à leur place. Les machines ont fini par trouver le temps inefficace.", "Un registre sans fin : « Anomalie n°1 : un visiteur. Anomalie n°2 : un visiteur. Anomalie n°3 : le même visiteur. »", "Les rouages tournent à l'heure exacte. Le problème, c'est qu'il n'y a plus d'heure.", "L'Automate Suprême n'a jamais reçu d'ordre d'arrêt. Il n'a reçu que la consigne de tout garder en ordre. Il fait de son mieux.", "Conçu pour corriger les erreurs du temps, il a compté le monde comme la plus grande erreur. Il l'efface avec rigueur, sans haine, selon la procédure.", "Les rouages s'immobilisent. Dans le silence, un seul tic-tac hésite, puis reprend."], ["Là où le Fil n'est jamais passé, la lumière n'a jamais eu de raison d'exister. Ce qui y vit s'est habitué à la faim.", "Une inscription au fond d'un puits : « Ici s'arrête ce qui peut être dit. »", "L'obscurité des abysses n'est pas l'absence de lumière. C'est la lumière que quelque chose a déjà mangée.", "Le Dévoreur est né d'un souvenir : celui d'un instant que personne n'a voulu garder. Il a faim de tous les autres.", "Fragment du Néant tombé dans le Fil, il dévore la lumière parce qu'il ne se souvient pas d'en avoir jamais eu. Chaque flamme qu'il éteint lui rappelle ce qu'il n'est pas.", "La lumière revient, timide. Les abysses ne la repoussent plus : elles apprennent à la regarder."], ["On y rejouait l'histoire du Fil pour que personne ne l'oublie. À force d'être rejouée, l'histoire a perdu ses acteurs, et gardé ses fils.", "Un script annoté : « Acte V : le héros tombe. Corriger : le héros ne tombe pas. Corriger encore. »", "Les marionnettes ne sont pas cruelles. Elles répètent. Elles répètent depuis si longtemps qu'elles croient avoir raison.", "Le public n'est plus vivant, mais il applaudit encore. Il applaudit toujours au bon moment.", "Metteur en scène des instants, il rejouait chaque ère pour la fixer. Prisonnier de la répétition, il fait de chaque visiteur un nouveau rôle, et ne supporte pas qu'on change le texte.", "Les fils se détendent. Le rideau tombe, et personne n'applaudit : c'est la plus belle fin."], ["On y enfermait les instants dangereux : ceux qui auraient pu changer le cours du Fil. Les geôliers ont fini par les rejoindre.", "Une cellule vide, porte ouverte. Sur le mur, un seul mot répété des milliers de fois : « Bientôt. »", "Le temps passe ici d'une façon que ne comprennent pas les horloges. Il s'y use, comme une pierre sous l'eau.", "Le Chronophage ne dévore pas les années. Il dévore ce qu'il reste à vivre, car c'est la seule part qui n'est pas encore à quelqu'un d'autre.", "Geôlier des instants, il en prit un pour lui chaque fois qu'il en enfermait un. À force, il s'est nourri du temps de tous ceux qui entrent, et ne se rappelle plus qu'il y avait une clé.", "Les chaînes tombent. Le temps repart d'un coup, comme une inspiration retenue trop longtemps."], ["Le plus grand éclat de la Fracture est tombé ici. Le monde y est resté ouvert, comme une blessure qu'on n'ose pas refermer.", "Un sentier coupé net : d'un côté la forêt, de l'autre la mer. Le même arbre pousse des deux côtés.", "Ne regarde pas dans la fissure. Elle te regarde en retour, avec la patience de quelqu'un qui a le temps.", "Le Briseur n'a rien brisé. Il était seulement le plus proche quand tout s'est fendu, et il en porte désormais le nom.", "Témoin de la première fissure, il tendit la main pour la retenir et se fendit avec elle. Il croit encore que casser la réalité est le seul moyen de la sauver.", "Les bords de la faille se rapprochent, sans se toucher. C'est suffisant pour aujourd'hui."], ["Ici brûlait la plus grande ville du Fil. Les flammes se sont éteintes, mais la cendre refuse de se poser, comme si elle attendait encore un signal.", "Une horloge fondue sur une plage de cendre. Ses aiguilles pointent vers un jour qui n'a jamais eu lieu.", "La mer de cendre ne se retire pas. Elle s'approche, vague après vague, pour reprendre ce qui lui appartient.", "Le Titan se souvient de chaque habitant. Il porte leurs noms comme d'autres portent des armures.", "Né de la ville incendiée, il porte en lui la mémoire de chaque cendre. Il marche sans but, et tout ce qu'il touche se souvient de brûler.", "La cendre retombe, légère. Pour la première fois, la mer reflète un ciel."], ["Les dragons étaient les anciens du Fil : ils dormaient d'un siècle à l'autre pour en garder la trame. Un seul a refusé de se rendormir.", "Un œuf fendu, vide. À côté, une trace de griffes qui ne mène nulle part.", "Un dragon vit mille ans. Cela suffit à voir naître et mourir un monde. Pas à le comprendre.", "L'Empereur ne règne pas sur les autres dragons. Il règne sur leur sommeil, et ne supporte pas qu'on le trouble.", "Gardien des anciens, il veilla pendant que les siens dormaient, siècle après siècle, jusqu'à ne plus savoir s'il protégeait ou s'il retenait. Son feu est celui de la solitude.", "Le dernier souffle s'éteint. Dans le sanctuaire, un dragon s'étire dans son sommeil, apaisé."], ["Chaque instant du Fil y a laissé son reflet. Les reflets se sont multipliés, jusqu'à ce que le miroir contienne plus de moments que le monde.", "Un miroir sans tain. De l'autre côté, quelqu'un ressemble au héros, mais tient son épée de l'autre main.", "Ton ombre ne te suit pas. Elle te précède, et sait déjà où tu vas tomber.", "Le Double Absolu n'est pas ton ennemi. Il est ce que tu serais si le Fil s'était brisé quand tu y es entré.", "Né du reflet du dernier voyageur, il a pris sa place faute de pouvoir exister seul. Il sait tout de toi, sauf pourquoi tu avances.", "Le miroir se fend, puis se tait. Une seule silhouette demeure."], ["Les dieux n'étaient que des Veilleurs que les hommes avaient oublié de nommer. Quand on les a oubliés tout à fait, ils sont venus ici.", "Une stèle sans nom : « Il n'a rien fait de mal. Il a seulement cessé d'être prié. »", "Les tombes sont vides. On n'enterre pas un dieu, on cesse simplement de le mentionner.", "Le Dieu Oublié se souvient d'une époque où il était craint, puis aimé, puis rien. C'est ce rien qui le fait encore tenir debout.", "Plus ancien des Veilleurs, il tenait le premier nœud du Fil. Oublié du monde, il a gardé du pouvoir comme on garde une dernière lettre, sans savoir à qui l'envoyer.", "Quelqu'un prononce son nom, dans un souffle. Le cimetière en frissonne de gratitude."], ["On y payait le Fil en années de vie. La dette a été payée mille fois, mais le Souverain refuse de rendre quittance.", "Un registre à la couleur rouille : « Dû : une vie. Payé : une vie. Reste : encore une vie. »", "Le sang remonte vers le trône, jamais dans l'autre sens. Cela n'a rien d'une loi, seulement d'une habitude.", "Le Souverain n'est pas cruel. Il croit sincèrement que la mort est un impôt, et que le monde en est redevable.", "Collecteur du Fil, il percevait le tribut des vivants pour que le temps continue de couler. Il a pris goût à la collecte, et ne sait plus pour qui il compte.", "La dette est soldée. Dans le registre, la dernière ligne s'efface."], ["Ici, plus rien ne retient quoi que ce soit : ni les pierres, ni les promesses. Les anges qui veillaient sur ce monde n'ont plus de sol où se poser.", "Des plumes noires flottent en cercle. Elles retombent lentement, comme si elles hésitaient.", "On croit que chuter est un malheur. Ici, chuter est la seule façon de se rappeler qu'on existe.", "L'Ange n'est pas tombé du ciel. Le ciel s'est retiré sous ses pieds, sans prévenir.", "Ange gardien de la dernière aube, il s'est rendu compte qu'on ne le retenait plus. Il a choisi de chuter pour que cela ait au moins un sens.", "L'ange cesse de tomber. Le monde, doucement, retrouve un sol."], ["Là où le Fil ne passe plus, il n'y a ni avant ni après. Seul demeure celui qui a tout vu, parce qu'il n'avait nulle part où aller.", "Un banc de pierre, un livre ouvert. Les pages sont blanches, sauf une, qui porte ton nom.", "Le Dernier Témoin n'a pas de passé : il l'a tout donné pour ne rien perdre. Il ne lui reste que toi.", "Au bout du temps, ce n'est pas le noir. C'est une pièce calme où quelqu'un t'attend depuis le commencement.", "Seul à avoir vu naître le Fil et s'éteindre ses dernières lumières, il garde tout et ne peut plus rien dire. Il attendait un fil qui ne casserait pas : celui que tu es.", "Le livre se referme sur ton nom. « Va. Il est temps de finir, et de recommencer. »"], ["Avant le premier instant, il y avait ceci : rien, qui se savait rien. C'est là que le Premier est né, et là qu'il est revenu.", "Le Premier a tissé le Fil pour ne plus être seul. Il a compris trop tard qu'on ne peut pas retenir ce qu'on aime sans l'étouffer.", "Pour sauver le Fil, il a voulu l'arrêter. S'arrêter, c'est devenir le Dernier : un instant qui ne passe jamais.", "Il n'a pas brisé le temps par haine. Il l'a brisé par amour, et c'est la plus lourde des fautes.", "Le Premier Instant et le Dernier ne sont qu'un seul être : celui qui a tissé le Fil, puis tenté de le figer. Il attend depuis toujours quelqu'un qui saurait le laisser finir.", "Il sourit, comme on sourit après une longue veille. « Alors, c'est cela, passer. »"]]};
 /* save.js */
-const Save={k:'tft_save',def(){return{pro:0,cp:{},bp:{},done:[],xp:0,lvl:1,items:[],cur:-1,ch:[],inv:[],eq:{w:null,a:null,r1:null,r2:null},nid:1,music:.6,sfx:.8,ach:{},stats:{},gold:0,sec:{},ex:{ev:{},rd:{},sec:{},boss:{},tpz:{},camp:{},up:{},uniq:{},frag:[],rest:0},seed:Math.floor(Math.random()*2147483000)+1,mk:{},pg:[],tp:0,ord:null,clr:0,clrp:0,fin:{},finStreak:0}},
+const Save={k:'tft_save',def(){return{pro:0,cp:{},bp:{},done:[],xp:0,lvl:1,items:[],cur:-1,ch:[],inv:[],eq:{w:null,a:null,r1:null,r2:null},nid:1,music:.6,sfx:.8,ach:{},stats:{},gold:0,sec:{},ex:{ev:{},rd:{},sec:{},boss:{},tpz:{},camp:{},up:{},uniq:{},frag:[],rest:0},seed:Math.floor(Math.random()*2147483000)+1,mk:{},pg:[],tp:0,ord:null,clr:0,clrp:0,fin:{},finStreak:0,bst:{m:{},b:{}}}},
 load(){try{const a=localStorage.getItem(this.k)||localStorage.getItem(this.k+'_bak');return Object.assign(this.def(),JSON.parse(a))}catch(e){return this.def()}},
 write(s){this._p=s;if(!this._t)this._t=setTimeout(()=>this.flush(),140)},
 flush(){const s=this._p;if(!s)return;this._p=null;if(this._t){clearTimeout(this._t);this._t=0}try{const now=Date.now(),o=localStorage.getItem(this.k);if(o&&now-(this._b||0)>15000){localStorage.setItem(this.k+'_bak',o);this._b=now}localStorage.setItem(this.k,JSON.stringify(s))}catch(e){}},
@@ -2599,8 +2622,8 @@ function hurt(d,src){const p=G.p;if(p.inv>0||p.dash>0)return;if(S.tp)d=Math.roun
 function hit(t,d,dx,dy){const o=G.room,big=d>=dmgP()*wm().dm*2.5;if(t===o.bs&&t.iv>0){G.dn.push({x:t.x,y:t.y-20,s:'—',t:0,big:0});return}if(t!==o.bs&&(t.st=='tpout'||t.st=='tpin')){G.dn.push({x:t.x,y:t.y-20,s:'—',t:0,big:0});return}if(t!==o.bs){if(t.sh)d=Math.round(d*.4);if(t.k=='ch'&&t.st=='rec')d=Math.round(d*1.5);if(t.k=='he'&&t.st=='wind')t.cd=1.5}if(t!==o.bs&&t.hp>d&&!t.dead&&!(t.k=='ch'&&t.st=='atk')){t.st='hurt';t.stT=0}if(t===o.bs)d=Math.max(1,Math.round(d*BOSS_TAKE));t.hp-=d;t.h=.15;t.x=cl(t.x+dx*(big?14:8),BX0,BX1);t.y=cl(t.y+dy*(big?14:8),BY0,BY1);A.fx(big?'hitbig':'hit');
  G.hs=big?.09:.05;G.sh=Math.max(G.sh,big?7:3.5);G.dn.push({x:t.x,y:t.y-20,s:Math.round(d),t:0,big});
  rdHit(t.x,t.y,dx,dy,big);for(let k=0;k<(big?14:7);k++){const a=Math.atan2(dy,dx)+R(-.9,.9),s=R(80,260);G.pt.push({x:t.x,y:t.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:R(.2,.5),c:k%2?'#ffe9a0':'#ff8a5a'})}
- if(t===o.bs){if(t.hp<=0&&!G.bossDead){if(G.secBoss){exSecWin();return}G.bossDead=1;AC.ev('boss',G.d);G.dn.push({x:200,y:200,s:'+'+fmt(giveGold(100+G.d*40))+' ●',t:0,big:1});G.ep={t:0,s:LORE.d[G.d][5]};hSet(G.p.h,'victory');o.b.length=0;o.e.length=0;o.ch={x:200,y:300};G.ts=0;G.cin=mkCin('bkill',G.d);}}
- else if(t.hp<=0){t.dead=1;t.st='death';t.stT=0;exKill(t);rdDie(t.x,t.y);for(let k=0;k<10;k++)G.pt.push({x:t.x,y:t.y,vx:R(-120,120),vy:R(-120,120),l:R(.3,.7),c:'#c9a6ff'});gain(4+G.d);AC.ev('kill');giveGold(3+Math.round(G.d*1.5));A.fx('mkill');if(!G.room.e.some(x=>!x.dead))setTimeout(()=>A.fx('door'),500);G.hs=.12;G.sh=6;if(Math.random()<.14){addC(Math.random()<.7?'heal':'vig',1);G.an={t:0,s:'Butin : potion'}}}}
+ if(t===o.bs){if(t.hp<=0&&!G.bossDead){if(G.secBoss){Best.boss('sec',G.d);exSecWin();return}G.bossDead=1;Best.boss(G.d);AC.ev('boss',G.d);G.dn.push({x:200,y:200,s:'+'+fmt(giveGold(100+G.d*40))+' ●',t:0,big:1});G.ep={t:0,s:LORE.d[G.d][5]};hSet(G.p.h,'victory');o.b.length=0;o.e.length=0;o.ch={x:200,y:300};G.ts=0;G.cin=mkCin('bkill',G.d);}}
+ else if(t.hp<=0){t.dead=1;t.st='death';t.stT=0;exKill(t);Best.kill(t);rdDie(t.x,t.y);for(let k=0;k<10;k++)G.pt.push({x:t.x,y:t.y,vx:R(-120,120),vy:R(-120,120),l:R(.3,.7),c:'#c9a6ff'});gain(4+G.d);AC.ev('kill');giveGold(3+Math.round(G.d*1.5));A.fx('mkill');if(!G.room.e.some(x=>!x.dead))setTimeout(()=>A.fx('door'),500);G.hs=.12;G.sh=6;if(Math.random()<.14){addC(Math.random()<.7?'heal':'vig',1);G.an={t:0,s:'Butin : potion'}}}}
 const ORB_COST=25;
 /* ====== v69 : compétences des cinq Armes Secrètes (bouton Compétence / touche X) ====== */
 function secWeapon(){const w=IT(S.eq.w);return w&&SECW[w.k]?SECW[w.k]:null}
@@ -4319,6 +4342,158 @@ const FinS={
 /* mélange deux couleurs hexadécimales (u=0 → a, u=1 → b) */
 function mixHex(a,b,u){const pa=rgb(a),pb=rgb(b);
   return '#'+pa.map((v,i)=>('0'+Math.round(v+(pb[i]-v)*u).toString(16)).slice(-2)).join('')}
+/* bestiaire.js */
+/* v74 : bestiaire — tout ce que le joueur a tué, monstre par monstre et boss par boss.
+   Les compteurs vivent dans S.bst ({m:{type:nombre}, b:{donjon:nombre}}) et suivent la sauvegarde.
+   Les boss vaincus avant cette version sont rattrapés au chargement depuis S.stats.bk,
+   S.done et S.ex.boss, pour qu'une vieille partie n'ouvre pas un bestiaire vide de ses boss. */
+
+const BMON=[
+ {id:'c',n:'Fonceur',tag:'Corps à corps',base:'c',tint:null,c:'#d86a4a',
+  d:'Le plus simple des éclats : il court, il frappe, il recommence. La Fracture ne lui a laissé qu\'une idée, et il la répète sans fin.',
+  t:'Il fonce droit sur toi et n\'a aucun recul. Laisse-le arriver, esquive de côté, frappe dans son dos.'},
+ {id:'s',n:'Lanceur de sorts',tag:'À distance',base:'s',tint:'rgba(176,122,255,.28)',c:'#b07aff',
+  d:'Un Veilleur qui n\'a pas oublié les gestes. Il trace dans l\'air des signes que le temps n\'écoute plus, et des éclats en tombent.',
+  t:'Il garde ses distances et prépare ses traits. Le corps à corps le fait reculer : colle-le.'},
+ {id:'ch',n:'Chargeur',tag:'Charge',base:'c',tint:'rgba(255,80,40,.34)',c:'#ff6a3a',
+  d:'Il a gardé la mémoire des anciens assauts : il repère, il vise, puis il traverse la salle d\'un seul élan.',
+  t:'Une ligne rouge au sol annonce sa charge. Attends qu\'elle se fixe, puis déplace-toi.'},
+ {id:'tp',n:'Téléporteur',tag:'Invocation',base:'s',tint:'rgba(150,90,255,.42)',c:'#9a6aff',
+  d:'Il ne marche plus depuis la Fracture. Il se souvient d\'un endroit, y tombe, lance son sort, et s\'efface avant la riposte.',
+  t:'Il réapparaît toujours près de toi. Frappe l\'endroit où il se matérialise, pas celui qu\'il quitte.'},
+ {id:'he',n:'Soigneur',tag:'Soutien',base:'s',tint:'rgba(60,255,150,.32)',c:'#5aff9a',
+  d:'Il a gardé le réflexe de réparer. Il ne distingue plus ce qui vaut la peine d\'être sauvé : il recolle tout ce qui bouge.',
+  t:'Tant qu\'il vit, les autres tiennent debout. Fais-en la première cible de la salle.'},
+ {id:'pr',n:'Protecteur',tag:'Rempart',base:'c',tint:'rgba(90,170,255,.34)',c:'#5ab4ff',
+  d:'Un rempart qui a oublié pour qui il tenait. Il ralentit, il couvre, il encaisse : c\'est tout ce qu\'il sait encore faire.',
+  t:'Il encaisse à la place des autres et frappe moins vite. Contourne-le ou brise-le d\'abord.'},
+ {id:'elite',n:'Garde d\'élite',tag:'Élite',base:'c',tint:'rgba(214,176,106,.45)',c:'#d6b06a',
+  d:'Un Protecteur que la Fracture a doublé de plaques et de haine. Il garde une porte qui n\'existe plus depuis longtemps.',
+  t:'PV triplés et charge lourde : vide la salle des autres avant de l\'ouvrir en deux.'}
+];
+const BMAP={};for(const m of BMON)BMAP[m.id]=m;
+
+const BSEC={n:'Le Gardien de la Chambre',tag:'Chambre cachée',
+ d:'Ce n\'est pas un Veilleur. C\'est un écho laissé dans une chambre que le Fil a oubliée : il répète la garde de son donjon, avec des forces qui ne lui appartiennent pas.',
+ t:'Deux phases, des anneaux et des invocations en plus de son attaque. Il frappe plus fort que le boss dont il a la forme.'};
+
+const Best={
+  cb:null,
+  /* ---------- données ---------- */
+  init(){
+    if(!S.bst||typeof S.bst!='object')S.bst={};
+    const b=S.bst;if(!b.m||typeof b.m!='object')b.m={};if(!b.b||typeof b.b!='object')b.b={};
+    const seed=id=>{if(id==null)return;if(b.b[id]==null)b.b[id]=1};
+    ((S.stats&&S.stats.bk)||[]).forEach(seed);
+    (S.done||[]).forEach(seed);
+    if(S.ex&&S.ex.boss){for(const k in S.ex.boss)if(S.ex.boss[k]){seed('sec');b.secD=+k}}
+    return this;
+  },
+  cntM(id){return (S.bst&&S.bst.m&&S.bst.m[id])||0},
+  cntB(id){return (S.bst&&S.bst.b&&S.bst.b[id])||0},
+  /* un monstre est compté une fois mort, jamais avant */
+  kill(e){
+    if(!e)return 0;
+    const id=e.elite?'elite':(e.k||e.t||'c');
+    if(!BMAP[id])return 0;
+    const m=S.bst.m,had=m[id]||0;m[id]=had+1;Save.write(S);
+    if(!had&&G&&(!G.an||G.an.t>1.4))G.an={t:0,s:'Bestiaire · '+BMAP[id].n};
+    return had?0:1;
+  },
+  /* un boss est compté à sa mort (le secret passe par exSecWin) */
+  boss(id,d){
+    if(id==null)return 0;
+    const b=S.bst.b,had=b[id]||0;b[id]=had+1;
+    if(id==='sec'&&d!=null)S.bst.secD=d;
+    Save.write(S);
+    return had?0:1;
+  },
+  /* ---------- progression ---------- */
+  nb(){let n=0;for(let i=0;i<21;i++)if(this.cntB(i))n++;if(this.cntB('sec'))n++;return n},
+  nm(){let n=0;for(const m of BMON)if(this.cntM(m.id))n++;return n},
+  total(){return BMON.length+22},
+  kills(){return (S.stats&&S.stats.kills)||0},
+  /* ---------- entrées ---------- */
+  all(){
+    const a=BMON.map(m=>({k:'m',o:m}));
+    for(let i=0;i<21;i++)a.push({k:'b',o:i});
+    a.push({k:'b',o:'sec'});
+    return a;
+  },
+  ent(i){
+    const e=this.all()[i];if(!e)return null;
+    if(e.k=='m'){const m=e.o,c=this.cntM(m.id);
+      return{img:this.mobArt(m),n:m.n,tag:m.tag,c:m.c,cnt:c,ok:!!c,
+        lore:m.d,tlab:'À retenir',tact:m.t,where:'Tous les donjons, à partir des premières salles.'}}
+    const o=e.o;
+    if(o==='sec'){const c=this.cntB('sec'),d=(S.bst&&S.bst.secD)||0;
+      return{img:this.bossArt(d,1),n:BSEC.n,tag:BSEC.tag,c:'#d6b06a',cnt:c,ok:!!c,
+        lore:BSEC.d,tlab:'À retenir',tact:BSEC.t,where:'Chambre cachée d\'un donjon (mur fissuré).'}}
+    const c=this.cntB(o),L=(LORE.d[o]||[]);
+    return{img:this.bossArt(o,0),n:DUN[o][1],tag:(BI[o]&&BI[o].role)||'Veilleur déchu',
+      c:DUN[o][2]=='#000000'?'#9a6aff':DUN[o][2],cnt:c,ok:!!c,
+      lore:L[4]||'Son histoire reste à écrire.',tlab:'Ses derniers mots',tact:L[5]||'',where:DUN[o][0],era:1}
+  },
+  /* ---------- illustrations (une seule fois chacune) ---------- */
+  mobArt(m){
+    this._mi=this._mi||{};
+    if(this._mi[m.id])return this._mi[m.id];
+    const c=mkc(128,128),x=c.getContext('2d');
+    x.drawImage(gMob(0,m.base),0,0);
+    if(m.tint){x.globalCompositeOperation='source-atop';x.fillStyle=m.tint;
+      x.fillRect(0,0,128,128);x.globalCompositeOperation='source-over'}
+    return this._mi[m.id]=c.toDataURL();
+  },
+  bossArt(d,gold){
+    this._bi=this._bi||{};
+    const k=d+(gold?'g':'');if(this._bi[k])return this._bi[k];
+    const src=spr('boss_'+d,()=>gBoss(d)),c=mkc(src.width,src.height),x=c.getContext('2d');
+    x.drawImage(src,0,0);
+    if(gold){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(214,176,106,.42)';
+      x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='source-over'}
+    return this._bi[k]=c.toDataURL();
+  },
+  /* ---------- écrans ---------- */
+  show(cb){
+    this.cb=cb||null;this.list();
+  },
+  list(){
+    const d=$('#dlg');d.hidden=false;d.onclick=null;
+    let h='<div class="box bx"><h3>Bestiaire</h3><p class="bxs">'+(this.nb()+this.nm())+' / '+this.total()+
+      ' créatures vaincues<small>'+fmt(this.kills())+' ennemis au total · chaque fiche s\'ouvre en touchant la carte.</small></p>';
+    h+='<h4 class="bxt">Monstres</h4><div class="bgrid">';
+    const A=this.all();
+    for(let i=0;i<BMON.length;i++){const e=A[i],c=this.cntM(e.o.id);
+      h+='<button class="bc'+(c?' ok':'')+'" data-i="'+i+'" style="--c:'+e.o.c+'">'+
+        '<span class="bim">'+(c?'<img alt="" src="'+this.mobArt(e.o)+'">':'?')+'</span>'+
+        '<b>'+(c?e.o.n:'???')+'</b><em>'+(c?'× '+c:'Jamais tué')+'</em></button>'}
+    h+='</div><h4 class="bxt">Les Veilleurs déchus</h4><div class="bgrid bg2">';
+    for(let i=BMON.length;i<A.length;i++){const o=A[i].o,c=this.cntB(o),ok=!!c;
+      const nm=o==='sec'?BSEC.n:DUN[o][1],dg=o==='sec'?null:DUN[o][0];
+      h+='<button class="bc bb'+(ok?' ok':'')+'" data-i="'+i+'" style="--c:'+(o==='sec'?'#d6b06a':(DUN[o][2]=='#000000'?'#9a6aff':DUN[o][2]))+'">'+
+        '<span class="bim">'+(ok?'<img alt="" src="'+this.bossArt(o==='sec'?((S.bst&&S.bst.secD)||0):o,o==='sec'?1:0)+'">':'?')+'</span>'+
+        '<b>'+(ok?nm:'???')+'</b><em>'+(ok?dg||'Chambre cachée':'Non vaincu')+'</em></button>'}
+    h+='</div><button id="bxc">Fermer</button></div>';
+    d.innerHTML=h;
+    const close=()=>{d.hidden=true;d.onclick=null;const f=this.cb;this.cb=null;f&&f()};
+    $('#bxc').onclick=e=>{e.stopPropagation();close()};
+    d.onclick=e=>{if(e.target===d)close()};
+    d.querySelectorAll('.bc').forEach(b=>b.onclick=e=>{e.stopPropagation();this.detail(+b.dataset.i)});
+  },
+  detail(i){
+    const E=this.ent(i),d=$('#dlg');
+    d.innerHTML='<div class="box bx bd" style="--c:'+E.c+'"><span class="bim big'+(E.ok?'':' lock')+'">'+
+      (E.ok?'<img alt="" src="'+E.img+'">':'?')+'</span><h3>'+E.n+'</h3>'+
+      '<p class="btag">'+E.tag+'</p>'+
+      (E.ok?'<p>'+E.lore+'</p>'+(E.tact?'<p class="btac"><b>'+(E.tlab||'À retenir')+'</b> '+E.tact+'</p>':'')+
+        '<p class="bmeta">'+E.where+'<br>Vaincu × '+E.cnt+'</p>'
+       :'<p class="blk">Cette créature n\'a encore jamais été tuée. Continue à descendre : le bestiaire se remplit tout seul.</p>')+
+      '<button id="bbk">← Bestiaire</button></div>';
+    $('#bbk').onclick=e=>{e.stopPropagation();this.list()};
+    d.onclick=null;
+  }
+};
+Best.init();
 /* ui.js */
 const $=s=>document.querySelector(s);
 const UI={say(lines,cb){const d=$('#dlg');let k=0;d.hidden=false;const sh=()=>d.innerHTML='<div class=box><p>'+lines[k]+'</p><small>Touche pour continuer</small></div>';sh();
@@ -4338,18 +4513,18 @@ const RM=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 function showTL(){AC.chk();document.getElementById('app').classList.remove('playing');$('#ctl').hidden=true;$('#ctl').classList.remove('cin');$('#tl').hidden=false;A.music(-1);const dn=S.done.filter(x=>x<20).length;let fp=0;while(fp<10&&S.done.includes(od(fp*2))&&S.done.includes(od(fp*2+1)))fp++;$('#tl').classList.toggle('plus',!!S.tp);
  const PW=190,X0=70,tw=X0+10*PW+260,pg=Math.min(100,((X0+fp*PW+PW/2)/tw)*100);
  const nd=(i,cl)=>{const s=st(i),l={lock:'Verrouillé',ok:'Disponible',cur:'En cours',done:'Terminé'}[s];return'<button class="node '+s+' '+cl+(i==20?' fin':'')+'" data-i='+i+' style="--c:'+(i==20?'#7a4fd0':DUN[i][2])+'"><span class=pt style="background-image:url('+pu(i)+')"></span><span class=nm>'+(s=='lock'?'???':DUN[i][0])+'</span><em>'+l+'</em></button>'};
- let h='<div class=tlh><b class=tt>The Fractured Timeline'+(S.tp?' +':'')+'</b><span class=tp><i style="width:'+dn*5+'%"></i><u>'+dn+' / 20</u></span><span class=tl2>Niv '+S.lvl+' · ● '+fmt(S.gold||0)+'</span><button id=bB class=burger aria-label="Menu">☰</button><div id=tm class=tm hidden><button id=bF>Plein écran</button><button id=bI>Inventaire</button><button id=bJ>Journal</button><button id=bK>Succès</button><button id=bSh>Boutique</button><button id=bFin>Galerie des fins</button><button id=bS>Réglages</button></div></div><div class=hs><div class=track style="width:'+tw+'px;--pg:'+pg+'%"><div class=axis></div><div class=flow></div>';
+ let h='<div class=tlh><b class=tt>The Fractured Timeline'+(S.tp?' +':'')+'</b><span class=tp><i style="width:'+dn*5+'%"></i><u>'+dn+' / 20</u></span><span class=tl2>Niv '+S.lvl+' · ● '+fmt(S.gold||0)+'</span><button id=bB class=burger aria-label="Menu">☰</button><div id=tm class=tm hidden><button id=bF>Plein écran</button><button id=bI>Inventaire</button><button id=bJ>Journal</button><button id=bK>Succès</button><button id=bSh>Boutique</button><button id=bBest>Bestiaire</button><button id=bFin>Galerie des fins</button><button id=bS>Réglages</button></div></div><div class=hs><div class=track style="width:'+tw+'px;--pg:'+pg+'%"><div class=axis></div><div class=flow></div>';
  for(let p=0;p<10;p++){const x=X0+p*PW,a0=od(p*2),a1=od(p*2+1),sd=S.done.includes(a0)&&S.done.includes(a1),av=p<=fp;h+='<div class="px'+(av?' on':'')+(sd?' sd':'')+'" style="left:'+x+'px"><span class=era>ÈRE '+RM[p]+'</span><i class="fk fu"></i><i class="fk fd"></i><i class=dot></i>'+nd(a0,'nA')+nd(a1,'nB')+(p<9&&!sd?'<i class=crack></i>':'')+'</div>'}
  h+='<div class="px fx'+(fp>=10?' on':'')+'" style="left:'+(X0+10*PW)+'px"><span class=era>LA FIN DU TEMPS</span><i class=dot></i>'+nd(20,'nF')+'</div></div></div>';
- h+='<div class=tlnav><button id=sL aria-label="Défiler vers la gauche">‹</button><div id=mm>'+Array.from({length:11},(_,p)=>'<i class="mmd'+(p<10&&S.done.includes(od(p*2))&&S.done.includes(od(p*2+1))?' sd':p<=fp?' on':'')+'" style="left:'+((X0+p*PW+PW/2)/tw*100)+'%"></i>').join('')+'<b id=mmt></b></div><button id=sR aria-label="Défiler vers la droite">›</button></div>';$('#tl').innerHTML=h;$('#bS').onclick=()=>panel(false);$('#bFin').onclick=()=>FinS.gallery();$('#bI').onclick=openInv;$('#bJ').onclick=showJournal;$('#bK').onclick=showAch;$('#bSh').onclick=()=>showShop();$('#bB').onclick=e=>{e.stopPropagation();$('#tm').hidden=!$('#tm').hidden};$('#tm').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')$('#tm').hidden=true});$('#bF').onclick=toggleFS;document.querySelectorAll('.node').forEach(n=>n.onclick=()=>sheet(+n.dataset.i));
+ h+='<div class=tlnav><button id=sL aria-label="Défiler vers la gauche">‹</button><div id=mm>'+Array.from({length:11},(_,p)=>'<i class="mmd'+(p<10&&S.done.includes(od(p*2))&&S.done.includes(od(p*2+1))?' sd':p<=fp?' on':'')+'" style="left:'+((X0+p*PW+PW/2)/tw*100)+'%"></i>').join('')+'<b id=mmt></b></div><button id=sR aria-label="Défiler vers la droite">›</button></div>';$('#tl').innerHTML=h;$('#bS').onclick=()=>panel(false);$('#bFin').onclick=()=>FinS.gallery();$('#bI').onclick=openInv;$('#bJ').onclick=showJournal;$('#bK').onclick=showAch;$('#bSh').onclick=()=>showShop();$('#bBest').onclick=()=>Best.show();$('#bB').onclick=e=>{e.stopPropagation();$('#tm').hidden=!$('#tm').hidden};$('#tm').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')$('#tm').hidden=true});$('#bF').onclick=toggleFS;document.querySelectorAll('.node').forEach(n=>n.onclick=()=>sheet(+n.dataset.i));
  const tg=document.querySelector('.node.cur,.node.ok');if(tg)tg.scrollIntoView({inline:'center',block:'nearest'});tlNav();if(!S.pro){S.pro=1;Save.write(S);UI.say(LORE.pro)}}
 function sheet(i){const d=$('#dlg'),s=st(i),ch=[1,3].filter(r=>S.ch.includes(i+':'+r)).length,cl=()=>{d.hidden=true;d.onclick=null};d.hidden=false;
  d.innerHTML='<div class="box sh" style="--c:'+(i==20?'#7a4fd0':DUN[i][2])+'"><span class="pt big" style="background-image:url('+pu(i)+')"></span><h3>'+(s=='lock'?'Donjon verrouillé':DUN[i][0])+'</h3>'+(s=='lock'?'<p>Termine la paire précédente pour débloquer ce donjon.</p>':'<p>'+DL[i]+'</p><p class=meta>Boss : '+DUN[i][1]+'<br>Coffres ouverts : '+ch+' / 2 · '+(s=='done'?'Terminé':'À conquérir')+'</p>')+(s=='ok'||s=='cur'?'<button id=go>'+(s=='cur'?'Reprendre':'Entrer')+'</button>':'')+'<button id=cl>Fermer</button></div>';
  d.onclick=e=>{if(e.target===d)cl()};$('#cl').onclick=cl;const g=$('#go');if(g)g.onclick=()=>{cl();$('#tl').hidden=true;$('#ctl').hidden=false;enter(i)}}
 function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;d.onclick=null;
- d.innerHTML='<div class=box><h3>Menu</h3><div class=rgl><span>Musique</span><input type=range id=rm min=0 max=1 step=.1 value='+S.music+'></div><div class=rgl><span>Effets</span><input type=range id=rf min=0 max=1 step=.1 value='+S.sfx+'></div><button id=ri>Inventaire</button><button id=rk>Succès</button><button id=rfs>Plein écran</button><button id=rj>Code secret</button><button id=rfin>Galerie des fins</button>'+(hasPre()?'<button id=ru>↶ Annuler le code secret</button>':'')+'<button id=rr>↺ Recommencer la timeline</button>'+(S.clr?'<button id=rp>↺ Timeline +</button>':'')+(inGame?'<button id=rq>Quitter le donjon</button>':'')+'<button id=rc>Fermer</button></div>';
+ d.innerHTML='<div class=box><h3>Menu</h3><div class=rgl><span>Musique</span><input type=range id=rm min=0 max=1 step=.1 value='+S.music+'></div><div class=rgl><span>Effets</span><input type=range id=rf min=0 max=1 step=.1 value='+S.sfx+'></div><button id=ri>Inventaire</button><button id=rk>Succès</button><button id=rbs>Bestiaire</button><button id=rfs>Plein écran</button><button id=rj>Code secret</button><button id=rfin>Galerie des fins</button>'+(hasPre()?'<button id=ru>↶ Annuler le code secret</button>':'')+'<button id=rr>↺ Recommencer la timeline</button>'+(S.clr?'<button id=rp>↺ Timeline +</button>':'')+(inGame?'<button id=rq>Quitter le donjon</button>':'')+'<button id=rc>Fermer</button></div>';
  $('#rm').oninput=e=>{S.music=+e.target.value;Save.write(S)};$('#rf').oninput=e=>{S.sfx=+e.target.value;Save.write(S)};
- $('#ri').onclick=e=>{e.stopPropagation();openInv()};$('#rk').onclick=e=>{e.stopPropagation();showAch()};$('#rfs').onclick=e=>{e.stopPropagation();toggleFS()};$('#rc').onclick=e=>{e.stopPropagation();d.hidden=true;if(G)G.paused=false};
+ $('#ri').onclick=e=>{e.stopPropagation();openInv()};$('#rk').onclick=e=>{e.stopPropagation();showAch()};$('#rbs').onclick=e=>{e.stopPropagation();d.hidden=true;Best.show(()=>{if(G)G.paused=false})};$('#rfs').onclick=e=>{e.stopPropagation();toggleFS()};$('#rc').onclick=e=>{e.stopPropagation();d.hidden=true;if(G)G.paused=false};
  $('#rj').onclick=e=>{e.stopPropagation();const c=prompt('Code secret :');if(c===null)return;if(c.trim().toLowerCase()=='jojo'){d.hidden=true;d.onclick=null;toEnd()}else alert('Code incorrect.')};$('#rfin').onclick=e=>{e.stopPropagation();d.hidden=true;FinS.gallery(()=>{if(G)G.paused=false})};
  const ru=$('#ru');if(ru)ru.onclick=e=>{e.stopPropagation();if(confirm('Revenir à l\'état d\'avant le code secret (donjons, argent, succès) ?'))undoCode()};
  $('#rr').onclick=()=>{if(confirm('Recommencer la timeline ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(0)};

@@ -2,6 +2,14 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v74 — Bestiaire : tout ce que tu as tué, monstre par monstre et boss par boss
+- **Nouveau module `bestiaire.js`** : sept monstres (Fonceur, Lanceur de sorts, Chargeur, Téléporteur, Soigneur, Protecteur, Garde d'élite) et **vingt-deux boss** (les vingt et un Veilleurs déchus et le Gardien de la Chambre secrète), soit **29 fiches**. Aucun système à part : les illustrations viennent des dessins existants (`gMob`, `gBoss`), teintées comme en jeu.
+- **Compteurs** : `S.bst = {m:{type:nombre}, b:{donjon:nombre}}` dans la sauvegarde. Chaque ennemi tué est compté au moment de sa mort, chaque boss à la sienne (le boss secret passe par `exSecWin`). Un monstre n'est compté qu'une fois mort, jamais avant.
+- **Rattrapage** : à l'ouverture d'une ancienne sauvegarde, les boss déjà vaincus sont marqués depuis `S.stats.bk`, `S.done` et `S.ex.boss` — un bestiaire neuf n'affiche donc pas « jamais vaincu » pour des boss tombés avant la v74. Les monstres, eux, commencent à zéro : ils n'étaient pas comptés avant.
+- **Fiches** : illustration (ou silhouette « ? »), nom, rôle, histoire du donjon (`LORE`), la phrase de fin du boss ou le conseil de combat du monstre, le donjon d'origine et le nombre de victoires. Les créatures inconnues restent « ??? » et « Jamais tué ».
+- **Accès** : entrée « Bestiaire » dans le menu de la timeline et dans le menu en jeu (il se ferme en rendant la main). En-tête : nombre de créatures vaincues sur 29 et total d'ennemis tués.
+- **Découverte** : la première victoire sur un type affiche une ligne discrète « Bestiaire · Fonceur » dans le jeu, sans interrompre le combat. Aucune mécanique de combat n'est modifiée.
+
 ## v73 — Cinématiques de boss vérifiées, transitions de phase et dix fins alternatives
 - **Phase 1 — les 21 cinématiques de boss vérifiées de bout en bout** : les 21 arrivées (`BI`, caméra, entrée, mise en scène `SA`, répliques, sons) et les 21 morts (`BKC`, saut, point faible, explosion `SIGD`, dernières paroles) ont été jouées jusqu'au bout, donjon par donjon, sans erreur. Le boss affiché est toujours celui du donjon (`G.d` est l'identifiant réel, même quand la Timeline + mélange l'ordre) : aucune cinématique ne peut plus être jouée pour un autre boss. Vérification aussi du nom affiché, du point faible et des répliques, propres à chaque donjon.
 - **Nouvelles cinématiques de transition de phase** : à chaque changement de phase (3 phases par boss, 4 pour le final), une courte cinématique (3,2 s ; 5 s pour le boss final) remplace l'ancien simple bandeau. Caméra qui contourne le boss, gros plan, pulsation d'échelle, onde de choc, effets de la signature du boss (`SIGD`) et réplique propre à chacun (`BPL`, 21 lignes). Le combat reprend exactement où il en était (ennemis, projectiles, PV, position) : la salle n'est pas reconstruite. Sautable au doigt.

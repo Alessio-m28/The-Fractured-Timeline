@@ -1,6 +1,11 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v73. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v74. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+
+## 0 bis. Bestiaire (v74) — ce qui reste ouvert
+- **Anciennes sauvegardes** : les monstres ne sont comptés qu'à partir de la v74 ; un joueur qui avait déjà tout tué ouvre un bestiaire de monstres à zéro (les boss, eux, sont rattrapés).
+- **Pas de compteur de victoires par donjon** : un Fonceur tué dans la Forêt et un Fonceur tué dans le Néant comptent ensemble, alors que leur apparence change selon le donjon.
+- **Pas de tri ni de filtre** : l'ordre est fixe (monstres, puis les vingt et un donjons, puis le Gardien de la Chambre).
 
 ## 0. Fins alternatives et cinématiques (v73) — ce qui reste ouvert
 - **Rythme** : deux transitions de phase par boss (trois pour le final) coupent le combat 3,2 s (5 s). Elles sont sautables au doigt, mais un joueur qui enchaîne les phases d'un boss les verra trois fois de suite.
@@ -25,7 +30,7 @@
 - Pas de vrai téléphone testé pour cette version : contrôles tactiles et lisibilité des nouveaux panneaux vérifiés seulement au clavier/souris et en capture.
 
 ## 1. Demandé mais pas réalisé
-- **Bestiaire** : fiche de chaque monstre et boss rencontré, nombre de victoires.
+- ~~**Bestiaire** : fiche de chaque monstre et boss rencontré, nombre de victoires.~~ Fait (v74).
 - **Succès** : liste de succès avec notification à l'obtention.
 - ~~**Timeline +** (nouvelle partie plus difficile) avec **fin alternative**~~ : fait (Timeline + depuis la v62, et dix fins alternatives en v73).
 - **Réglages de confort** : taille des boutons, sensibilité du joystick, vibrations, qualité graphique, daltonisme.
