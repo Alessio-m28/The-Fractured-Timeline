@@ -2,6 +2,13 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v70 — Le bouton de compétence trouve sa place et les animations passent en mode dopamine
+- **Bouton de compétence** : il sort de la croix des commandes, où il débordait et se collait aux autres boutons, et devient une pastille dorée ronde au-dessus de « Soin ». Recharge dessinée en secteur qui se vide autour du bouton, secondes restantes au centre, nom court de la compétence (TEMPS, FAILLE, ÂMES, ÉCLIPSE, MONDE), halo pulsé et petit rebond quand elle est prête. Il disparaît pendant les cinématiques et reste caché avec une arme ordinaire.
+- **Cinématique de compétence** (toutes les armes secrètes) : bandes noires en haut et en bas, vignette colorée à la teinte de l'arme, lignes de vitesse qui fusent au lancement, titre en capitales espacées avec halo, sous-titre « Compétence secrète ». Chaque arme a son habillage : cadran d'horloge géant qui tourne pour Chronos, faille zébrée d'éclairs pour Voidbreaker, sigil et âmes qui montent pour Soulreaper, croissants de lumière pour Éclipse, fissures et braises pour Worldbreaker.
+- **Impact** : anneaux concentriques multiples, éclat lumineux, gerbe d'étincelles, fissures au sol, secousse d'écran renforcée, zoom de caméra, ralenti d'une demi-seconde et micro-arrêt sur image. Les cinq compétences ont leur propre combinaison.
+- **Combat de tous les jours** (pour que le reste ne paraisse pas fade à côté) : nombres de dégâts qui surgissent en rebond, contour noir et halo doré pour les gros coups ; traînée d'épée à trois couches avec étincelles à la pointe ; étincelles projetées à chaque coup ; silhouettes fantômes pendant l'esquive ; ondes dorées au passage de niveau ; vignette rouge et léger ralenti quand le héros est touché.
+- **Contrôle** : 7 donjons (salles de monstres et de boss) bouclés avec les cinq compétences lancées et dessinées, sans erreur JavaScript ; captures des cinq effets, du bouton prêt, du bouton en recharge et des deux orientations de téléphone. Pas testé sur un vrai téléphone.
+
 ## v69 — Les 5 Armes Secrètes de la boutique (100 000 pièces chacune) et leur compétence en combat
 - Nouvelle catégorie « Secrètes » dans la boutique, à part des armes ordinaires : cinq armes uniques à 100 000 pièces d'or, présentées en cartes sombres et dorées avec leur illustration, leur description, leurs statistiques complètes, le nom de leur compétence et son temps de recharge. Le bouton d'achat est désactivé si l'or manque (« Il te manque X ● ») et affiche « Possédée » quand l'arme est déjà acquise.
 - Les cinq armes (weapons.js, dessin dans weaponart.js) :
