@@ -2,6 +2,17 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v72 — Passe d'optimisation : moins de travail par image, sauvegardes groupées, mode allégé automatique
+- **Post-traitement** : la vignette de l'écran et l'étalonnage des ombres du donjon sont fusionnés en une seule passe `multiply`, ce qui retire un passage plein écran par image. Vérifié au pixel : écart moyen de 0,47/255 (max 7), invisible à l'œil. Le bloom et la courbe de contraste deviennent désactivables.
+- **Qualité adaptative** : la détection de lenteur réagit plus tôt (90 images, seuil 20 ms au lieu de 120 images / 27 ms), descend la résolution par paliers de 0,25 (0,5 si l'image dépasse 40 ms) jusqu'à 1, puis bascule en **mode allégé** (sans bloom ni contraste). Elle ne remonte jamais, pour éviter les oscillations.
+- **Sauvegarde** : écritures groupées sur 140 ms au lieu d'une écriture bloquante par appel ; une seule écriture `localStorage` au lieu de deux (la copie de secours `_bak` est limitée à une toutes les 15 s) ; vidage forcé à la fermeture, au changement d'onglet et en arrière-plan. Mesure : 0,077 → 0,047 ms par écriture, et deux fois moins d'écritures bloquantes.
+- **HUD** : nœuds DOM mis en cache (plus de `getElementById` en boucle), écritures seulement quand la valeur change (largeur de barre arrondie à 0,1 %, textes comparés), bouton de compétence reconstruit uniquement quand son libellé change au lieu d'un `innerHTML` toutes les 3 images.
+- **Boucle de jeu** : plus d'allocation de tableaux à chaque image (compactage en place des nombres de dégâts et des ennemis morts), un seul accès à l'arme équipée par image, plafonds sur les effets (160), les nombres flottants (24) et les projectiles (260) pour protéger les appareils lents.
+- **Rendu** : dégradés du cadre et couleurs de torches/motes calculés une fois puis réutilisés (4 dégradés en moins par image).
+- **Batterie** : onglet caché = plus de dessin ni de mise à jour ; l'AudioContext est suspendu et la sauvegarde vidée quand l'application passe en arrière-plan.
+- **Mesures** (même machine, rendu logiciel, boucle de rendu serrée) : en 640×400, 14,97 → 14,04 ms en salle de monstres et 16,25 → 15,20 ms en salle de boss (−6 %). En 1280×800 (Retina x2) : 78,2 → 72,4 ms, 84,5 → 76,6 ms et 85,3 → 76,2 ms (−7 à −11 %). Mode allégé : 15,7 → 11,5 ms (−27 %). Le jeu reste à 60 fps dans les scènes normales et en Retina x2 avec 400 particules ; tas mémoire stable sur 8 s de jeu (aucune fuite).
+- **Vérifications** : boucle sur les 21 donjons × salles 0/2/5/6/7 sans erreur JavaScript, HUD (barres, or, nom de boss, bouton de compétence en recharge puis prêt) correct, sauvegarde différée bien retrouvée après rechargement, mode allégé forcé puis rendu normal, capture du donjon 20. Pas testé sur un vrai téléphone.
+
 ## v71 — L'exploration prend vie : embuscades, effondrements, chambres secrètes, repos et faille temporelle
 - **Nouveau module `explore.js`** (branché dans `build`, `startRoom`, `upd`, `strike`, `hit`, `draw` et le HUD), sans toucher aux six salles existantes ni à leur contenu : les salles spéciales occupent les indices 6 (repos) et 7 (chambre secrète), et la progression du donjon reste limitée aux six salles normales.
 - **Événements aléatoires de salle** (un maximum par donjon, ~30 % de chance par salle de combat, jamais dans la première salle ni dans une salle déjà nettoyée) :

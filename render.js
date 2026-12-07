@@ -5,7 +5,7 @@
    - rPost()  : appelé en fin de postfx(), repère écran (640 x 400)
        courbe de contraste en S, teinte des ombres et des hautes lumières (split-toning), vignette sculptée
    Tout est dessiné par code, avec des textures mises en cache : aucune image externe, aucune licence. */
-const RD={fog:{},beam:{},ao:null,vg:{},pt:{}};
+const RD={fog:{},beam:{},ao:null,vg:{},pt:{},tone:{}};
 const rdPal=d=>DKN[Math.min(20,d)].p;
 /* brouillard : bruit de valeur sans couture (3 octaves), teinté avec la couleur du donjon */
 function rdFog(d){if(RD.fog[d])return RD.fog[d];const w=256,h=128,c=mkc(w,h),x=c.getContext('2d'),id=x.createImageData(w,h),rd=rng(d*131+7),L=[];
@@ -42,9 +42,11 @@ function rGrade(){const d=G.d,P=rdPal(d),T=G.t,tc=torchCol(d);
  X.restore()}
 /* étalonnage cinéma en espace écran : contraste en S puis teinte ombres / lumières propre au donjon */
 function rPost(){const d=G.d,P=rdPal(d);
- X.save();X.globalCompositeOperation='overlay';X.globalAlpha=.3;X.drawImage(C,0,0,C.width,C.height,0,0,SW,SH);X.restore();
- const k='v'+d;let v=RD.vg[k];if(!v){const c=mkc(640,400),x=c.getContext('2d');x.fillStyle=mx(P[0],-.15);x.fillRect(0,0,640,400);v=RD.vg[k]=c}
- X.save();X.globalCompositeOperation='multiply';X.globalAlpha=.34;X.drawImage(v,0,0,SW,SH);X.restore();
+ X.save();if(!LQ){X.globalCompositeOperation='overlay';X.globalAlpha=.3;X.drawImage(C,0,0,C.width,C.height,0,0,SW,SH)}X.restore();
+ /* vignette de l'écran et étalonnage des ombres du donjon fusionnés en une seule passe multiply (rendu identique, un passage plein écran en moins) */
+ const k='t'+d;let v=RD.tone[k];
+ if(!v){const c=mkc(640,400),x=c.getContext('2d'),n=parseInt(mx(P[0],-.15).slice(1),16),f=q=>Math.round(168.3+.34*q);x.fillStyle='rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')';x.fillRect(0,0,640,400);x.drawImage(PVG,0,0);v=RD.tone[k]=c}
+ X.save();X.globalCompositeOperation='multiply';X.drawImage(v,0,0,SW,SH);X.restore();
  let h=RD.pt[d];if(!h){const c=mkc(640,400),x=c.getContext('2d'),g=x.createRadialGradient(320,170,40,320,200,380);g.addColorStop(0,ra(mx(P[3],.15),.1));g.addColorStop(1,ra(mx(P[2],-.2),0));x.fillStyle=g;x.fillRect(0,0,640,400);h=RD.pt[d]=c}
  X.save();X.globalCompositeOperation='screen';X.drawImage(h,0,0,SW,SH);X.restore()}
 

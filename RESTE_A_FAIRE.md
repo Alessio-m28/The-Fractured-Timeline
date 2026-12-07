@@ -1,6 +1,12 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v71. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v72. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+
+## 0 bis. Optimisation (v72) — ce qui reste ouvert
+- Le bloom reste la passe la plus coûteuse en haute résolution ; il n'est coupé qu'en mode allégé automatique.
+- Les seuils de qualité (20 ms / 90 images) sont réglés au jugé sur le navigateur de développement ; à ajuster après mesure sur un vrai téléphone.
+- Pas de réglage manuel de la qualité dans le menu (uniquement automatique), ni de choix « haute qualité forcée ».
+- Les sauvegardes sont groupées sur 140 ms : une fermeture brutale du processus (sans `pagehide` ni `visibilitychange`) peut perdre la dernière fraction de seconde.
 
 ## 0. Exploration (v71) — ce qui reste ouvert
 - Les événements aléatoires sont limités à un par donjon ; aucun event ne se déclenche dans la salle du boss.
