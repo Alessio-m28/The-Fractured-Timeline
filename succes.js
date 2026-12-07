@@ -7,7 +7,7 @@ const AC={
  inc(k){const s=this.st();s[k]=(s[k]||0)+1;this.dirty=1},
  ev(e,a){if(e=='kill')this.inc('kills');else if(e=='death')this.inc('deaths');else if(e=='boss'){const b=this.arr('bk');if(!b.includes(a))b.push(a);if(G&&G.room&&!G.room.bh)this.st().flaw=1;this.dirty=1;this.chk()}},
  dn(){return S.done.filter(x=>x<20).length},
- eras(){let n=0;for(let p=0;p<10;p++)if(S.done.includes(p*2)&&S.done.includes(p*2+1))n++;return n},
+ eras(){let n=0;for(let p=0;p<10;p++)if(S.done.includes(od(p*2))&&S.done.includes(od(p*2+1)))n++;return n},
  eqs(){return['w','a','r1','r2'].map(s=>IT(S.eq[s])).filter(Boolean)},
  tick(){if(++this.tk%30)return;const o=G&&G.room;if(o&&o.pz&&o.pz.done){const id=G.d+':'+G.r,a=this.arr('pz');if(!a.includes(id)){a.push(id);this.dirty=1}const pg=S.pg||(S.pg=[]);if(!pg.includes(id)){pg.push(id);G.dn.push({x:200,y:330,s:'+'+fmt(giveGold(40+G.d*12))+' ●',t:0,big:1})}}this.chk();if(this.dirty&&this.tk%300==0){this.dirty=0;Save.write(S)}},
  chk(){if(!S.ach)S.ach={};let n=0;for(const a of this.L){if(S.ach[a.id])continue;const p=a.p();if(p[0]>=p[1]){S.ach[a.id]=Date.now();giveGold(a.g);this.q.push(a);n++}}if(n){this.dirty=0;Save.write(S);this.pop()}},
@@ -25,6 +25,7 @@ const AC={
  D('Progression','d10','Gardien des ères','Terminer 10 donjons',2,()=>[AC.dn(),10]);
  D('Progression','d20','Maître du Fil','Terminer les 20 donjons',3,()=>[AC.dn(),20]);
  D('Progression','fin','La Fin du Temps','Vaincre le boss final',3,()=>[S.done.includes(20)?1:0,1]);
+ D('Progression','tp','Le Gardien du Fil','Terminer la Timeline + et voir la fin alternative',3,()=>[S.clrp?1:0,1]);
  K('Combat','k1','Premier sang','Vaincre un ennemi',1,'kills',1);
  K('Combat','k50','Chasseur','Vaincre 50 ennemis',1,'kills',50);
  K('Combat','k250','Exterminateur','Vaincre 250 ennemis',2,'kills',250);

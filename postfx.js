@@ -12,4 +12,4 @@ function postfx(){
  PX3.globalCompositeOperation='copy';PX3.imageSmoothingEnabled=true;PX3.drawImage(PB2,0,0,80,50,0,0,160,100);
  PX1.globalCompositeOperation='copy';PX1.imageSmoothingEnabled=true;PX1.drawImage(PB3,0,0,160,100,0,0,320,200);
  X.save();X.imageSmoothingEnabled=true;X.globalCompositeOperation='lighter';X.globalAlpha=.5;X.drawImage(PB1,0,0,SW,SH);X.restore();
- X.drawImage(PVG,0,0,SW,SH)}
+ X.drawImage(PVG,0,0,SW,SH);rPost()}

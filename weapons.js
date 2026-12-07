@@ -27,7 +27,7 @@ const WSET=[];
 
 /* ---- dessin (repère : l'arme part de la main vers +x). Sert au héros ET aux icônes. ---- */
 const WPAL=[['#f2f6ff','#aab8cf','#5b6a86'],['#e9fff0','#8fd0a4','#3f7a55'],['#e6f4ff','#7fb6e8','#2f5f9a'],['#fff1d6','#e4b45a','#8a5a1c'],['#ffe3e3','#e87474','#8a2430'],['#f3e6ff','#b48ae8','#5a2f9a'],['#ffffff','#ffe9a0','#ff9a3c']];
-function wsDraw(c,k,v){const P=WPAL[v||0],OL='rgba(4,7,14,.9)';c.save();c.lineCap='round';c.lineJoin='round';
+function wsDrawOld(c,k,v){const P=WPAL[v||0],OL='rgba(4,7,14,.9)';c.save();c.lineCap='round';c.lineJoin='round';
  const mg=(x0,y0,x1,y1)=>{const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,P[0]);g.addColorStop(.5,P[1]);g.addColorStop(1,P[2]);return g};
  const fin=(g)=>{c.fillStyle=g;c.fill();c.strokeStyle=OL;c.lineWidth=.9;c.stroke()};
  const shaft=(a,b,w)=>{c.strokeStyle='#5a3a1c';c.lineWidth=w||3;c.beginPath();c.moveTo(a,0);c.lineTo(b,0);c.stroke();c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=.7;c.beginPath();c.moveTo(a,1);c.lineTo(b,1);c.stroke()};

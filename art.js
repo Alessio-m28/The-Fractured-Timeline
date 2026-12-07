@@ -3,7 +3,7 @@ const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;
 const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
 function mx(h,t){const n=parseInt(h.slice(1),16),f=t>0?255:0,a=Math.abs(t);return'#'+[n>>16,n>>8&255,n&255].map(v=>('0'+Math.round(v+(f-v)*a).toString(16)).slice(-2)).join('')}
 function ra(h,a){const n=parseInt(h.slice(1),16);return'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')'}
-const spr=(k,g)=>IM[k]||CA[k]||(CA[k]=g());
+const spr=(k,g)=>IM[k]||CA[k]||(CA[k]=rdPaintK(k,g()));
 function glow(h){return CA['g'+h]||(CA['g'+h]=(()=>{const c=mkc(32,32),x=c.getContext('2d'),g=x.createRadialGradient(16,16,1,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(.3,h);g.addColorStop(1,ra(h,0));x.fillStyle=g;x.fillRect(0,0,32,32);return c})())}
 function blob(x,cx,cy,r,n,j,rd){const P=[];for(let k=0;k<n;k++){const a=k/n*6.283,m=r*(1+(rd()-.5)*j);P.push([cx+Math.cos(a)*m,cy+Math.sin(a)*m])}
  const md=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],s=md(P[n-1],P[0]);x.beginPath();x.moveTo(s[0],s[1]);for(let k=0;k<n;k++){const m=md(P[k],P[(k+1)%n]);x.quadraticCurveTo(P[k][0],P[k][1],m[0],m[1])}x.closePath()}
@@ -22,6 +22,7 @@ function spike(x,px,py,a,l,w,fill){x.fillStyle=fill||'#e9e0c8';x.strokeStyle='#0
 function gShadow(){const c=mkc(64,24),x=c.getContext('2d');x.translate(32,12);x.scale(1,.38);const g=x.createRadialGradient(0,0,0,0,0,32);g.addColorStop(0,'rgba(0,0,0,.7)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-32,-32,64,64);return c}
 function gBoss(i){const c=mkc(240,240),x=c.getContext('2d'),rd=rng(i*131+7),col=i==20?'#7a4fd0':DUN[i][2],lt=mx(col,.5),md=mx(col,.1),dk=mx(col,-.55),ty=BA[i],ec=['#ffd24a','#ff5a3a','#7af','#f6f'][i%4],ol='#0a0610';
  let g=x.createRadialGradient(120,120,20,120,120,118);g.addColorStop(0,ra(lt,.4));g.addColorStop(1,ra(lt,0));x.fillStyle=g;x.fillRect(0,0,240,240);
+ if(rdBossBody(i,x,{col,lt,md,dk,ec,rd,ol}))return c;
  const body=(cx,cy,r,n,j,cc)=>{const a=cc||[lt,md,dk];g=x.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r*1.1);g.addColorStop(0,a[0]);g.addColorStop(.55,a[1]);g.addColorStop(1,a[2]);x.fillStyle=g;blob(x,cx,cy,r,n,j,rd);x.fill();x.strokeStyle=ol;x.lineWidth=3;x.stroke()},ey=(cx,cy,w,h)=>eye(x,cx,cy,w,h,ec);
  if(ty=='tree'){const f=i==5;th(x,[[120,228],[110,190],[130,150],[120,92]],48,34,dk);th(x,[[120,228],[110,190],[130,150],[120,92]],34,22,md);
   for(let k=0;k<6;k++){const s=k<3?-1:1,j=k%3,P=[[120,140],[120+s*(20+j*10),104-j*8],[120+s*(50+j*14),80-j*14],[120+s*(72+j*12),50+j*20]];th(x,P,15-j*3,3,dk);th(x,P,9-j*2,2,md);
@@ -70,6 +71,8 @@ const FAM=[0,1,2,3,0,4,5,2,2,1,3,5,7,6,6,3,5,6,3,7,7],FB=['#7a5a3c','#2a7a8a','#
 function mixc(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);return'#'+[16,8,0].map(s=>('0'+Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t).toString(16)).slice(-2)).join('')}
 function gMob(d,t){const c=mkc(128,128),x=c.getContext('2d'),rd=rng(d*31+(t=='s'?7:3)),f=FAM[d],c0=DUN[d][2],col=c0=='#000000'?'#4a2a6a':c0,m=mixc(FB[f],col,.45),l=mx(m,.32),k=mx(m,-.5),dk=mx(m,-.72),ey=FE[f],bone='#e9e1c8';
  x.lineJoin='round';x.lineCap='round';
+ if(t=='c'){rdMobBody(x,f,{m,l,k,dk,ey,rd});return c}
+ if(t=='s'){rdMobCaster(x,f,{m,l,k,dk,ey,rd});return c}
  const sh=(path,c0,c1,y0,y1)=>{x.beginPath();path();const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,c0);g.addColorStop(1,c1);x.fillStyle=g;x.fill();x.save();x.beginPath();path();x.clip();const r=x.createRadialGradient(44,34,4,70,70,84);r.addColorStop(0,'rgba(255,255,255,.3)');r.addColorStop(.45,'rgba(255,255,255,0)');r.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=r;x.fillRect(0,0,128,128);x.restore();x.strokeStyle=mx(c1,-.7);x.lineWidth=1.6;x.beginPath();path();x.stroke()};
  const ell=(cx,cy,rx,ry,rot)=>()=>x.ellipse(cx,cy,rx,ry,rot||0,0,7),tri=(a,b,c2)=>()=>{x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineTo(c2[0],c2[1]);x.closePath()},rr=(a,b,w,h,r)=>()=>{r=r||6;x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
  const stroke2=(pts,w,c1,c2)=>{x.strokeStyle=c1;x.lineWidth=w;x.beginPath();x.moveTo(pts[0],pts[1]);x.bezierCurveTo(pts[2],pts[3],pts[4],pts[5],pts[6],pts[7]);x.stroke();x.strokeStyle=c2;x.lineWidth=w*.62;x.stroke()};

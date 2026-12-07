@@ -1,26 +1,37 @@
 const $=s=>document.querySelector(s);
 const UI={say(lines,cb){const d=$('#dlg');let k=0;d.hidden=false;const sh=()=>d.innerHTML='<div class=box><p>'+lines[k]+'</p><small>Touche pour continuer</small></div>';sh();
  d.onclick=()=>{if(++k<lines.length)sh();else{d.hidden=true;d.onclick=null;cb&&cb()}}},
- onFinish(d,it){UI.say([DUN[d][1]+' est vaincu.',LORE.d[d][4],...(d==20?[...LORE.ep,'La timeline est libérée. Ton aventure est terminée. Merci d\'avoir joué.']:['Un fragment du temps se répare.'+(it?' Récompense : '+it.n+' ('+it.r+').':'')])],showTL)}};
-function st(i){if(S.done.includes(i))return'done';if(i==20)return S.done.filter(x=>x<20).length>=20?'ok':'lock';const p=i>>1;if(p==0||(S.done.includes(p*2-2)&&S.done.includes(p*2-1)))return S.cur===i?'cur':'ok';return'lock'}
+ onFinish(d,it){UI.say([DUN[d][1]+' est vaincu.',LORE.d[d][4],...(d==20?(S.tp?LORE.ep2:[...LORE.ep,'La timeline est libérée. Ton aventure est terminée. Merci d\'avoir joué.']):['Un fragment du temps se répare.'+(it?' Récompense : '+it.n+' ('+it.r+').':'')])],d==20?()=>{showTL();UI.endChoice()}:showTL)},
+ endChoice(){const d=$('#dlg');d.hidden=false;d.onclick=null;d.innerHTML='<div class=box><h3>'+(S.tp?'Fin alternative atteinte':'La timeline est terminée')+'</h3><p>'+(S.tp?'Tu es devenu le Gardien du Fil. Que veux-tu faire ensuite ?':'Le Fil attend ton choix. Que veux-tu faire ?')+'</p><button id=en>Timeline normale<br><small>Tout recommence, comme au début.</small></button><button id=ep>Timeline +<br><small>10 fois plus dure · donjons dans un ordre aléatoire · fin alternative</small></button><button id=ex>Rester sur la timeline terminée</button>'+(hasPre()?'<button id=eu>↶ Annuler le code secret</button>':'')+'</div>';
+  $('#en').onclick=e=>{e.stopPropagation();if(confirm('Recommencer la timeline normale ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(0)};
+  $('#ep').onclick=e=>{e.stopPropagation();if(confirm('Commencer la Timeline + (10 fois plus dure, ordre des donjons aléatoire) ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(1)};
+  $('#ex').onclick=e=>{e.stopPropagation();d.hidden=true};const eu=$('#eu');if(eu)eu.onclick=e=>{e.stopPropagation();if(confirm('Revenir à l\'état d\'avant le code secret (donjons, argent, succès) ?'))undoCode()}}};
+/* v35 : nouvelle timeline (plus=0 normale, plus=1 Timeline +). L'argent, les succès et les réglages sont conservés. */
+function newTL(plus){const m=S.music,f=S.sfx,ac=S.ach,sx=S.stats,gd=S.gold,cr=S.clr||0,cq=S.clrp||0;quit();S=Save.reset();S.music=m;S.sfx=f;S.ach=ac||{};S.stats=sx||{};S.gold=gd||0;S.clr=cr;S.clrp=cq;
+ if(plus){const r=rng(S.seed*13+5),a=[...Array(20).keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}S.tp=1;S.ord=a}
+ Save.write(S);const d=$('#dlg');d.hidden=true;d.onclick=null;$('#tl').hidden=true;$('#ctl').hidden=false;enter(20,plus?'resetp':'reset')}
+function st(i){if(S.done.includes(i))return'done';if(i==20)return S.done.filter(x=>x<20).length>=20?'ok':'lock';const p=pos(i)>>1;if(p==0||(S.done.includes(od(p*2-2))&&S.done.includes(od(p*2-1))))return S.cur===i?'cur':'ok';return'lock'}
 const PI={},pu=i=>{const s=spr('boss_'+i,()=>gBoss(i));return PI[i]||(PI[i]=s.toDataURL?s.toDataURL():s.src)};
 const RM=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
-function showTL(){AC.chk();document.getElementById('app').classList.remove('playing');$('#ctl').hidden=true;$('#ctl').classList.remove('cin');$('#tl').hidden=false;A.music(-1);const dn=S.done.filter(x=>x<20).length;let fp=0;while(fp<10&&S.done.includes(fp*2)&&S.done.includes(fp*2+1))fp++;
+function showTL(){AC.chk();document.getElementById('app').classList.remove('playing');$('#ctl').hidden=true;$('#ctl').classList.remove('cin');$('#tl').hidden=false;A.music(-1);const dn=S.done.filter(x=>x<20).length;let fp=0;while(fp<10&&S.done.includes(od(fp*2))&&S.done.includes(od(fp*2+1)))fp++;$('#tl').classList.toggle('plus',!!S.tp);
  const PW=190,X0=70,tw=X0+10*PW+260,pg=Math.min(100,((X0+fp*PW+PW/2)/tw)*100);
  const nd=(i,cl)=>{const s=st(i),l={lock:'Verrouillé',ok:'Disponible',cur:'En cours',done:'Terminé'}[s];return'<button class="node '+s+' '+cl+(i==20?' fin':'')+'" data-i='+i+' style="--c:'+(i==20?'#7a4fd0':DUN[i][2])+'"><span class=pt style="background-image:url('+pu(i)+')"></span><span class=nm>'+(s=='lock'?'???':DUN[i][0])+'</span><em>'+l+'</em></button>'};
- let h='<div class=tlh><b class=tt>The Fractured Timeline</b><span class=tp><i style="width:'+dn*5+'%"></i><u>'+dn+' / 20</u></span><span class=tl2>Niv '+S.lvl+' · ● '+fmt(S.gold||0)+'</span><button id=bF>Plein écran</button><button id=bI>Inventaire</button><button id=bJ>Journal</button><button id=bK>Succès</button><button id=bS>Boutique</button><button id=bR>Réglages</button></div><div class=hs><div class=track style="width:'+tw+'px;--pg:'+pg+'%"><div class=axis></div><div class=flow></div>';
- for(let p=0;p<10;p++){const x=X0+p*PW,sd=S.done.includes(p*2)&&S.done.includes(p*2+1),av=p<=fp;h+='<div class="px'+(av?' on':'')+(sd?' sd':'')+'" style="left:'+x+'px"><span class=era>ÈRE '+RM[p]+'</span><i class="fk fu"></i><i class="fk fd"></i><i class=dot></i>'+nd(p*2,'nA')+nd(p*2+1,'nB')+(p<9&&!sd?'<i class=crack></i>':'')+'</div>'}
- h+='<div class="px fx'+(fp>=10?' on':'')+'" style="left:'+ (X0+10*PW)+'px"><span class=era>LA FIN DU TEMPS</span><i class=dot></i>'+nd(20,'nF')+'</div></div></div>';
- h+='<div class=tlnav><button id=sL aria-label="Défiler vers la gauche">‹</button><div id=mm>'+Array.from({length:11},(_,p)=>'<i class="mmd'+(p<10&&S.done.includes(p*2)&&S.done.includes(p*2+1)?' sd':p<=fp?' on':'')+'" style="left:'+((X0+p*PW+PW/2)/tw*100)+'%"></i>').join('')+'<b id=mmt></b></div><button id=sR aria-label="Défiler vers la droite">›</button></div>';$('#tl').innerHTML=h;$('#bR').onclick=()=>panel(false);$('#bI').onclick=openInv;$('#bJ').onclick=showJournal;$('#bK').onclick=showAch;$('#bS').onclick=()=>showShop();$('#bF').onclick=toggleFS;document.querySelectorAll('.node').forEach(n=>n.onclick=()=>sheet(+n.dataset.i));
+ let h='<div class=tlh><b class=tt>The Fractured Timeline'+(S.tp?' +':'')+'</b><span class=tp><i style="width:'+dn*5+'%"></i><u>'+dn+' / 20</u></span><span class=tl2>Niv '+S.lvl+' · ● '+fmt(S.gold||0)+'</span><button id=bB class=burger aria-label="Menu">☰</button><div id=tm class=tm hidden><button id=bF>Plein écran</button><button id=bI>Inventaire</button><button id=bJ>Journal</button><button id=bK>Succès</button><button id=bSh>Boutique</button><button id=bS>Réglages</button></div></div><div class=hs><div class=track style="width:'+tw+'px;--pg:'+pg+'%"><div class=axis></div><div class=flow></div>';
+ for(let p=0;p<10;p++){const x=X0+p*PW,a0=od(p*2),a1=od(p*2+1),sd=S.done.includes(a0)&&S.done.includes(a1),av=p<=fp;h+='<div class="px'+(av?' on':'')+(sd?' sd':'')+'" style="left:'+x+'px"><span class=era>ÈRE '+RM[p]+'</span><i class="fk fu"></i><i class="fk fd"></i><i class=dot></i>'+nd(a0,'nA')+nd(a1,'nB')+(p<9&&!sd?'<i class=crack></i>':'')+'</div>'}
+ h+='<div class="px fx'+(fp>=10?' on':'')+'" style="left:'+(X0+10*PW)+'px"><span class=era>LA FIN DU TEMPS</span><i class=dot></i>'+nd(20,'nF')+'</div></div></div>';
+ h+='<div class=tlnav><button id=sL aria-label="Défiler vers la gauche">‹</button><div id=mm>'+Array.from({length:11},(_,p)=>'<i class="mmd'+(p<10&&S.done.includes(od(p*2))&&S.done.includes(od(p*2+1))?' sd':p<=fp?' on':'')+'" style="left:'+((X0+p*PW+PW/2)/tw*100)+'%"></i>').join('')+'<b id=mmt></b></div><button id=sR aria-label="Défiler vers la droite">›</button></div>';$('#tl').innerHTML=h;$('#bS').onclick=()=>panel(false);$('#bI').onclick=openInv;$('#bJ').onclick=showJournal;$('#bK').onclick=showAch;$('#bSh').onclick=()=>showShop();$('#bB').onclick=e=>{e.stopPropagation();$('#tm').hidden=!$('#tm').hidden};$('#tm').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')$('#tm').hidden=true});$('#bF').onclick=toggleFS;document.querySelectorAll('.node').forEach(n=>n.onclick=()=>sheet(+n.dataset.i));
  const tg=document.querySelector('.node.cur,.node.ok');if(tg)tg.scrollIntoView({inline:'center',block:'nearest'});tlNav();if(!S.pro){S.pro=1;Save.write(S);UI.say(LORE.pro)}}
 function sheet(i){const d=$('#dlg'),s=st(i),ch=[1,3].filter(r=>S.ch.includes(i+':'+r)).length,cl=()=>{d.hidden=true;d.onclick=null};d.hidden=false;
  d.innerHTML='<div class="box sh" style="--c:'+(i==20?'#7a4fd0':DUN[i][2])+'"><span class="pt big" style="background-image:url('+pu(i)+')"></span><h3>'+(s=='lock'?'Donjon verrouillé':DUN[i][0])+'</h3>'+(s=='lock'?'<p>Termine la paire précédente pour débloquer ce donjon.</p>':'<p>'+DL[i]+'</p><p class=meta>Boss : '+DUN[i][1]+'<br>Coffres ouverts : '+ch+' / 2 · '+(s=='done'?'Terminé':'À conquérir')+'</p>')+(s=='ok'||s=='cur'?'<button id=go>'+(s=='cur'?'Reprendre':'Entrer')+'</button>':'')+'<button id=cl>Fermer</button></div>';
  d.onclick=e=>{if(e.target===d)cl()};$('#cl').onclick=cl;const g=$('#go');if(g)g.onclick=()=>{cl();$('#tl').hidden=true;$('#ctl').hidden=false;enter(i)}}
 function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;d.onclick=null;
- d.innerHTML='<div class=box><h3>Réglages</h3>Musique <input type=range id=rm min=0 max=1 step=.1 value='+S.music+'><br>Effets <input type=range id=rf min=0 max=1 step=.1 value='+S.sfx+'><button id=ri>Inventaire</button><button id=rk>Succès</button><button id=rfs>Plein écran</button><button id=rr>↺ Recommencer la timeline</button>'+(inGame?'<button id=rq>Quitter le donjon</button>':'')+'<button id=rc>Fermer</button></div>';
+ d.innerHTML='<div class=box><h3>Menu</h3><div class=rgl><span>Musique</span><input type=range id=rm min=0 max=1 step=.1 value='+S.music+'></div><div class=rgl><span>Effets</span><input type=range id=rf min=0 max=1 step=.1 value='+S.sfx+'></div><button id=ri>Inventaire</button><button id=rk>Succès</button><button id=rfs>Plein écran</button><button id=rj>Code secret</button>'+(hasPre()?'<button id=ru>↶ Annuler le code secret</button>':'')+'<button id=rr>↺ Recommencer la timeline</button>'+(S.clr?'<button id=rp>↺ Timeline +</button>':'')+(inGame?'<button id=rq>Quitter le donjon</button>':'')+'<button id=rc>Fermer</button></div>';
  $('#rm').oninput=e=>{S.music=+e.target.value;Save.write(S)};$('#rf').oninput=e=>{S.sfx=+e.target.value;Save.write(S)};
  $('#ri').onclick=e=>{e.stopPropagation();openInv()};$('#rk').onclick=e=>{e.stopPropagation();showAch()};$('#rfs').onclick=e=>{e.stopPropagation();toggleFS()};$('#rc').onclick=e=>{e.stopPropagation();d.hidden=true;if(G)G.paused=false};
- $('#rr').onclick=()=>{if(confirm('Recommencer la timeline ? L\'ancienne sauvegarde sera conservée en copie.')){const m=S.music,f=S.sfx,ac=S.ach,sx=S.stats,gd=S.gold;quit();S=Save.reset();S.music=m;S.sfx=f;S.ach=ac||{};S.stats=sx||{};S.gold=gd||0;Save.write(S);d.hidden=true;$('#tl').hidden=true;$('#ctl').hidden=false;enter(20,'reset')}}};
+ $('#rj').onclick=e=>{e.stopPropagation();const c=prompt('Code secret :');if(c===null)return;if(c.trim().toLowerCase()=='jojo'){d.hidden=true;d.onclick=null;toEnd()}else alert('Code incorrect.')};
+ const ru=$('#ru');if(ru)ru.onclick=e=>{e.stopPropagation();if(confirm('Revenir à l\'état d\'avant le code secret (donjons, argent, succès) ?'))undoCode()};
+ $('#rr').onclick=()=>{if(confirm('Recommencer la timeline ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(0)};
+ const rp=$('#rp');if(rp)rp.onclick=()=>{if(confirm('Commencer la Timeline + (10 fois plus dure, ordre des donjons aléatoire) ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(1)};
  if(inGame)$('#rq').onclick=()=>{quit();d.hidden=true;showTL()}}
 const pd=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();A.init();f()});
 pd('#bA',()=>{inp.tx=null;inp.a=1});pd('#bH',()=>{inp.tx=null;inp.h=1});pd('#bD',()=>inp.dash=1);pd('#bE',()=>inp.use=1);pd('#bP',()=>panel(true));pd('#bQ',()=>inp.q=1);
@@ -42,6 +53,8 @@ addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 function setMode(m){const h=document.documentElement;if(h.classList.contains(m))return;h.classList.remove('pc','touch');h.classList.add(m);if(m=='pc'){joy.x=joy.y=0}}
 setMode((matchMedia('(hover:none) and (pointer:coarse)').matches||(navigator.maxTouchPoints>0&&!matchMedia('(hover:hover) and (pointer:fine)').matches))?'touch':'pc');
 addEventListener('pointerdown',e=>{if(e.pointerType=='touch')setMode('touch')},true);
+/* v30 : le menu burger de la timeline se ferme quand on touche ailleurs */
+document.addEventListener('pointerdown',e=>{const t=document.getElementById('tm');if(t&&!t.hidden&&!e.target.closest('#tm,#bB'))t.hidden=true},true);
 /* v28 : iPhone — le son ne se débloque que sur un relâchement de doigt (touchend / click), pas sur pointerdown */
 for(const ev of['touchend','pointerup','click','keydown'])document.addEventListener(ev,()=>{try{A.unlock()}catch(e){}},true);
 /* v28 : iPhone — plus de zoom involontaire (taper vite sur Frappe, pincement) */
@@ -62,7 +75,7 @@ function toggleFS(){const d=document.documentElement,fs=document.fullscreenEleme
 
 const ERA=["L'Âge des Racines","L'Âge du Feu","L'Âge des Reflets","L'Âge des Sables","L'Âge des Rouages","L'Âge des Masques","L'Âge des Failles","L'Âge des Dragons","L'Âge des Dieux","L'Âge Dernier"];
 function showJournal(){const d=$('#dlg');d.hidden=false;let h='<div class="box jr"><h3>Journal du Fil</h3><h4>Prologue</h4>'+LORE.pro.map(t=>'<p>'+t+'</p>').join('');
- for(let i=0;i<=20;i++){if(st(i)=='lock')continue;const p=i>>1;if(i==20)h+='<h4>LA FIN DU TEMPS</h4>';else if(!(i&1))h+='<h4>ÈRE '+RM[p]+' · '+ERA[p]+'</h4>';const L=LORE.d[i];h+='<h5>'+DUN[i][0]+'</h5><p>'+L[0]+'</p>';
+ for(let q=0;q<=20;q++){const i=q<20?od(q):20;if(st(i)=='lock')continue;const p=q>>1;if(i==20)h+='<h4>LA FIN DU TEMPS</h4>';else if(!(q&1))h+='<h4>ÈRE '+RM[p]+' · '+ERA[p]+'</h4>';const L=LORE.d[i];h+='<h5>'+DUN[i][0]+'</h5><p>'+L[0]+'</p>';
   [1,3,4].forEach((r,k)=>{h+=S.ch.includes(i+':'+r)?'<p class=q>'+L[1+k]+'</p>':'<p class=lk>Fragment de mémoire non trouvé (coffre de la salle '+(r+1)+')</p>'});
   h+=S.done.includes(i)?'<p><b>'+DUN[i][1]+'</b> · '+L[4]+'</p>':'<p class=lk>L\'histoire de '+DUN[i][1]+' reste à découvrir.</p>'}
  h+='<button id=jx>Fermer</button></div>';d.innerHTML=h;const cl=()=>{d.hidden=true;d.onclick=null};d.onclick=e=>{if(e.target===d)cl()};$('#jx').onclick=cl}
@@ -80,3 +93,14 @@ function tlNav(){const hs=document.querySelector('.hs'),mm=$('#mm'),th=$('#mmt')
  hs.addEventListener('click',e=>{if(dr&&dr.m){e.stopPropagation();e.preventDefault()}},true)}
 
 document.addEventListener('pointerdown',e=>{try{A.init();if(e.target.closest&&e.target.closest('button,.node'))A.fx('tick')}catch(x){}},true);
+
+/* v37 : + 9 999 999 999 pièces. v36 : code secret « jojo » → termine les 20 donjons et lance directement la fin du jeu (cinématique + choix de timeline) */
+const PRE='tft_precode',hasPre=()=>{try{return!!localStorage.getItem(PRE)}catch(e){return false}};
+function undoCode(){let a=null;try{a=localStorage.getItem(PRE)}catch(e){}if(!a)return;try{S=Object.assign(Save.def(),JSON.parse(a));localStorage.removeItem(PRE)}catch(e){return}Save.write(S);quit();const d=$('#dlg');d.hidden=true;d.onclick=null;showTL()}
+function toEnd(){try{if(!localStorage.getItem(PRE))localStorage.setItem(PRE,JSON.stringify(S))}catch(e){}quit();for(let i=0;i<20;i++)if(!S.done.includes(i))S.done.push(i);S.cp={};S.bp={};S.gold=(S.gold||0)+9999999999;Save.write(S);$('#tl').hidden=true;$('#ctl').hidden=false;enter(20,1);G.paused=false;G.cin=null;finish()}
+
+/* v51 : un appui en dehors d'un menu le ferme (clique le bouton Fermer / Annuler du menu ouvert).
+   Les dialogues sans bouton de fermeture (histoire, choix imposés) ne sont pas touchés. */
+document.addEventListener('click',e=>{const d=document.getElementById('dlg');if(!d||d.hidden||e.target!==d)return;
+ const b=[...d.querySelectorAll('button')].find(x=>/^\s*(Fermer|Annuler|Retour)\s*$/i.test(x.textContent));
+ if(b){e.stopImmediatePropagation();e.preventDefault();b.click()}},true);

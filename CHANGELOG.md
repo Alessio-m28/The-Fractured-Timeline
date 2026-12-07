@@ -2,9 +2,344 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v67 — Animation des boss par pièces articulées : premier boss (Arbre-gardien) pour essai
+- Le premier boss (donjon 1, l'Arbre-gardien) n'est plus animé comme une seule image découpée en 22 bandes qui ondulent. Il est découpé en six vraies pièces dessinées séparément : racines, bras gauche, bras droit, tronc, visage et canopée (render.js : rdSegParts, rdSegAnim, rdBossSeg ; bossart.js : bb0). Chaque pièce a son pivot (épaule, base du tronc, cou, sommet de la tête) et son propre ressort, qui réagit avec un retard et un léger rebond.
+- Ce que chaque pièce fait :
+  - Au repos : les bras oscillent à contre-temps, la canopée frémit, le visage bouge très légèrement.
+  - Préparation d'attaque : les bras montent vers la tête en tremblant, la canopée gonfle et s'agite, le visage se redresse et recule, le tronc se penche en arrière.
+  - Frappe : les bras s'abattent vers l'extérieur en un seul geste puis reviennent avec un rebond, le visage plonge vers l'avant et la canopée bascule.
+  - Changement de phase : les bras se lèvent grands ouverts et tremblent, la canopée vibre.
+  - Coup reçu : une impulsion secoue toutes les pièces d'un coup, chacune à sa façon.
+  - La canopée traîne derrière la rotation du corps quand le boss se déplace.
+- Les effets déjà présents restent : écrasement et étirement du corps entier, éclair blanc quand il est touché, télégraphes au sol, aura animée, images rémanentes pendant la charge.
+- À sa mort, on revient à l'image entière et à son éclatement en bandes (inchangé), pour que la fin du combat n'ait pas changé.
+- Les 20 autres boss ne sont PAS encore segmentés : ils gardent l'ancienne animation. Cette version est un essai, à valider avant d'étendre la méthode (chaque boss demande son propre découpage en pièces).
+- Contrôle : quatre états capturés (repos, préparation, frappe, phase) — voir l'image demo_boss_segmente.png —, combat en direct d'environ dix secondes contre le boss (repos, préparation et frappe observés, coup reçu, mort) sans erreur JavaScript, les 21 donjons se lancent sans erreur. Je n'ai pas essayé sur un vrai téléphone : les six pièces sont dessinées chacune à chaque image, donc un peu plus coûteux que l'image unique.
+
+## v66 — Refonte graphique, phase 5 (fin) : objets d'énigmes
+- Toutes les runes des énigmes (runes, ordre, minuterie, cadrans, sommes, paires, balayage, esquive : elles passent toutes par la même fonction de dessin) sont redessinées en piédestaux de pierre octogonaux avec une cuvette centrale, un reflet de bord, une ombre au sol et une gravure. Il y a six glyphes différents (flèche, cercle à croix, œil, spirale, double chevron, sablier), choisis selon la position de la rune. Éteint, la gravure est terne ; allumé, elle brille à la couleur de la rune, avec un halo et des étincelles qui montent doucement (render.js, rdRune).
+- Énigme des dalles : les dalles deviennent de vraies dalles de pierre biseautées avec un cadre gravé et un losange au centre ; allumées, le cadre et le losange brillent en or avec un halo qui pulse (rdTile).
+- Les numéros, les flèches des cadrans, les symboles des paires et le reste du texte des énigmes sont inchangés et se dessinent par-dessus comme avant. Les règles des énigmes ne sont pas touchées.
+- Ce qui n'est PAS fait : les objets propres à chaque boss (il n'y en a pas de dessinés à part dans le code : les projectiles et les télégraphes des boss sont des lueurs générées pendant le combat) ne sont pas redessinés.
+- Contrôle : salle d'énigme de runes capturée en jeu, les 21 donjons se lancent sans erreur JavaScript. Je n'ai pas essayé chacune des 9 énigmes ni chacune de leurs variantes : la capture couvre l'énigme de runes. Pas essayé sur un vrai téléphone.
+
+## v65 — Refonte graphique, phase 2 (suite) : éléments posés au sol de chaque univers
+- Les sols qui manquaient le plus d'identité reçoivent des éléments posés dessus (render.js, rdFloorFeat), calculés une fois par donjon et placés sous les fissures de la v46 :
+  - Forêt : brins d'herbe, feuilles mortes, petits groupes de champignons lumineux, chemin de pas japonais en pierre.
+  - Temple englouti : bandes de lumière ondulantes, rides de sable, coquillages, touffes de corail.
+  - Jardin d'épines : pétales tombés, ronces épineuses qui traversent le sol, rosiers lumineux.
+  - Cité du désert : rides et petites dunes de sable, grand cercle de glyphes gravé au centre, os dispersés.
+  - Abysses : rides sombres, rochers à reflets bleus, plancton lumineux, os.
+  - Cendres : tas de cendres, bûches calcinées aux braises, os, lueurs de braise.
+  - Cimetière / crypte : dalles funéraires à croix, crânes, bougies allumées.
+  - Vide, vide clair et glace du temps : champ d'étoiles, grand cercle de runes en anneaux, éclats flottants.
+- Les autres sols (lave, marbre, labyrinthe, nuages, métal, planches de théâtre, horloge, éclats, miroir, chair, écailles) ont déjà un motif de base fort et ne reçoivent que le relief des v46. Je n'y ai rien ajouté.
+- Pas fait : les torches ne sont pas redessinées dans cette version. Les torches des murs sont les accessoires de mur des v43 à v45 et la lumière qu'elles dégagent est celle de la v40.
+- Contrôle : planche de huit sols vérifiée à grande taille, deux donjons capturés en jeu, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone : ces éléments sont dessinés une seule fois, donc sans coût pendant le jeu.
+
+## v64 — Refonte graphique, phase 7 (fin) : fond vivant de la timeline
+- Le fond de la timeline s'anime légèrement : étoiles qui scintillent doucement et trois nappes de brume colorée (violet, bleu, rose) qui dérivent très lentement derrière les cartes de donjon. Tout est en CSS, passe derrière le contenu et ne gêne ni le défilement ni les appuis.
+- Les boutons de défilement ‹ › en bas de la timeline (qui étaient des boutons clairs génériques) passent au même habillage fer et or que les autres boutons.
+- Les cartes de donjon affichent maintenant en portrait les nouveaux boss redessinés (v61) puisqu'elles réutilisent leurs sprites.
+- Ce qui n'est PAS refait : les cartes de donjon et la ligne de temps elles-mêmes gardent leur habillage de la v40 (fer et or terni). Je n'ai pas dessiné de décor spécifique à chaque ère.
+- Contrôle : timeline capturée, aucun défaut de défilement observé, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone : l'animation de brume est légère, mais à valider sur ton appareil si tu as un téléphone ancien.
+
+## v63 — Refonte graphique : détails du héros
+- Le héros gagne des pièces d'équipement supplémentaires (hero.js), sans toucher à ses poses ni à ses animations : brassards cerclés de deux bandes d'or, doigts gantés dessinés au bout des mains, pointe d'acier sur l'épaulière, dague au fourreau doré accrochée à la hanche, doublure cramoisie visible sur le bas de la cape (en plus de la bordure dorée pointillée), bottes cerclées d'un bandeau doré avec bouton à l'éperon et reflet sur la jambière. Ces ajouts s'ajoutent aux détails d'armure de la v42.
+- Limite : ce n'est pas un redessin complet. La silhouette de base du héros (capuche, proportions, jambes, cape) est celle d'avant. Je n'ai pas modifié sa tête ni son visage. Le héros est petit à l'écran : une partie de ces détails n'est lisible que de près ou sur grand écran.
+- Contrôle : gros plans du héros au repos, en course et en attaque vérifiés, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v62 — Refonte graphique, phase 3 (fin) : lanceurs de sorts redessinés
+- Les ennemis lanceurs de sorts des 8 familles sont redessinés (mobart.js, fonction rdMobCaster) : robe à deux couches avec plis et reflets, manteau d'épaules à fermoir doré, ceinture à boucle et rune de la couleur du sort, manche et main levées devant un cercle de sort lumineux, bâton de bois veiné à anneaux dorés dont deux griffes tiennent l'orbe lumineux.
+- Une tête propre à chaque famille : crâne de cerf à orbites lumineuses, capuche à barbe de tentacules, heaume à visière lumineuse et panache rouge, capuche vide aux yeux brillants, tête hérissée de pointes à cinq yeux, crâne fissuré, tête de démon à cornes et crocs, orbe tourbillonnante à anneau et trois yeux.
+- Avec la v60 (corps-à-corps) et la v47 (tenues par donjon), tous les ennemis normaux de la refonte ont donc un nouveau corps. Les ennemis spéciaux (protecteur, soigneur…) réutilisent ces mêmes sprites avec leurs marques d'avant : ils n'ont pas de dessin séparé dans le code.
+- Limites : les 8 corps sont toujours partagés entre les 21 donjons (seules la tenue de la v47 et la palette changent), je n'ai pas relu chaque combinaison donjon x tenue. Pas essayé sur un vrai téléphone.
+- Contrôle : planche des 8 lanceurs vérifiée à grande taille, les 21 donjons se lancent sans erreur JavaScript.
+
+## v61 — Refonte graphique, phase 4 : les 21 boss redessinés en entier
+- Les 21 boss sont redessinés d'un bout à l'autre (nouveau fichier bossart.js) : anatomie, matières, armure, accessoires et détails ne sont plus ajoutés sur d'anciennes formes simples, ils sont dessinés avec le corps. Les ajouts de bosskit.js (v48) ne s'appliquent plus à eux ; la passe de peinture (v41) et l'ambiance animée (v55) restent par-dessus.
+  - 1 Arbre-gardien : tronc à écorce striée, mousse, trous creux, bouche à racines, bras-branches à doigts et feuillage, racines au sol.
+  - 2 Kraken : manteau tacheté à reflets, grands yeux à pupille fendue, bec, huit tentacules à ventouses.
+  - 3 Colosse de forge : armure de plaques rivetées, cœur de four grillagé, épaulières à pointes, heaume à visière lumineuse, cheminées qui fument.
+  - 4 Évêque : mitre à croix, chape à étoles dorées et vitrail, auréole, encensoir, livre lumineux, mains osseuses.
+  - 5 Minotaure : crâne de taureau à cornes, anneau de nez, torse cicatrisé, menottes à chaînes, hache à double fer.
+  - 6 Rose épineuse : tiges à épines, grande rose à œil central, boutons latéraux, pétales qui tombent.
+  - 7 Pharaon : bandelettes, collier large, coiffe à rayures, cobra frontal, crosse et fouet, ankh.
+  - 8 Archange : ailes à plumes en trois rangées, armure de plates et d'or, heaume à visière, lance à fanion, auréole.
+  - 9 Colosse mécanique : engrenages, lentille rouge, tuyau de vapeur, vérins, poings de cuivre.
+  - 10 Maelström : gueule circulaire à trois rangées de dents, spirale lumineuse, tentacules à points de bioluminescence.
+  - 11 Marionnettiste : haut-de-forme, demi-masque de porcelaine souriant, manteau cramoisi, barre de contrôle et fils, deux marionnettes, rideaux.
+  - 12 Gardien de l'horloge : cadran fissuré à engrenages visibles, chiffres, aiguilles, couronne à cloche, pendule, chaînes.
+  - 13 Sphère brisée : cœur fissuré à éclair, œil central, deux anneaux, éclats de cristal en orbite.
+  - 14 Colosse de cendres : charbon et bois calciné, veines de lave, épaulières, crâne à flammes, poings à braises.
+  - 15 Dragon : ailes à nervures, tête à cornes et gueule enflammée, ventre à plaques, griffes, tas d'or et de gemmes.
+  - 16 Seigneur des miroirs : cadre brisé, silhouette moitié claire moitié sombre, visage de vide aux yeux blancs, éclats de verre.
+  - 17 Dieu mort : capuche, cage thoracique, mains osseuses, bâton à lanterne, couronne de crânes qui brille.
+  - 18 Seigneur du sang : cape cramoisie, cœur battant dans la poitrine ouverte, couronne, coupe, yeux multiples, gouttes de sang.
+  - 19 Gardien sans gravité : corps, tête et mains détachés, ailes en éventail, anneau, planètes à anneau, astéroïdes et étoiles.
+  - 20 Gardien du temps : capuche, sablier dans la poitrine, engrenage derrière la tête, bras osseux, cristaux de glace.
+  - 21 Néant : cœur de trou noir à spirale, anneau de runes, huit tentacules, couronne d'éclats, œil central et cinq yeux.
+- Les positions de l'ambiance animée (étincelles, braises, aiguilles, anneaux) ont été réglées pour les anciens dessins : certaines peuvent tomber un peu à côté des nouveaux corps. Je n'ai pas relu chaque boss en mouvement. À juger en jeu.
+- Contrôle : planche des 21 boss vérifiée, les 21 salles de boss se lancent sans erreur JavaScript, capture du dragon en salle vérifiée. Pas essayé sur un vrai téléphone.
+
+## v60 — Refonte graphique, phase 3 : corps de base des ennemis corps-à-corps redessinés
+- Les 8 corps de base des ennemis au corps-à-corps sont entièrement redessinés (nouveau fichier mobart.js), avec de l'anatomie, des matières et des détails à la place des formes simples d'avant. Chacun reçoit toujours la tenue de son donjon (v47) et la passe de peinture (v41) par-dessus :
+  - Bête : loup monstrueux à crinière hérissée, crocs et gueule ouverte, oreilles déchirées, cicatrice sur l'œil, côtes, pattes à griffes, queue.
+  - Pieuvre abyssale : cloche translucide à lueurs internes, épines blanches, grands yeux à reflets, huit tentacules à ventouses.
+  - Golem : blocs de pierre taillée à joints, mousse, runes lumineuses fendues, cœur circulaire rayonnant, visière lumineuse.
+  - Spectre : voiles superposés qui se dissolvent vers le bas, visage de vide aux yeux brillants, mains osseuses à longs doigts, chaînes.
+  - Scarabée hérissé : carapace à plaques et reflet, six pattes articulées à griffes, mandibules, cinq yeux, rangée d'épines.
+  - Squelette guerrier : crâne fissuré à orbites et dents, colonne, cage thoracique, épaulières, bras et jambes articulés, épée rouillée, haillons.
+  - Démon ailé : ailes à nervures et reflets de membrane, corps musclé, queue à pointe, cornes, griffes, crocs, front plissé.
+  - Sphère du vide : cœur tourbillonnant, anneaux orbitaux, tentacules aux points lumineux, quatre yeux.
+- Pas encore redessinés : les ennemis lanceurs de sorts (ils gardent leur corps d'avant : une robe avec une tête propre à chaque famille et un bâton), les ennemis spéciaux et les boss.
+- Contrôle : planche des 8 corps vérifiée à grande taille, les 21 donjons se lancent sans erreur JavaScript. Je n'ai pas relu chaque combinaison donjon x tenue : certaines tenues peuvent se chevaucher un peu avec les nouveaux corps. Pas essayé sur un vrai téléphone.
+
+## v59 — Refonte graphique, phase 5 (fin) : coffres et portes
+- Coffres : le corps a maintenant des planches, deux sangles de fer rivetées, une bande de fer horizontale, une serrure dorée à trou de serrure et une ombre au sol ; le couvercle a ses planches courbes, les mêmes sangles de fer, un reflet et une gemme à la couleur de l'effet du coffre. L'animation d'ouverture (secousse, couvercle qui se soulève, rayons de lumière, objet qui s'élève, étincelles) est celle d'avant et n'est pas modifiée.
+- Portes : encadrement en pierre taillée avec claveaux et clé de voûte dorée à rune. Fermée : battants de bois sombre cerclés de fer et rivetés, fente centrale, sceau rouge qui palpite doucement. Ouverte : lumière dorée, rayons, halo qui déborde sur le sol et pulsation légère. Les positions et la taille de l'ouverture n'ont pas changé, donc rien ne bouge côté gameplay.
+- Il n'y a pas d'icônes de compétences à redessiner : le jeu n'a ni arbre de compétences ni compétences dans son code, et je n'en ai pas inventé. La demande d'icônes de compétences de la refonte n'a donc pas d'objet dans ce jeu tel qu'il est.
+- Ce qui reste de la phase 5 : les objets d'énigmes et les objets propres à chaque boss ne sont pas redessinés.
+- Contrôle : coffre fermé et ouvert vérifiés en jeu, porte fermée et ouverte vérifiées en gros plan, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v58 — Refonte graphique, phase 5 (suite) : armures, reliques et potions redessinées
+- Nouveau fichier itemart.js : les icônes d'armures, de reliques et de potions sont redessinées. La matière monte avec la rareté (fer, bronze, acier, argent, or, or éclatant) et les gemmes prennent la couleur de la rareté.
+  - Cotte de mailles : tunique à mailles entrelacées, bande de tabard à la couleur de rareté, ceinture à boucle, col orné d'une gemme.
+  - Plastron : plaque segmentée avec arête centrale et reflet, épaulières rondes cerclées d'or et rivetées, trois lames de taille articulées, gemme au centre.
+  - Manteau : cape à plis profonds, capuche sombre, bord cousu de fil doré, fermoir à gemme.
+  - Harnais : gilet de cuir aux sangles croisées, épaulières cloutées, boucle, ceinture, gemme.
+  - Anneau : jonc en métal poli sur lequel est sertie une grande gemme à griffes, avec deux petites gemmes latérales.
+  - Amulette : chaîne à maillons et pendentif en bouclier, disque ou étoile, gravé, avec aura de la gemme.
+  - Talisman : pierre taillée à runes lumineuses, cordon, deux perles et plumes.
+  - Pendentif : goutte de cristal facettée dans un sertissage doré.
+  - Potions : fiole de soin à liquide rouge et croix (ronde, bouchon ciré, étiquette) ; fiole conique dorée à étincelles pour l'autre potion ; verre, reflets, bulles et lueur.
+- Seul le dessin change : les statistiques, les noms et les effets des objets ne bougent pas. Une armure déjà possédée peut changer d'allure.
+- Limites : la potion qui n'est pas de soin reçoit un seul dessin (je ne connais pas sa clé exacte, le dessin s'applique donc à toute potion autre que « soin »). Ce que le héros porte sur lui (armure visible sur son corps) n'est pas modifié par ces icônes. Les coffres, les portes et les icônes de compétences ne sont pas redessinés.
+- Contrôle : planche de 34 icônes vérifiée, onglets de l'inventaire ouverts sans erreur, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v57 — Refonte graphique, phase 5 (suite) : les 9 armes spéciales redessinées
+- Les neuf armes spéciales de la boutique sont redessinées dans weaponart.js (la fonction wsDraw), pour le héros comme pour les icônes. Les paliers de matière (jade, rubis, or… via la palette de chaque palier) et l'aura lumineuse des deux paliers supérieurs sont conservés :
+  - Katana : lame courbe avec ligne de trempe ondulée, arête centrale, garde ronde ajourée, poignée à losanges croisés avec petit ornement doré et pommeau.
+  - Rapière : lame fine à gouttière, coquille de protection, pontet courbé, poignée enroulée, pommeau en gemme.
+  - Cimeterre : lame large à dos biseauté et petits points gravés, garde à quillons recourbés, poignée enroulée, pommeau doré.
+  - Glaive : hampe à frettes, deux anneaux dorés, flamme rouge, lame large biseautée avec gouttière et petite encoche.
+  - Masse d'armes : tête à huit ailettes, bandeau gravé et rivets, anneaux de fer sur le manche, pointe au talon.
+  - Marteau de guerre : face de frappe quadrillée et rivetée, pointe opposée, languettes de métal le long du manche, collier doré à gemme.
+  - Faux : lame courbe biseautée avec ébréchure et petites marques lumineuses, poignée secondaire, anneaux dorés.
+  - Hallebarde : fer de hache ajouré, pointe centrale à gouttière, crochet arrière, languettes, flamme rouge.
+  - Trident : dents barbelées avec reflets, pointe centrale à gouttière, collier doré à gemme.
+- Avec la v56, toutes les armes (13 types) ont donc un nouveau dessin. Seul le dessin des lames et des manches change : les statistiques, les noms et la rareté des armes ne bougent pas.
+- Ce qui n'est PAS fait : les armures, les reliques, les potions, les coffres, les portes et les icônes de compétences.
+- Contrôle : planche des 9 armes à trois paliers vérifiée, boutique ouverte sans erreur, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v56 — Refonte graphique, phase 5 (suite) : armes standard redessinées
+- Les quatre armes standard (épée, dague, hache, lance) sont entièrement redessinées (nouveau fichier weaponart.js) et utilisées à la fois par le héros en combat et par les icônes d'objets :
+  - Épée : lame biseautée en deux tons, tranchant ébréché, gouttière simple, double ou arête centrale, petites runes de la couleur de la gemme, garde droite, courbe ou en ailes avec gemme, poignée en cuir enroulé, pommeau rond, en disque ou en pointe.
+  - Dague : lame en feuille biseautée, dos lisse ou denté, garde dorée à gemme, poignée enroulée.
+  - Hache : manche en bois veiné avec deux frettes de cuir et un talon de fer, tête barbue gravée au tranchant lumineux, avec une pointe dorsale, un second fer ou un petit contre-fer selon la variante.
+  - Lance : hampe veinée, collier doré à deux anneaux, flamme rouge, talon de fer, fer en feuille avec gouttière, lisse ou barbelé.
+- Chaque arme a une variante (0 à 8) choisie par son numéro d'objet, donc deux armes du même type ne se ressemblent plus forcément : le héros porte exactement la même variante que celle de l'icône. Dans les icônes, la gemme et les runes prennent la couleur de la rareté.
+- Limite : les 9 armes spéciales de la boutique (katana, rapière, etc., dessinées par weapons.js), les armures, les reliques et les potions ne sont pas redessinées dans cette version, ni les icônes de compétences. Les anciennes icônes d'armes standard à forme aléatoire sont remplacées, donc une arme déjà possédée peut changer d'allure.
+- Contrôle : planche des variantes et des icônes (6 raretés × 4 armes) vérifiée, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v55 — Refonte graphique, phase 6 (fin) : ambiance animée de chaque boss
+- Chacun des 21 boss reçoit une ambiance animée qui lui est propre, dessinée par-dessus lui dans son repère (elle suit ses mouvements, ses ressorts et ses secousses) et calculée à partir du temps (render.js, tableau BFX) : feuilles qui tombent (arbre), bulles qui montent (kraken), braises (forge, cendres, dragon), cierges et poussière dorée (évêque), runes qui orbitent (labyrinthe), pétales (jardin), sable (sphinx), plumes (archange), vapeur (colosse mécanique), points de bioluminescence (abysses), poussière dans le projecteur (marionnettiste), aiguille des heures et des minutes qui tourne et anneau pointillé (horloge), éclats en orbite (sphère brisée), éclats qui scintillent (miroir), volutes d'âmes (cimetière), gouttes de sang (seigneur du sang), débris en orbite (gardien sans gravité), cristaux de givre (gardien du temps), anneau de runes qui tourne, yeux et orbites (néant).
+- Pas d'ambiance pendant la mort du boss, pour ne pas surcharger l'animation d'éclatement existante.
+- Vérifié en jeu sur les boss de l'horloge, du néant, de la forge et de la sphère brisée ; les 21 donjons se lancent sans erreur JavaScript. Je n'ai pas contrôlé les 21 boss un par un en mouvement. Pas essayé sur un vrai téléphone.
+- Ce qui n'est PAS fait : les attaques et la physique des boss (ressorts, anticipation, charge) existaient déjà et sont inchangées ; les animations d'environnement (torches, eau, brume) ne sont pas refaites.
+
+## v54 — Refonte graphique, phase 6 (suite) : animations des ennemis par famille
+- Les 8 familles d'ennemis ne bougent plus toutes de la même façon (render.js, rdMobAnim, branché dans drawMob). En attente et en déplacement :
+  - la bête bondit avec un étirement à chaque saut ; la pieuvre ondule et glisse ; le golem piétine lourdement, soulève de la poussière à chaque pas et fait légèrement trembler l'écran ; le spectre flotte, ondule et pulse en transparence ;
+  - le hérisson trottine par à-coups avec de petites secousses ; le squelette cliquette ; le démon ailé bat des ailes et reste en vol stationnaire ; la sphère du vide pulse et oscille.
+- Morts propres à certaines familles : le golem s'écroule en tremblant, le spectre se dissipe vers le haut en s'étirant, le squelette s'effondre en s'élargissant, la sphère gonfle puis implose. La bête, la pieuvre, le hérisson et le démon ailé gardent la mort d'avant.
+- Les états de combat (préparation, attaque, récupération, blessure, apparition, téléportation) ne sont pas modifiés.
+- Contrôle : les 21 donjons se lancent sans erreur JavaScript, avec les ennemis de chaque donjon forcés en marche puis en mort. Je n'ai pas regardé ces mouvements image par image : ils sont à juger en jouant. Pas essayé sur un vrai téléphone.
+- Ce qui n'est PAS fait : les animations des boss et les effets d'environnement animés.
+
+## v53 — Refonte graphique, phase 6 (suite) : animations du héros
+- Esquive : le héros laisse maintenant jusqu'à 8 images fantômes derrière lui, qui s'effacent en un peu moins de 0,3 seconde (render.js, rdGhost). Vérifié en jeu.
+- Mort du héros : la chute est refaite en trois temps au lieu d'un simple basculement — il vacille d'abord (0,3 s), plie les genoux et baisse la tête, puis s'effondre en arrière et rebondit très légèrement en touchant le sol (hero.js). Vérifié sur sept images de la séquence.
+- Le reste des animations du héros (attente, marche, course, coups d'épée, boule, blessure, victoire) est inchangé : ces poses étaient déjà construites image clé par image clé avec adoucissement, et je ne les ai pas modifiées.
+- Ce qui n'est PAS fait : les animations des ennemis et des boss (déplacements, attaques, morts) gardent leur mouvement d'avant, de même que les effets d'environnement animés (torches, eau, brume en dehors de ce qui a été ajouté en v40).
+- Contrôle : les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v52 — Refonte graphique, phase 7 : écran de chargement
+- Nouvel écran de chargement à l'entrée de chaque donjon : fond aux couleurs du donjon, « Donjon N sur 21 », nom du lieu en lettres dorées, séparateur orné, barre de progression en fer et or, phrase d'ambiance et braises qui montent. Il reste au moins 1,1 seconde puis s'efface en fondu.
+- Les 21 phrases d'ambiance (une par donjon) sont du texte nouveau écrit pour cette version ; elles ne changent rien au scénario existant et se modifient dans render.js (liste RDL).
+- Il sert aussi : pendant qu'il est affiché, le jeu fabrique d'avance les sprites d'ennemis (corps-à-corps, lanceur) et de boss du donjon, ce qui évite un petit à-coup à la première rencontre.
+- Le jeu est mis en pause derrière l'écran de chargement puis repris, sauf si une cinématique ou une fenêtre d'histoire le met déjà en pause (le comportement d'avant est conservé : l'intro et le lore se jouent comme avant).
+- Barre de vie de boss : le nom du boss passe en petites capitales dorées (la barre elle-même avait été habillée en v40 / v51).
+- Ce qui n'est PAS refait : l'arbre de compétences et le fond animé de la timeline.
+- Contrôle : chargement vérifié sur deux donjons (capture), le temps de jeu avance bien après l'écran, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v51 — Appui en dehors d'un menu = fermeture ; refonte graphique, phase 7 (début) : menus
+- Nouvelle fonctionnalité : quand un menu est ouvert, un appui en dehors de lui le ferme (inventaire, boutique, journal, succès, réglages, menu pause en jeu, fenêtres de donjon, confirmations avec « Annuler »). Un appui dans le menu ne le ferme pas. Le menu pause remet bien le jeu en marche en se fermant. Les fenêtres d'histoire (« Touche pour continuer ») et les choix imposés n'ont pas de bouton de fermeture et ne sont pas touchées. Techniquement, l'appui en dehors déclenche le bouton Fermer / Annuler / Retour du menu ouvert, donc la fermeture fait exactement la même chose que ce bouton.
+- Réglages / menu pause : les deux curseurs de volume (qui étaient les curseurs bleus par défaut du navigateur) deviennent des rails de fer avec une poignée en or ; ils sont maintenant sur leur propre ligne, avec leur nom en petites capitales, et le bouton Inventaire n'est plus collé à côté du curseur Effets.
+- Succès, boutique, journal : barres de progression en fer avec remplissage doré, médaillons de succès en bronze, argent ou or selon le palier (l'or brille), séparateurs dorés, barres de défilement en or et fer dans les menus.
+- Ce qui n'est PAS refait : l'arbre de compétences (s'il existe ailleurs que dans les menus listés), les écrans de chargement et les barres de vie de boss gardent leur habillage actuel (la barre de boss a été teintée en v40), les icônes des médaillons de succès gardent leur étoile générique, et le fond de la timeline n'a pas été redessiné.
+- Contrôle : appui dehors / dedans vérifié sur journal, succès, boutique, réglages, inventaire et menu pause en jeu ; les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone (les appuis tactiles passent par le même événement de clic que la souris).
+
+## v50 — Refonte graphique, phase 6 (début) : effets de combat
+- Traînée d'épée : l'ancien arc de trait uniforme est remplacé par un croissant effilé qui s'amincit vers la queue, avec un cœur blanc, une frange à la couleur de rareté de l'arme équipée et une tête lumineuse (render.js, rdSwing).
+- Étincelles : les particules de combat s'étirent maintenant dans le sens de leur déplacement et ne sont plus de simples points ronds (rdParts).
+- Impacts : chaque coup déclenche une onde de choc elliptique et deux traits de coupe qui s'effacent vite, plus grands sur les coups puissants ; un petit éclair blanc marque le point d'impact (rdHit, rdFx).
+- Mort d'un ennemi : onde violette et cinq volutes d'âme qui montent en ondulant (rdDie).
+- Ce qui n'est PAS refait : les animations des personnages eux-mêmes (attente, marche, course, attaque, esquive, mort du héros, des ennemis et des boss) gardent leur mouvement d'avant ; les effets de sorts des ennemis et des boss, les destructions et les animations d'environnement ne sont pas touchés non plus. Ce sont des effets ajoutés par-dessus, pas de nouvelles animations.
+- Contrôle : image figée de la traînée vérifiée, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone ; les effets ajoutent un peu de dessin par image, à valider sur ton appareil pendant un gros combat.
+
+## v49 — Refonte graphique, phase 5 (début) : icônes d'objets
+- Toutes les icônes d'objets (armes de coffre et de boutique, armures, reliques, potions) reçoivent un habillage commun (render.js) : plaque sombre teintée par la rareté derrière l'objet, cadre métallique dont la matière monte avec la rareté (fer, bronze, argent, or, or brillant), rivets aux quatre coins, ombre intérieure, éclat de lumière en diagonale et grain. Les objets rares gagnent aussi un liseré lumineux intérieur.
+- Vérifié sur 41 icônes (les 4 armes de base, les 9 armes de boutique, les 4 armures, les 4 reliques, les 2 potions, à plusieurs raretés) et dans l'écran d'inventaire.
+- Limite : les dessins des objets eux-mêmes (formes des lames, des armures, des anneaux) sont les mêmes qu'avant ; seul leur cadre, leur fond et leur éclairage changent. Les armes portées par le héros en combat, les icônes de compétences, les coffres, les portes et les objets d'énigmes ne sont pas touchés. Le redessin des lames, gravures et armures, objet par objet, reste à faire.
+- Contrôle : les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v48 — Refonte graphique, phase 4 : détails propres à chacun des 21 boss
+- Chaque boss garde sa silhouette de base mais reçoit des éléments qui racontent son univers (nouveau fichier bosskit.js), dessinés une seule fois à la création du sprite, avant la passe de peinture de la v41 :
+  - Arbre ancien : écorce, racines, mousses pendantes, lueurs de sève. Kraken : couronne de corail, perle, ventouses. Golem de forge : épaulières de fer, cornes, cœur en fusion. Évêque : croix et étoles d'or, vitrail sur la robe, auréole, flammes de cierges. Bête du labyrinthe : crinière de pointes, chaînes, glyphe sur le front. Arbre aux roses : épines, grande rose, pétales.
+  - Sphinx : collier d'or, ankh, bandelettes, sable. Archange : auréole, nuages au pied. Colosse mécanique : engrenages, tuyau de vapeur, lentille rouge. Maelström : points lumineux, bulles. Marionnettiste : barre de contrôle et fils, rideaux, projecteur. Horloge : roue dentée, chiffres, chaînes brisées, engrenages.
+  - Sphère brisée : éclats, failles lumineuses. Golem de cendres : fissures de feu, fumée, braises, épaulières calcinées. Dragon : écailles, cornes, flammes aux naseaux, pièces d'or. Miroir : cadre brisé, éclats de verre. Cimetière : couronne de crânes, os, inscriptions. Seigneur du sang : gouttes, rangée d'yeux, veines.
+  - Gardien sans gravité : débris en orbite, étoiles. Gardien du temps : roue dentée, cristaux de glace. Néant : éclats noirs, anneau de runes, yeux en orbite.
+- Limite : ce ne sont pas 21 boss redessinés de zéro. Les silhouettes de base (formes rondes, robes, arbres) sont les mêmes qu'avant ; on leur a ajouté de la matière et des détails. Des boss vraiment sculptés, avec anatomie et armure complètes, demanderaient un redessin complet de chacun.
+- Contrôle : planche des 21 boss vérifiée, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v47 — Refonte graphique, phase 3 : identité propre à chaque donjon pour les ennemis
+- Avant, les 21 donjons se partageaient seulement 8 modèles d'ennemis, simplement recolorés. Chaque donjon donne maintenant à ses ennemis (corps-à-corps et lanceurs de sorts, soit 42 sprites) une tenue qui lui est propre (nouveau fichier mobkit.js), composée d'une matière de surface, d'un accessoire de tête et, pour deux donjons, d'ailes :
+  - 1 mousse et bois de cerf ; 2 balanes et couronne de corail ; 3 fissures de lave et pointes de fer ; 4 broderies dorées et auréole ; 5 runes et éclats flottants ; 6 plaques et couronne d'épines à roses ; 7 bandelettes et coiffe de pharaon ; 8 armure blanche et or, auréole et ailes de plumes ; 9 plaques rivetées et antennes ; 10 points lumineux et lanterne d'abysse ;
+  - 11 pièces cousues et bonnet de bouffon ; 12 chaînes et cadran d'horloge au-dessus de la tête ; 13 failles violettes et couronne de faille ; 14 braises, suie et flammes ; 15 écailles, cornes et ailes de dragon ; 16 éclats de verre et couronne de cristal ; 17 fissures de marbre et auréole brisée ; 18 veines de sang et yeux sur tiges ; 19 étoiles et astéroïdes en orbite ; 20 givre et pointes de glace ; 21 tourbillon du néant et trois yeux.
+- Les sprites trop hauts sont légèrement réduits pour laisser la place à l'accessoire de tête. La passe de peinture de la v41 (matière, lumière, contour) s'applique par-dessus.
+- Limite importante : ce sont des ajouts sur les 8 modèles de base, pas 21 corps entièrement redessinés. Les corps eux-mêmes (loup, pieuvre, golem, spectre, squelette, hérisson, démon ailé, sphère à tentacules) sont toujours partagés entre donjons ; seule leur tenue change. Les ennemis spéciaux et les boss ne sont pas touchés.
+- Contrôle : planche des 42 sprites vérifiée, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v46 — Refonte graphique, phase 2 (fin) : sols et murs des 21 donjons
+- Sols : chaque donjon reçoit par-dessus son sol d'avant des taches d'usure, un réseau de fissures et un grain de matière (render.js, calculé une fois par donjon). Le type dépend du donjon : veines organiques épaisses pour les donjons vivants (forêt, jardin d'épines, royaume du sang, abysses, temple englouti), fissures sèches pour les donjons de pierre et de métal. Dans les donjons de lave, de cendres, de dragons, de vide, d'éclats, de glace du temps, de crypte, de sang et d'abysses, une partie des fissures brille de la couleur du donjon.
+- Murs : une ombre portée douce tombe maintenant sur le sol au pied des quatre murs, avec un fin liseré de lumière sur l'arête, ce qui sépare nettement le mur du sol et donne de la profondeur.
+- Limites : ce sont des couches de relief ajoutées sur les sols et murs d'avant, pas des sols redessinés motif par motif. Les motifs de base (dalles, planches, herbe…) sont les mêmes qu'avant. Les torches et les particules d'ambiance ne sont pas refaites.
+- Contrôle : les 21 donjons se lancent sans erreur JavaScript, captures de plusieurs donjons vérifiées. Pas essayé sur un vrai téléphone.
+
+## v45 — Refonte graphique, phase 2 : décors des donjons 11 à 21
+- Les 11 derniers donjons reçoivent chacun 3 nouveaux accessoires de mur dessinés pour leur univers (nouveau fichier decor3.js), 33 au total, qui remplacent l'ancienne liste d'accessoires de chaque donjon :
+  - 11 Théâtre des Illusions : rideau de scène rouge à embrasses dorées, marionnette suspendue à ses fils, rampe de projecteurs.
+  - 12 Prison du Temps : grande horloge fissurée, sablier au sable figé, pendule dans sa caisse.
+  - 13 Monde Déchiré : faille lumineuse dans le vide, île flottante à l'arbre mort, arche brisée en morceaux.
+  - 14 Mer des Cendres : mât d'épave à voile en lambeaux, arbre calciné aux braises, cairn de pierres et crâne.
+  - 15 Sanctuaire des Dragons : œufs de dragon fissurés et incandescents, pilier au dragon lové, coffre débordant d'or et de gemmes.
+  - 16 Miroir des Ombres : miroir sombre à silhouette aux yeux blancs, bougie d'ombre à flamme bleue, cadre de verre brisé.
+  - 17 Cimetière des Dieux : sarcophage à sceau divin lumineux, anneau-auréole brisé, aile de pierre colossale couverte de mousse.
+  - 18 Royaume du Sang : œil géant dans une orbite de chair, cascade de sang, gueule garnie de dents.
+  - 19 Monde Sans Gravité : livre ouvert aux pages qui s'envolent, planète à anneau, île aux racines pendantes.
+  - 20 Royaume Hors du Temps : cristal de temps à engrenage, silhouette figée dans la glace, éclaboussure gelée.
+  - 21 Néant Originel : portail de vide en spirale, trône du néant, éclat d'étoile.
+- Avec la v43 et la v44, les 21 donjons ont donc leurs nouveaux accessoires de mur.
+- Phase 2 pas terminée pour autant : les sols, les murs, les torches et les particules des 21 donjons gardent leur dessin d'avant (avec le rendu de la v40). Ils restent à refaire.
+- Contrôle : planche de gros plans des 33 accessoires, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v44 — Refonte graphique, phase 2 : décors des donjons 2 à 10
+- Les 9 donjons suivants reçoivent chacun 3 nouveaux accessoires de mur dessinés pour leur univers (nouveau fichier decor2.js), 27 au total, qui remplacent l'ancienne liste d'accessoires de chaque donjon :
+  - 2 Temple Englouti : colonne engloutie (balanes, algues, corail), ancre rouillée enchaînée, grande coquille ouverte à perle lumineuse.
+  - 3 Forge du Néant : haut fourneau en briques avec gueule de feu et fumée, râtelier de lingots incandescents, enclume avec marteau et fer rougi.
+  - 4 Cathédrale des Âmes : vitrail gothique en verre coloré, statue de saint à auréole, grand chandelier à trois flammes.
+  - 5 Labyrinthe Inversé : escalier flottant, éclat de miroir fissuré, sceau magique à anneaux lumineux.
+  - 6 Jardin des Épines : rose géante à épines, statue étouffée par les ronces, grille de fer à fleurs.
+  - 7 Cité Engloutie du Désert : obélisque à hiéroglyphes lumineux, tête colossale à moitié ensablée, jarres canopes.
+  - 8 Forteresse Céleste : arche de marbre dans les nuages, grande bannière au soleil, statue d'ange ailé à auréole.
+  - 9 Royaume des Machines : train d'engrenages, chaudière à manomètre et vapeur, bras articulé à étincelles.
+  - 10 Abysses Éternelles : cage thoracique géante, lanterne de poisson abyssal, cristaux sombres lumineux.
+- Avec le donjon 1 (v43), les 10 premiers donjons ont donc leurs nouveaux accessoires. Un ancien accessoire est gardé dans trois donjons (corail, chaînes, arche d'épines) pour la variété.
+- Pas encore refaits dans ces 10 donjons : les sols, les murs, les torches et les particules, qui gardent leur dessin d'avant (avec le rendu de la v40). Les donjons 11 à 21 ne sont pas touchés.
+- Contrôle : planche de gros plans des 27 accessoires, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v43 — Refonte graphique, phase 2 : décor du donjon 1 (Forêt des Murmures)
+- Premier donjon redécoré (décors, dans l'ordre : 1 sur 21). Quatre nouveaux accessoires de mur dans decor.js : vieil arbre creux (écorce striée, racines, mousse, yeux lumineux dans le creux, lianes pendantes, feuillage en trois tons), colonne en ruine d'une civilisation oubliée (cannelures, fissures, sommet brisé, gravats, lierre, rune lumineuse), pierre runique (dalle gravée de runes qui brillent), champignons en étagère lumineux sur un tronc. Ils remplacent l'ancienne liste d'accessoires du donjon 1 ; la fougère est conservée.
+- Le sol, les murs, les torches, les particules et le reste du décor du donjon 1 ne sont pas redessinés. Les 20 autres donjons gardent leurs décors actuels, seulement améliorés par le rendu de la v40.
+- Contrôle : accessoires vérifiés en gros plan, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v42 — Refonte graphique, phase 3 (début) : armure du héros
+- Le héros gagne des détails d'armure : lames articulées sur le plastron avec reflet, emblème doré au centre de la poitrine, éclat de lumière sur le bord du plastron, deux tassettes (plaques de hanche) rivetées sous la ceinture. Les poses, les animations, la cape, le foulard, l'épée et le reste du dessin ne changent pas.
+- Ce n'est pas un redessin complet : la silhouette, la capuche et les jambes sont les mêmes qu'avant. L'emblème est parfois caché par le bras selon la pose.
+- Contrôle : gros plans du héros au repos, en course et en attaque, les 21 donjons se lancent sans erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v41 — Refonte graphique, phase 1 (suite) : passe de peinture commune pour ennemis et boss
+- Chaque sprite d'ennemi (corps-à-corps et lanceur des 21 donjons) et de boss reçoit, une seule fois à sa création, une passe de peinture commune dans render.js : grain de matière (pierre, cuir, chitine), lumière froide en haut à gauche, ombre en bas à droite, contour encré sombre sur le corps (le halo lumineux des boss n'est pas contouré). Tout le bestiaire partage ainsi le même rendu « illustration sombre », en accord avec l'éclairage de la v40.
+- Important : ce ne sont PAS de nouveaux dessins. Les formes, les silhouettes et les couleurs des ennemis et des boss sont les mêmes qu'avant ; seul leur rendu change. Le redessin des silhouettes (phases 3 et 4 de ART_GUIDE.md) reste à faire, de même que le héros, qui est dessiné en direct et n'a pas reçu cette passe.
+- Contrôle : les 63 sprites (21 boss + 42 ennemis) se génèrent sans erreur, les 21 donjons se lancent sans erreur JavaScript, captures avant / après vérifiées (un défaut de halo noir autour des boss a été trouvé et corrigé pendant le contrôle). Pas essayé sur un vrai téléphone.
+
+## v40 — Refonte graphique, phase 1 : guide artistique, moteur de rendu, habillage de l'interface
+- Nouveau fichier ART_GUIDE.md : direction artistique (dark fantasy), palette, matériaux, éclairage, personnages, armes, interface, et tableau des 7 phases de la refonte avec leur état.
+- Nouveau fichier render.js (moteur de rendu), branché à la place de l'ancien étalonnage : occlusion ambiante dans les coins et au pied des murs, rayons de lumière volumétriques (un faisceau vacillant par torche, un depuis la porte, rouge fermée / or ouverte), brouillard au sol sur deux couches teinté par la palette de chaque donjon, courbe de contraste en S, ombres et lumières teintées par donjon. Tout est dessiné par code et mis en cache : pas d'image externe, donc pas de licence.
+- Interface : habillage « fer noir et or terni » pour l'en-tête de la timeline, les boutons, les fenêtres (coins ornés), les nœuds de donjon, les barres de vie / endurance / boss, les médaillons de combat, le joystick et le bouton menu. Les noms, les emplacements et le fonctionnement des boutons ne changent pas.
+- Ce qui n'est PAS encore refait : les sprites du héros, des ennemis et des boss, les armes et objets, les décors eux-mêmes (leurs dessins), les icônes, les animations. Ce sont les phases 2 à 7 du tableau de ART_GUIDE.md. Cette version est une première étape, pas la refonte complète demandée.
+- Contrôle : captures de la timeline et de plusieurs donjons avant / après, aucune erreur JavaScript. Pas essayé sur un vrai téléphone : le coût du contraste en S (une copie de l'image par image) est à valider sur ton appareil ; si ça rame, dis-le et je le retire ou je le réduis.
+
+## v39 — Nouvelle fin alternative (cinématique de 30 secondes)
+- La fin alternative (après avoir terminé la Timeline +) est entièrement refaite : nouvelle histoire, nouvelle cinématique 3D de 30 secondes, nouveaux textes.
+- Histoire : le Premier et le Dernier ne tombe pas, il se dissout, apaisé. Quelqu'un doit tenir le Fil et tu prends sa place : tu deviens le Gardien du Fil. Les 20 Veilleurs deviennent des étoiles, chacune à la couleur de son donjon.
+- Cinématique, en 4 temps : (0-8 s) les 20 étoiles montent une à une autour du héros, la caméra tourne en bas ; (8-17 s) elles tendent chacune un fil de lumière vers le héros, avec la colonne de lumière du Premier derrière lui ; (14-24 s) le Premier se dissout dans un flash, un banc et un livre apparaissent, la caméra recule ; (24-30 s) les étoiles forment une constellation dans le ciel, une 21e étoile blanche (le héros) s'élève au centre, la caméra monte, titre « FIN ALTERNATIVE · Le Gardien du Fil » puis fondu au noir. Six phrases racontent l'ensemble ; sons de battement de cœur, montée, vent, impact et notes claires aux bons moments.
+- Textes de fin du jeu (fenêtres après la cinématique) et fenêtre de choix refaits : « Tu es devenu le Gardien du Fil ». Le succès « Au-delà du Fil » s'appelle maintenant « Le Gardien du Fil ».
+- La fin normale et la cinématique de recommencement de la Timeline + ne changent pas. Toucher l'écran passe toujours la cinématique.
+- Contrôle : 30,0 s exactement, 8 images vérifiées (lumière, étoiles, fils, constellation, titre), passage au texte final puis au choix, aucune erreur JavaScript. Pas essayé sur un vrai téléphone.
+
+## v38 — On peut annuler le code secret et revenir à l'état normal
+- Avant d'appliquer le code « jojo », le jeu garde une copie de ta sauvegarde telle qu'elle était (donjons, argent, succès, équipement, timeline). Si tu utilises le code plusieurs fois, la copie reste celle d'avant la toute première utilisation.
+- Nouveau bouton « ↶ Annuler le code secret » : dans le menu (timeline et pause), et dans la fenêtre de choix de fin. Après confirmation, tout revient exactement à l'état d'avant le code (donjons terminés, argent, succès, compteur de fins) et tu retombes sur la timeline. La copie est alors effacée et le bouton disparaît.
+- Limites : le bouton n'existe qu'après avoir utilisé le code. Si tu as joué ou recommencé la timeline après le code, l'annulation te ramène quand même à l'état d'avant le code et efface ce que tu as fait depuis. Les réglages (musique, effets) reviennent aussi à leur valeur d'avant.
+- Contrôle : code puis annulation (donjons, argent et succès identiques à l'avant), double utilisation du code, bouton qui disparaît après l'annulation. Pas essayé sur un vrai téléphone.
+
+## v37 — Le code « jojo » donne aussi 9 999 999 999 pièces
+- En plus de lancer la fin du jeu, le code secret « jojo » ajoute 9 999 999 999 ● à ton argent (ajouté à ce que tu as déjà). Les pièces sont conservées quand tu recommences la timeline, comme l'argent normal, et servent à tout acheter à la boutique et au marché.
+- Contrôle : l'argent passe bien de N à N + 9 999 999 999 et s'affiche dans l'en-tête de la timeline. Pas essayé sur un vrai téléphone.
+
+## v36 — Code secret « jojo » pour aller à la fin du jeu
+- Nouveau bouton « Code secret » dans le menu (☰ / Réglages de la timeline et menu de pause en jeu). Il demande un code : avec « jojo » (majuscules ou minuscules), les 20 donjons sont marqués terminés et la fin du jeu se lance tout de suite (cinématique de fin, textes, puis le choix Timeline normale / Timeline +). Fin alternative si tu es en Timeline +. Tout autre code affiche « Code incorrect. ».
+- Attention : ça compte comme une vraie fin (succès « La Fin du Temps », compteur de fins, boutique de l'objet final débloquée) et marque les donjons comme terminés dans la sauvegarde. Pour repartir de zéro, utilise « Recommencer la timeline ». Pas de butin ni d'argent de donjon donnés.
+- Contrôle : mauvais code, bon code en timeline et en jeu, fin puis choix. Pas essayé sur un vrai téléphone.
+
+## v35 — Timeline + (10 fois plus dure, ordre des donjons aléatoire, fin alternative)
+- Fin du jeu : après la cinématique de fin et le texte final, une fenêtre propose 3 choix : « Timeline normale » (tout recommence comme avant, cinématique de recommencement inchangée), « Timeline + » ou « Rester sur la timeline terminée ». Chaque choix avec une confirmation ; l'ancienne sauvegarde est gardée en copie. Une fois le jeu terminé une fois, le menu (☰ / Réglages) garde aussi un bouton « ↺ Timeline + » à côté de « Recommencer la timeline ».
+- Timeline + : difficulté ×10 = points de vie des ennemis et des boss ×2,5 et dégâts subis par le héros ×4 (2,5 × 4 = 10). Mesuré : un ennemi du donjon 3 passe de 90 à 225 PV, un coup de 10 dégâts en fait 40. Les deux réglages sont au début de game.js : TP_HP et TP_DMG. Je n'ai pas fait ×10 sur les points de vie seuls : avec la règle de la v34 (boss qui encaissent 5 fois moins), le boss final aurait demandé près de 10 000 coups d'épée.
+- Ordre aléatoire : les 20 donjons sont mélangés par paires, tirage différent à chaque début de Timeline + ; le boss final reste le dernier. La frise, le Journal du Fil et les « ères » suivent le nouvel ordre ; les deux premiers donjons tirés sont disponibles au départ. La force des ennemis, le butin et la musique restent liés au donjon lui-même, pas à sa position : un donjon tardif peut donc tomber en premier.
+- Fin alternative : terminer la Timeline + déclenche une autre cinématique de fin (caméra qui plonge, teintes rose et violet, 4 phrases nouvelles, titre « FIN ALTERNATIVE »), un autre texte de fin et le succès « Au-delà du Fil » (or). Après elle, le même choix de recommencer est proposé.
+- Cinématique de départ de la Timeline + : différente de celle du recommencement normal (caméra qui s'éloigne en spirale, couleurs rouges, nouveaux textes, titre « LA TIMELINE + COMMENCE »), avec un grondement en plus.
+- En Timeline +, le titre de la frise est rouge avec un « + » et la barre de progression devient rouge. L'argent, les succès et les réglages sont conservés d'une timeline à l'autre, comme avant.
+- Anciennes sauvegardes : lisibles sans changement (la Timeline + est désactivée par défaut).
+- Contrôle (navigateur sans interface) : mélange valide (20 donjons, aucun doublon), déblocage par paires dans l'ordre tiré, frise et journal, PV et dégâts ×, deux fins (normale et alternative), choix de fin, bouton du menu, ancienne sauvegarde, aucune erreur JavaScript. Pas joué à la main, ni essayé sur un vrai téléphone : l'équilibrage ×10 est à valider en jouant.
+
+## v34 — Les boss encaissent 5 fois moins, la boule fait le quart de l'épée
+- Boss : tous les dégâts du héros contre un boss sont divisés par 5 (épée, boule, critiques, armes de la boutique, potion de vigueur). Les ennemis normaux ne changent pas, et les dégâts que les ennemis et les boss infligent au héros non plus. Les chiffres qui s'affichent au-dessus du boss sont les dégâts réellement infligés.
+- Boule : elle fait maintenant le quart (25 %) des dégâts de l'épée (avant : environ 80 %). Le calcul tient compte du type d'arme équipée, des critiques et de la potion de vigueur, comme l'épée. Contre un boss, la boule fait donc en plus 5 fois moins (soit 5 % d'un coup d'épée).
+- Mesures (niveau et arme de départ) : coups d'épée pour tuer le boss du donjon 1 : 8 → 39 ; du donjon 11 : 19 → 94 ; du donjon 21 (boss final, qui a 8 fois plus de vie) : 192 → 963. Rapport boule / épée mesuré : 0,25 avec l'épée de départ, un Katana, une Rapière et un Marteau de guerre ; rapport épée sur boss / épée sur ennemi : 0,20.
+- Les récompenses (pièces, XP, coffres) ne changent pas : les combats de boss durent plus longtemps sans rapporter plus. Dis-moi si tu veux augmenter les gains des boss pour compenser.
+- Contrôle : les 21 donjons se jouent toujours en entier sans erreur (la mort du boss se déclenche bien), succès, cinématiques et armes inchangés. Pas jouée à la main : la durée des combats de boss, surtout celui du dernier donjon (environ 960 coups d'épée avec l'arme de départ), est à valider en jouant. Pour changer la difficulté, les deux réglages sont au début de game.js : BOSS_TAKE (0,2 = ÷5) et ORB_RATIO (0,25).
+
+## v33 — Confirmation d'achat, boutons de combat plus grands, réductions de 75 % à moins de 90 %
+- Confirmation d'achat : avant d'acheter une arme, une armure ou une relique (à la boutique de la timeline comme à la place du marché), une fenêtre « Confirmer l'achat » montre l'objet, son prix et l'argent qui restera ; deux gros boutons, « Annuler » (retour à la liste, rien n'est dépensé) et « Acheter pour N ● ». Pour l'objet gratuit du marché, le bouton dit « Prendre gratuitement ». Les potions, peu chères et rachetables, s'achètent sans confirmation. Je l'ai appliquée à toutes les pièces d'équipement, pas seulement aux armes (une armure à 15 000 pièces mérite aussi d'être confirmée) : à dire si tu veux la limiter aux armes.
+- Boutons de combat plus grands et plus espacés : Frappe 88 px (avant 72), Esquive, Boule et E 66 px (avant 54). L'écart entre les boutons passe d'environ 5 px à 22-33 px, avec la même disposition (Frappe en bas à droite, Esquive au-dessus, Boule à gauche, E en diagonale). Vérifié en 844 x 390, 667 x 375 et 568 x 320 : tout reste dans l'écran, sans chevauchement (sur le plus petit écran, les boutons sont réduits à 88 % : Frappe 77 px, les autres 58 px, écarts de 19 à 29 px). Le bouton Soin est resté à gauche du groupe.
+- Réductions du marché : de 75 % de réduction au minimum (avant : 50 %) jusqu'à moins de 90 % (jamais de 90 à 99 %). Vérifié sur 600 timelines (37 200 places payantes) : réduction minimale 75,0 %, maximale 89,5 %, tous les prix sont des multiples de 10 et jamais à 0 sauf l'objet gratuit (toujours exactement 1 par timeline). Le pourcentage affiché est calculé sur le prix réel. Exemples : Katana des Bambous 3 000 → 560 (−81 %), Hallebarde des Tempêtes Mauves 14 700 → 3 380 (−77 %), Trident du Roi Marin 6 800 → 820 (−88 %).
+- Contrôle : achat avec annulation puis confirmation en boutique et au marché (l'argent ne bouge qu'à la confirmation), potions sans confirmation, objet gratuit, 21 donjons complets, cinématiques, armes, menu burger et commandes tactiles. Pas essayé sur un vrai téléphone.
+
+## v32 — Réductions du marché jusqu'à 90 %
+- Les réductions du marché vont maintenant de 50 % à 90 % (avant : 50 à 75 %), différente pour chaque objet, tirée au hasard. L'objet gratuit (un par timeline) ne change pas.
+- Vérifié sur 500 timelines (31 000 places payantes) : réduction minimale 50 %, maximale 90 % (90,2 % au maximum à cause de l'arrondi des prix à la dizaine inférieure), répartition à peu près égale entre 50 et 90 %, toujours exactement 1 objet gratuit et tous les autres payants. Exemples : Katana des Bambous 3 000 → 810 (−73 %), Hallebarde des Tempêtes Mauves 14 700 → 2 350 (−84 %), Trident du Roi Marin 6 800 → 3 120 (−54 %).
+- Les 21 donjons passent toujours en entier sans erreur. Note : avec jusqu'à 90 % de réduction, une arme du marché peut coûter très peu par rapport à son prix en boutique (l'arme mythique à 19 000 peut descendre vers 1 900), ce qui rend l'économie plus généreuse ; à régler en jouant si c'est trop.
+
+## v31 — Un objet gratuit par timeline dans les marchés
+- Dans toute la timeline, sur les 63 places des 21 marchés, UN SEUL objet est gratuit (0 pièce, bouton « GRATUIT », ligne « ★ OFFERT » en doré). Il n'y en a jamais un deuxième, et une fois pris il ne revient pas : une seule fois par timeline.
+- 100 % aléatoire : l'emplacement est tiré au hasard avec la graine de la timeline, sans tenir compte de la rareté, du type ni du donjon. Il change à chaque « Recommencer la timeline ». Vérifié sur 3 000 graines : toujours exactement 1 objet gratuit, les 21 donjons et les 63 places sortent chacun environ 141 à 145 fois (répartition égale), tous les types d'armes et toutes les raretés sortent.
+- Dans la salle, l'objet gratuit brille d'une lueur dorée sur l'étal tant qu'il n'est pas pris. Le marché ne dit pas à l'avance dans quel donjon il se trouve.
+- Les 62 autres objets gardent leur réduction de 50 à 75 %.
+- Règle de l'objet le plus cher conservée : si le tirage tombe sur la Lame du Premier et du Dernier, elle reste verrouillée (« Terminer le jeu ») jusqu'à la fin du jeu, puis elle peut être prise gratuitement en revenant dans ce marché. Vérifié.
+- Contrôle : achat à 0 pièce, l'objet arrive dans l'inventaire, il passe à « Vendu » et le bouton disparaît ; 21 donjons complets, cinématiques et armes toujours sans erreur. Pas essayé sur un vrai téléphone.
+
+## v30 — Réductions d'au moins 50 %, menu burger, bouton Réglages réparé
+- Place du marché : les réductions sont maintenant d'au moins 50 % (de 50 à 75 % de réduction, différente pour chaque objet), au lieu de 25 à 50 %. Les prix sont toujours arrondis vers le bas. Vérifié sur 30 timelines différentes, 63 places chacune : la plus petite réduction mesurée est de 50 %, la plus grande de 75 %. Exemple : Katana des Bambous 3 000 → 1 080 (−64 %), Hallebarde des Tempêtes Mauves 14 700 → 4 110 (−72 %).
+- Menu burger (téléphone et tablette) : dans la timeline, les 6 boutons de l'en-tête (Plein écran, Inventaire, Journal, Succès, Boutique, Réglages) sont rangés dans un bouton ☰ en haut à droite. Il ouvre une grille de gros boutons (46 px de haut), tous visibles à l'écran même sur un petit iPhone en paysage (testé en 667 x 375). Le menu se ferme quand on choisit une entrée ou qu'on touche ailleurs. Sur PC, les boutons restent alignés dans l'en-tête, sans burger.
+- En jeu : le bouton pause « II » devient ☰, plus grand (52 x 44 px) ; il ouvre le menu (Musique, Effets, Inventaire, Succès, Plein écran, Recommencer, Quitter le donjon), renommé « Menu ». Les boutons de combat ne changent pas (ils restent à portée de pouce).
+- Bug corrigé (introduit en v28) : dans la timeline, le bouton « Réglages » ne faisait plus rien, parce que « Boutique » et lui avaient le même identifiant interne. Les deux fonctionnent.
+- Contrôle : chaque entrée du menu burger testée au doigt (tap) et ouvre la bonne fenêtre, tout est dans l'écran à 667 x 375 ; menu pause en jeu ; mode PC ; 21 donjons complets ; cinématiques ; succès ; boutique et armes. Pas essayé sur un vrai téléphone.
+
 ## v29 — 63 armes exclusives à la boutique, plus fortes que celles des coffres
 - Les armes de la boutique ne sont plus des Épées, Dagues, Haches et Lances comme dans les coffres : 63 armes nouvelles, 9 types qui n'existent nulle part ailleurs, 7 armes par type. Katana (rapide), Rapière (très rapide, longue portée), Cimeterre, Glaive, Masse d'armes, Marteau de guerre (lent, très puissant), Faux (grande portée), Hallebarde (portée maximale) et Trident. Chaque type a son délai, sa portée et sa puissance propres.
-- Chaque arme a son nom (par exemple Katana des Bambous, Rapière du Marquis d'Or, Faux de l'Éclipse, Trident du Grand Déluge, Hallebarde de l'Aube Éternelle) et sa couleur : acier, jade, givre, or, rubis, améthyste, soleil. Les deux dernières couleurs brillent. Les armes les plus hautes ajoutent le critique et la vitesse.
+- Chaque arme a son nom (par exemple Katana des Bambous, Rapière du Marquis d'Or, Faux de l'Éclipse, Trident du Grand Déluge, Hallebarde de l'Aube Éternelle) et sa couleur : acier, jade, givre, or, rubis, améthyste, soleil. Les deux dernières couleurs brillent. Les armes les plus hautes ajoutent du critique et de la vitesse.
 - Chaque type a son propre dessin, dans la main du héros et sur l'icône (aucun n'est une épée recolorée).
 - Plus fortes que tout ce qui tombe des coffres : la meilleure arme de coffre possible fait 68 dégâts (79 dégâts par seconde en comptant son type). Les 63 armes de la boutique font de 71 à 173 dégâts (de 85 à 173 par seconde) : la plus faible bat déjà la meilleure arme de coffre, dans les deux mesures. Vérifié par calcul sur les 63 armes et sur 25 000 tirages de coffres.
 - Les coffres ne changent pas : leur table de butin est intacte, vérifié sur 25 000 tirages (seuls Épée, Dague, Hache et Lance sortent, jamais une arme de la boutique).
@@ -19,6 +354,31 @@
 - Les pièces (●) se gagnent : ennemi vaincu (3 + 1,5 par numéro de donjon), énigme résolue (40 + 12 par numéro de donjon), coffre ouvert (30 + 10 par numéro de donjon), boss vaincu (100 + 40 par numéro de donjon, à chaque victoire) et succès (50 en bronze, 150 en argent, 400 en or). Le total s'affiche en haut à gauche en jeu et dans l'en-tête de la timeline.
 - Mesure faite en simulation d'une partie complète (21 donjons, tous les ennemis, 42 énigmes, 63 coffres, 21 boss, sans aucun achat) : environ 33 000 pièces, dont 17 succès seulement. Ce chiffre n'a pas été vérifié en jouant à la main.
 - « Recommencer la timeline » garde l'argent et les succès ; le reste repart de zéro.
+
+**Boutique (timeline uniquement)**
+- Bouton « Boutique » dans l'en-tête de la timeline. Elle n'est pas accessible dans les donjons (ni par le menu pause, ni par l'inventaire).
+- 63 objets en vente, classés en 4 onglets : 24 armes (Épée, Dague, Hache, Lance x 6 raretés), 24 armures (Cotte, Plastron, Manteau, Harnais x 6 raretés), 12 reliques (Anneau, Amulette, Talisman, Pendentif x 3 raretés) et 3 potions (soin, 5 soins, élixir de vigueur).
+- Prix exorbitants : de 150 pièces (Commun) à environ 16 000 pièces (Mythique), 150 pour une potion de soin. Les puissances sont celles des coffres de la même rareté.
+- L'objet le plus cher, la Lame du Premier et du Dernier (+91 dégâts, 30 000 pièces), ne peut s'acheter qu'après avoir terminé le jeu (le bouton indique « Terminer le jeu » tant que ce n'est pas fait).
+- Un objet déjà possédé est marqué « Possédé » ; si on le jette, on peut le racheter.
+
+**La place du marché**
+- Une nouvelle salle (la 5e) s'ajoute avant le boss de chacun des 21 donjons. Le boss est maintenant en 6e salle (« Salle x/6 » en haut à gauche ; la salle du marché s'affiche « La place du marché »). Porte toujours ouverte, pas d'ennemis, un étal avec ses 3 objets exposés et un marchand.
+- On s'approche de l'étal et on touche E : une fenêtre propose 3 objets de la boutique à 50-75 % du prix (un pourcentage différent par objet, prix d'origine barré). Un seul exemplaire de chaque objet.
+- 21 marchés x 3 places = 63 : tout le catalogue de la boutique est réparti dans les marchés, aucun objet n'apparaît deux fois, et la répartition est mélangée avec une graine propre à la timeline : après « Recommencer la timeline », l'ordre est différent (par exemple, l'objet le plus cher se retrouve dans un autre donjon à chaque graine : vérifié sur 6 graines).
+- Anciennes sauvegardes : une progression qui était dans l'ancienne salle de boss reprend à la place du marché, juste avant le boss. Les coffres de boss déjà ouverts restent ouverts.
+- Le succès « Trésor complet » demandait 42 coffres alors qu'il y en a 63 (3 par donjon) : il est corrigé (63).
+
+**Bugs corrigés**
+1. Inventaire (message rouge « Cannot read properties of undefined (reading 'cat') » qui restait affiché) : cause = un attribut non protégé sur les emplacements vides du haut de l'inventaire ; cliquer sur un emplacement vide (par exemple la 2e relique quand une seule est équipée) faisait planter l'inventaire. Corrigé, avec des protections si un objet est introuvable. Le bandeau rouge ne bloque plus les touches et disparaît tout seul après 5 secondes.
+2. Zoom de l'écran en tapant vite sur Frappe (iPhone) : cause = le zoom par double appui d'iOS, qui ignore l'interdiction de zoomer de la page. Corrigé : les doubles appuis rapides sur les commandes sont annulés, le pincement et les gestes de zoom sont bloqués, la page est verrouillée à l'échelle 1, et si un zoom arrive quand même, il est remis à 1 automatiquement.
+3. Musique inaudible (iPhone) : cause probable = iOS ne débloque le son qu'au relâchement du doigt (touchend / clic) et jamais à l'appui seul (pointerdown), seul événement utilisé jusqu'ici ; en plus l'état « interrupted » d'iOS n'était pas géré et la v25.1 coupait le son quand la fenêtre perdait le focus. Corrigé : déblocage du son à chaque relâchement ou clic, déclaration de la session audio en lecture (contourne le mode silencieux sur iOS récent), reprise de tous les états non actifs, et la coupure sur perte de focus est retirée (la coupure en changeant d'appli ou d'onglet reste).
+
+**Contrôles**
+- Les 21 donjons se jouent en entier avec la nouvelle salle (ennemis, énigmes, coffres, marché, boss, coffre du boss), 63 coffres et 42 énigmes comptés, aucune erreur ; cinématiques de boss toujours toutes différentes ; ancienne sauvegarde chargée ; recommencer la timeline donne une nouvelle graine.
+- Le bug d'inventaire a été reproduit sur l'ancienne version (même message d'erreur que sur ta capture) puis vérifié corrigé.
+- Zoom et son : vérifiés par simulation dans un navigateur de bureau (événements annulés, déblocage au touchend). Je n'ai pas d'iPhone : ces deux corrections sont à confirmer sur ton téléphone.
+
 ## v27 — Les succès
 - 34 succès, rangés en 7 catégories : Progression (6), Combat (7), Boss (5), Exploration (4), Énigmes (4), Héros (5) et Équipement (3). Trois niveaux de médaille (bronze, argent, or).
 - Exemples : Premier pas (terminer un donjon), Voyageur du temps (5 donjons), Maître du Fil (les 20 donjons), La Fin du Temps (boss final), Légion à toi seul (1000 ennemis), Plus personne debout (les 21 boss), Intouchable (vaincre un boss sans avoir été touché dans sa salle), Trésor complet (les 42 coffres), Maître des énigmes (les 42 énigmes), Légende (niveau 20), Bien équipé (utiliser « Équiper le meilleur »), Éclat suprême (porter un objet de la plus haute rareté).
