@@ -1,6 +1,12 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v70. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v71. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+
+## 0. Exploration (v71) — ce qui reste ouvert
+- Les événements aléatoires sont limités à un par donjon ; aucun event ne se déclenche dans la salle du boss.
+- La faille temporelle n'existe que dans certains donjons (choisis par hash) ; les autres n'en ont pas.
+- Le Veilleur n'apparaît qu'à partir du 4e donjon et une seule fois par sauvegarde ; après son choix, la salle de repos n'a plus de PNJ.
+- Pas de vrai téléphone testé pour cette version : contrôles tactiles et lisibilité des nouveaux panneaux vérifiés seulement au clavier/souris et en capture.
 
 ## 1. Demandé mais pas réalisé
 - **Bestiaire** : fiche de chaque monstre et boss rencontré, nombre de victoires.
