@@ -461,7 +461,7 @@ Object.assign(A,{tens:.15,fd:0,an2:[],ai:0,
 const IM={},CA={};['player','enemy_c','enemy_s'].concat(Array.from({length:21},(_,i)=>'boss_'+i),Array.from({length:21},(_,i)=>'bg_'+i)).forEach(k=>{const i=new Image();i.onload=()=>IM[k]=i;i.src='assets/'+k+'.png'});
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 /* v75 : monstres, boss et décors sont peints au double de leur résolution d'origine (dessin 1080p) */
-const AR=2;
+const AR=2,BR=3;/* v76 : les boss passent en 3× (720 px) car les cinématiques les montrent en gros plan */
 const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
 function mx(h,t){const n=parseInt(h.slice(1),16),f=t>0?255:0,a=Math.abs(t);return'#'+[n>>16,n>>8&255,n&255].map(v=>('0'+Math.round(v+(f-v)*a).toString(16)).slice(-2)).join('')}
 function ra(h,a){const n=parseInt(h.slice(1),16);return'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')'}
@@ -482,7 +482,7 @@ const BA=['tree','kraken','golem','robe','beast','tree','robe','wing','golem','v
 function th(x,P,w0,w1,col){x.strokeStyle=col;x.lineCap='round';let q=P[0];for(let k=1;k<=14;k++){const t=k/14,u=1-t,p=[0,1].map(j=>u*u*u*P[0][j]+3*u*u*t*P[1][j]+3*u*t*t*P[2][j]+t*t*t*P[3][j]);x.lineWidth=w0+(w1-w0)*t;x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(p[0],p[1]);x.stroke();q=p}}
 function spike(x,px,py,a,l,w,fill){x.fillStyle=fill||'#e9e0c8';x.strokeStyle='#0a0610';x.lineWidth=1.5;const c=Math.cos(a),s=Math.sin(a);x.beginPath();x.moveTo(px-s*w,py+c*w);x.quadraticCurveTo(px+c*l*.6-s*w*.2,py+s*l*.6+c*w*.2,px+c*l,py+s*l);x.quadraticCurveTo(px+c*l*.5+s*w*.3,py+s*l*.5-c*w*.3,px+s*w,py-c*w);x.closePath();x.fill();x.stroke()}
 function gShadow(){const c=mkc(64,24),x=c.getContext('2d');x.translate(32,12);x.scale(1,.38);const g=x.createRadialGradient(0,0,0,0,0,32);g.addColorStop(0,'rgba(0,0,0,.7)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-32,-32,64,64);return c}
-function gBoss(i){const c=mkc(240*AR,240*AR),x=c.getContext('2d'),rd=rng(i*131+7),col=i==20?'#7a4fd0':DUN[i][2],lt=mx(col,.5),md=mx(col,.1),dk=mx(col,-.55),ty=BA[i],ec=['#ffd24a','#ff5a3a','#7af','#f6f'][i%4],ol='#0a0610';x.scale(AR,AR);
+function gBoss(i){const c=mkc(240*BR,240*BR),x=c.getContext('2d'),rd=rng(i*131+7),col=i==20?'#7a4fd0':DUN[i][2],lt=mx(col,.5),md=mx(col,.1),dk=mx(col,-.55),ty=BA[i],ec=['#ffd24a','#ff5a3a','#7af','#f6f'][i%4],ol='#0a0610';x.scale(BR,BR);
  let g=x.createRadialGradient(120,120,20,120,120,118);g.addColorStop(0,ra(lt,.4));g.addColorStop(1,ra(lt,0));x.fillStyle=g;x.fillRect(0,0,240,240);
  if(rdBossBody(i,x,{col,lt,md,dk,ec,rd,ol}))return c;
  const body=(cx,cy,r,n,j,cc)=>{const a=cc||[lt,md,dk];g=x.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r*1.1);g.addColorStop(0,a[0]);g.addColorStop(.55,a[1]);g.addColorStop(1,a[2]);x.fillStyle=g;blob(x,cx,cy,r,n,j,rd);x.fill();x.strokeStyle=ol;x.lineWidth=3;x.stroke()},ey=(cx,cy,w,h)=>eye(x,cx,cy,w,h,ec);
@@ -2281,10 +2281,14 @@ function exKill(e){
 
 /* ---------- salle secrète ---------- */
 function exSecret(){const o=G.room;if(!o.port)return;
- G.retR=G.r;G.retD=G.d;G.secBoss=1;G.secT=0;G.secDone=0;
+ G.retR=G.r;G.retD=G.d;G.retRoom=G.room;G.secBoss=1;G.secT=0;G.secDone=0;
  startRoom(7);A.fx('bwind');G.fl=.3;
  exBan(S.ex.uniq.echo?'CHAMBRE D\'ÉCHO':'CHAMBRE OUBLIÉE','Le temps y respire à contretemps.');}
-function exLeave(){const r=G.retR==null?0:G.retR;G.secBoss=0;G.secDone=0;G.secT=0;startRoom(r);A.fx('door')}
+/* v76 : on revient dans la salle *telle qu'on l'a laissée* (mobs déjà tués compris),
+   au lieu de la reconstruire et de devoir la refaire. */
+function exLeave(){const r=G.retR==null?0:G.retR;G.secBoss=0;G.secDone=0;G.secT=0;
+ const keep=(G.retRoom&&G.retR===r&&(G.retD==null||G.retD===G.d))?G.retRoom:null;G.retRoom=null;
+ startRoom(r,keep);A.fx('door')}
 
 function exSecBuild(o,d){
  const b=build(d,5).bs;b.m=b.hp=Math.round(b.hp*1.9);b.N=2;b.col=mx('#d6b06a',.55);b.x=200;b.y=150;b.cd=1.4;
@@ -2309,7 +2313,7 @@ function exSecWin(){
 function exRestBuild(o,d){
  o.e.length=0;o.bs=null;o.rest={fire:{x:200,y:190},anvil:{x:320,y:330},npc:(!S.ex.uniq.veilleur&&d>=3)?{x:100,y:330,veilleur:1}:{x:100,y:330,veilleur:0},gate:{x:200,y:118}};
 }
-function exRest(){G.retR=G.r;G.retD=G.d;S.ex.camp[G.d]=1;Save.write(S);startRoom(6);A.music(-1);A.fx('door');exBan('FEU DE CAMP','Un refuge hors du temps.',)}
+function exRest(){G.retR=G.r;G.retD=G.d;G.retRoom=G.room;S.ex.camp[G.d]=1;Save.write(S);startRoom(6);A.music(-1);A.fx('door');exBan('FEU DE CAMP','Un refuge hors du temps.',)}
 function exRestNear(){const o=G.room,p=G.p;if(!o.rest)return'';
  if(Math.hypot(p.x-o.rest.fire.x,p.y-o.rest.fire.y)<66)return'Se reposer';
  if(Math.hypot(p.x-o.rest.anvil.x,p.y-o.rest.anvil.y)<62)return'Forger l\'équipement';
@@ -2623,7 +2627,7 @@ function build(i,r){const o={e:[],b:[],pb:[],bs:null,ch:null,key:false,pz:null,p
  return o}
 function potSnap(){return S.inv.filter(x=>x.cat=='c').map(x=>JSON.parse(JSON.stringify(x)))}
 function potRestore(c){S.inv=S.inv.filter(x=>x.cat!='c').concat(c.map(x=>JSON.parse(JSON.stringify(x))));Save.write(S)}
-function startRoom(r){if(r==5){if(G.bsnap)potRestore(G.bsnap);else{G.bsnap=potSnap();S.bp=S.bp||{};S.bp[G.d]=G.bsnap;Save.write(S)}}G.r=r;if(r>0&&r<6){S.cp=S.cp||{};if((S.cp[G.d]||0)<r){S.cp[G.d]=r;Save.write(S)}}if(G.hr!==r){G.hr=r;G.rt=0;G.unl=0;G.tipT=R(30,45);G.ti=0;G.tip=null}G.bossDead=0;G.hs=0;G.fx=null;G.ep=null;G.ex=null;G.exBan=null;G.exLock=false;G.rew=null;G.secT=0;if(r<6){G.secBoss=0;G.secDone=0;G.secName=null}G.room=build(G.d,r);A.music(G.d,r==5);const p=G.p;p.x=200;p.y=570;p.hp=maxHp();p.en=100;p.inv=1;p.dash=0;p.cd=0;p.dc=0;p.at=0;p.scd=0;p.skl=null;G.cast=null;G.stop=0;G.skf=[];G.skc=null;G.slow=0;G.zm=0;G.hv=0;p.pa=null;p.h.st='idle';p.h.t=0;p.h.bl=1;p.h.cur=fl({});G.dead=0;
+function startRoom(r,keep){if(r==5){if(G.bsnap)potRestore(G.bsnap);else{G.bsnap=potSnap();S.bp=S.bp||{};S.bp[G.d]=G.bsnap;Save.write(S)}}G.r=r;if(r>0&&r<6){S.cp=S.cp||{};if((S.cp[G.d]||0)<r){S.cp[G.d]=r;Save.write(S)}}if(G.hr!==r){G.hr=r;G.rt=0;G.unl=0;G.tipT=R(30,45);G.ti=0;G.tip=null}G.bossDead=0;G.hs=0;G.fx=null;G.ep=null;G.ex=null;G.exBan=null;G.exLock=false;G.rew=null;G.secT=0;if(r<6){G.secBoss=0;G.secDone=0;G.secName=null}G.room=keep||build(G.d,r);A.music(G.d,r==5);const p=G.p;p.x=200;p.y=570;p.hp=maxHp();p.en=100;p.inv=1;p.dash=0;p.cd=0;p.dc=0;p.at=0;p.scd=0;p.skl=null;G.cast=null;G.stop=0;G.skf=[];G.skc=null;G.slow=0;G.zm=0;G.hv=0;p.pa=null;p.h.st='idle';p.h.t=0;p.h.bl=1;p.h.cur=fl({});G.dead=0;
  if(r==5&&!G.sb){G.sb=1;G.paused=true;G.cin=mkCin('boss',G.d)}}
 function enter(i,kn){document.getElementById('app').classList.add('playing');rdLoad(i);const id=++lid;G={an:null,d:i,r:0,p:{x:200,y:570,fx:0,fy:-1,ax:0,ay:-1,hp:1,h:mkHero(),pa:null},t:0,dead:0,win:0,paused:false,pt:[],fx:null,mo:dkMotes(i),ban:null,hs:0,sh:0,fl:0,ts:0,dn:[],rt:0,tipT:R(30,45),ti:0,unl:0,tip:null,bossDead:0,hr:-1,ds:[]};if(!kn){S.cur=i;Save.write(S)}const rs=!kn&&S.cp&&S.cp[i]>0&&S.cp[i]<6?S.cp[i]:0;if(rs==5&&S.bp&&S.bp[i]){G.bsnap=S.bp[i];potRestore(G.bsnap)}startRoom(rs);last=performance.now();
  if(rs>0){if(!G.cin)G.paused=false}else{G.paused=true;G.cin=mkCin(kn||'in',i)}
@@ -3656,7 +3660,10 @@ function drawCin(){const c=G.cin,t=c.t,T=c.T,d=c.d,k=c.k,E=c.E,ty=BA[d],cm=camFo
  X.globalAlpha=.55;X.fillStyle='#fff';X.font='11px serif';X.textAlign='right';if(k!='kill'&&k!='bkill'&&k!='fin')X.fillText('Toucher pour passer',sw-10,sh-6);X.globalAlpha=1;X.restore()}
 
 function boss3D(c,bd){const d=c.d,ty=BA[d],t=c.t,col=rgb(d==20?'#7a4fd0':DUN[d][2]),lt=mc(col,[255,255,255],.45),dk=mc(col,[0,0,0],.5),ec=[[255,210,74],[255,90,58],[120,170,255],[255,102,255]][d%4],rd=rng(d*91+3),bone=[230,222,200],gold=[217,180,90],sc=bd.sc*((ty=='robe'||ty=='void'||ty=='golem')?Math.max(.02,bd.a):1);
- TR={x:bd.x||0,y:bd.y,z:bd.z==null?-8:bd.z,ry:bd.ry==null?Math.sin(t*.4)*.25+(d%2?.2:-.2):bd.ry,s:sc*(d==20?1.25:1)};const eb=(x,y,z,r)=>sphere3(x,y,z,r,ec,1,6),sw=(k,a)=>Math.sin(t*1.6+k)*a;
+ TR={x:bd.x||0,y:bd.y,z:bd.z==null?-8:bd.z,ry:bd.ry==null?Math.sin(t*.4)*.25+(d%2?.2:-.2):bd.ry,s:sc*(d==20?1.25:1)};
+ /* v76 : dans les cinématiques, le boss est le *même dessin* que dans le jeu (sprite), plus un modèle 3D différent */
+ {const SZ=9.4*TR.s;S3.push({im:spr('boss_'+d),p:[TR.x,TR.y+4.1*TR.s,TR.z],w:SZ,h:SZ,a:bd.a==null?1:cp(bd.a,0,1)});TR=null;return}
+ const eb=(x,y,z,r)=>sphere3(x,y,z,r,ec,1,6),sw=(k,a)=>Math.sin(t*1.6+k)*a;
  if(ty=='tree'){limb3([0,0,0],[0,6,0],1.7,1.1,[84,58,32],7);for(let k=0;k<6;k++){const s=k<3?-1:1,j=k%3,w=sw(k,.4),e=[s*(2.2+j*1.2)+w,6+j*1.2+w,rd()*2-1];limb3([0,5+j*.3,0],e,.6,.2,[70,48,28],5);if(d==5){sphere3(e[0],e[1],e[2],.6,[255,106,168],1,6);limb3(e,[e[0]+s*.4,e[1]+.9,e[2]],.2,0,[200,230,150],4)}else sphere3(e[0],e[1]+.3,e[2],1.5,[44,126,62],0,6)}eb(-.6,4.4,1.3,.28);eb(.6,4.4,1.3,.28);for(let k=0;k<5;k++)limb3([0,.3,0],[Math.cos(k*1.3)*3,0,Math.sin(k*1.3)*3],.7,.1,[70,48,28],5)}
  else if(ty=='kraken'){sphere3(0,5.2,0,2.7,mc(col,[0,0,0],.15),0,8,1.35);eb(-1,5.6,2.2,.55);eb(1,5.6,2.2,.55);for(let k=0;k<8;k++){const a=k*.785;let p0=[Math.cos(a)*1.4,3.6,Math.sin(a)*1.4];for(let j=0;j<5;j++){const p1=[p0[0]+Math.cos(a)*.9+Math.sin(t*2+k+j)*.5,p0[1]-.7,p0[2]+Math.sin(a)*.9+Math.cos(t*2+k+j)*.5];limb3(p0,p1,.55-.08*j,.47-.08*j,dk,6);p0=p1}}}
  else if(ty=='golem'){const cr=d==2?[255,130,40]:d==13?[235,228,214]:[217,180,90];box3(0,2,0,3.6,4,2.4,col);box3(0,6.2,0,1.8,1.7,1.8,lt);for(const s of[-1,1]){limb3([s*2,5.2,0],[s*3.2+sw(s,.3),2.6,.6],.8,.7,dk,6);box3(s*3.3+sw(s,.3),1.2,.6,1.7,1.7,1.7,col);box3(s*1,0,0,1.3,2,1.3,dk)}box3(0,3,1.25,.25,3.2,.1,cr,.9);box3(-1,4,1.25,1.4,.2,.1,cr,.9);box3(.9,2.4,1.25,1.4,.2,.1,cr,.9);eb(-.4,6.3,.95,.2);eb(.4,6.3,.95,.2);if(d==8)for(let k=0;k<10;k++)box3(Math.cos(k*.628+t)*1,3.4+Math.sin(k*.628+t)*1,1.3,.4,.4,.3,gold,.5)}

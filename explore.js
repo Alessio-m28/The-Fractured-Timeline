@@ -190,10 +190,14 @@ function exKill(e){
 
 /* ---------- salle secrète ---------- */
 function exSecret(){const o=G.room;if(!o.port)return;
- G.retR=G.r;G.retD=G.d;G.secBoss=1;G.secT=0;G.secDone=0;
+ G.retR=G.r;G.retD=G.d;G.retRoom=G.room;G.secBoss=1;G.secT=0;G.secDone=0;
  startRoom(7);A.fx('bwind');G.fl=.3;
  exBan(S.ex.uniq.echo?'CHAMBRE D\'ÉCHO':'CHAMBRE OUBLIÉE','Le temps y respire à contretemps.');}
-function exLeave(){const r=G.retR==null?0:G.retR;G.secBoss=0;G.secDone=0;G.secT=0;startRoom(r);A.fx('door')}
+/* v76 : on revient dans la salle *telle qu'on l'a laissée* (mobs déjà tués compris),
+   au lieu de la reconstruire et de devoir la refaire. */
+function exLeave(){const r=G.retR==null?0:G.retR;G.secBoss=0;G.secDone=0;G.secT=0;
+ const keep=(G.retRoom&&G.retR===r&&(G.retD==null||G.retD===G.d))?G.retRoom:null;G.retRoom=null;
+ startRoom(r,keep);A.fx('door')}
 
 function exSecBuild(o,d){
  const b=build(d,5).bs;b.m=b.hp=Math.round(b.hp*1.9);b.N=2;b.col=mx('#d6b06a',.55);b.x=200;b.y=150;b.cd=1.4;
@@ -218,7 +222,7 @@ function exSecWin(){
 function exRestBuild(o,d){
  o.e.length=0;o.bs=null;o.rest={fire:{x:200,y:190},anvil:{x:320,y:330},npc:(!S.ex.uniq.veilleur&&d>=3)?{x:100,y:330,veilleur:1}:{x:100,y:330,veilleur:0},gate:{x:200,y:118}};
 }
-function exRest(){G.retR=G.r;G.retD=G.d;S.ex.camp[G.d]=1;Save.write(S);startRoom(6);A.music(-1);A.fx('door');exBan('FEU DE CAMP','Un refuge hors du temps.',)}
+function exRest(){G.retR=G.r;G.retD=G.d;G.retRoom=G.room;S.ex.camp[G.d]=1;Save.write(S);startRoom(6);A.music(-1);A.fx('door');exBan('FEU DE CAMP','Un refuge hors du temps.',)}
 function exRestNear(){const o=G.room,p=G.p;if(!o.rest)return'';
  if(Math.hypot(p.x-o.rest.fire.x,p.y-o.rest.fire.y)<66)return'Se reposer';
  if(Math.hypot(p.x-o.rest.anvil.x,p.y-o.rest.anvil.y)<62)return'Forger l\'équipement';

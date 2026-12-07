@@ -21,7 +21,9 @@
 - Le bloom reste la passe la plus coûteuse en haute résolution ; il n'est coupé qu'en mode allégé automatique.
 - **1080p (v75)** : le coût par image à 1728 × 1080 n'a été mesuré que sur la VM de test sans GPU (139 ms contre 20 ms en 640 × 400) ; sur un vrai appareil, le navigateur accélère le canvas et le repli automatique doit suffire, mais la fluidité reste à confirmer sur un téléphone et sur un vieux PC.
 - Le décor est peint en 1280 × 800 : sur un écran plus grand que 1280 de large il reste un léger agrandissement (les monstres et le boss, eux, sont à 256/480 px).
-- Les sprites ne sont pas régénérés quand la fenêtre change de taille : ils sont peints une fois pour toutes à 2×, pas à la résolution exacte de l'écran.
+- Les sprites ne sont pas régénérés quand la fenêtre change de taille : ils sont peints une fois pour toutes à 2× (monstres) et 3× (boss), pas à la résolution exacte de l'écran.
+- **Boss des cinématiques (v76)** : le sprite du jeu remplace le modèle 3D ; dans les très gros plans (transition de phase), le sprite 720 px est agrandi plusieurs fois et paraît donc un peu doux. C'est le prix d'un dessin unique ; un sprite de cinématique dédié, plus grand, serait nécessaire pour être net à cette échelle.
+- Le panneau du boss est toujours face à la caméra : il ne tourne pas avec elle comme le faisait le modèle 3D, et les effets posés sur le modèle (épée dans le point faible) ne sont plus « sur » un volume mais devant une image.
 - Les seuils de qualité (20 ms / 90 images) sont réglés au jugé sur le navigateur de développement ; à ajuster après mesure sur un vrai téléphone.
 - Pas de réglage manuel de la qualité dans le menu (uniquement automatique), ni de choix « haute qualité forcée ».
 - Les sauvegardes sont groupées sur 140 ms : une fermeture brutale du processus (sans `pagehide` ni `visibilitychange`) peut perdre la dernière fraction de seconde.
