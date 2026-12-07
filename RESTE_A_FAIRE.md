@@ -1,6 +1,15 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v72. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v73. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+
+## 0. 3D (v73) — ce qui reste ouvert
+- **Pas testé sur un vrai téléphone** : les captures et les mesures viennent du navigateur de développement (rendu logiciel). Le tactile réel, la chaleur et la batterie ne sont pas vérifiés.
+- **Monstres et boss en billboards** : ils sont toujours des dessins 2D orientés face à la caméra, pas des volumes 3D ; c'est un choix (on garde 100 % du contenu existant) mais ce n'est pas de la 3D « pleine ».
+- **Pas de rotation de caméra** : elle suit le héros et regarde toujours vers la porte ; on ne peut pas tourner autour de la salle.
+- **Murs de côté texturés en 16 segments** : la texture reste légèrement étirée par segment (invisible en pratique, mais ce n'est pas un mapping projectif exact comme sur le sol).
+- **Bord proche de la salle** : quand le héros est collé au bas de la salle, la caméra sort du décor ; le sol s'y fond dans l'obscurité au lieu de montrer un couloir.
+- **Pas de nouvelles salles ni de nouveaux décors 3D** : la 3D réutilise les décors existants, elle n'ajoute pas de géométrie propre (escaliers, hauteurs, etc.).
+- **Réglage de qualité** : pas de choix manuel 3D/2D par donjon, ni de réglage de distance de caméra ou de champ de vision.
 
 ## 0 bis. Optimisation (v72) — ce qui reste ouvert
 - Le bloom reste la passe la plus coûteuse en haute résolution ; il n'est coupé qu'en mode allégé automatique.
