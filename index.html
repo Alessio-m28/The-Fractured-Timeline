@@ -2717,7 +2717,11 @@ function enter(i,kn){document.getElementById('app').classList.add('playing');
   /* v91 : une image qui lève une exception ne doit plus figer la partie — la boucle s'arrêtait
      avant de demander l'image suivante, donc un seul bug bloquait le jeu jusqu'au rechargement.
      Tout ce qui peut lever est dans le try, et l'image suivante est demandée dans tous les cas. */
-  try{const raw=t-last;perfAdj(raw);const dt=Math.min(.05,raw/1000);last=t;if(G.cin)cinUpd(dt);else if(!G.paused)upd(dt);draw()}catch(e){try{errFrame(e)}catch(_){}}
+  let dt=.016;
+  try{const raw=t-last;dt=Math.min(.05,raw/1000);last=t;perfAdj(raw)}catch(e){try{errFrame(e)}catch(_){}}
+  /* mise à jour et dessin séparés : une erreur de l'une ne doit pas empêcher l'autre */
+  try{if(G.cin)cinUpd(dt);else if(!G.paused)upd(dt)}catch(e){try{errFrame(e)}catch(_){}}
+  try{draw()}catch(e){try{errFrame(e)}catch(_){}}
   requestAnimationFrame(f)};requestAnimationFrame(f)
  }catch(e){try{errFrame(e)}catch(_){}
   try{const l=document.getElementById('ld');if(l)l.remove();RD.lw=0;RD.lp=0}catch(_){}
@@ -3009,7 +3013,11 @@ function chest(x,y,op,t){X.save();t=op?(t||0):0;const col=G.fx?G.fx.col:'#e8c872
  X.restore()}
 function door(open){rdDoor(open)}
 function rune(x,y,on,col){rdRune(x,y,on,col)}
-function draw(){if(!G)return;if(G.cin){drawCin();return}const p=G.p,o=G.room,b=o.bs;X.save();X.scale(RS,RS);
+function draw(){if(!G)return;
+ /* v91 : une image interrompue peut laisser une transformation ou un mode de fusion en place ; on
+    repart d'un contexte propre à chaque image pour que l'écran se redessine même après une erreur. */
+ X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';
+ if(G.cin){drawCin();return}const p=G.p,o=G.room,b=o.bs;X.save();X.scale(RS,RS);
  if(G.sh>0){const s=G.sh;X.translate((G.kx||0)*s*.5+R(-s,s)*.55,(G.ky||0)*s*.5+R(-s,s)*.55)}if(G.ts>0||G.zm>0){const z=1+.12*Math.min(1,G.ts||0)+Math.min(.13,G.zm||0);X.translate(SW/2,SH/2);X.scale(z,z);X.translate(-SW/2,-SH/2)}
  X.drawImage(bgArt('l',G.d),0,0,SW,SH);X.drawImage(bgArt('c',G.d),0,0,SW,SH);
  X.save();X.translate(SW,0);X.rotate(Math.PI/2);frame();
