@@ -44,6 +44,7 @@ function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;
   +'</div>'
   +'<button class=rglb id=rfin><i>⚑</i><span><b>Galerie des fins</b><small>Les issues possibles de la timeline</small></span><u>'+FinS.n()+' / '+FinS.all().length+'</u></button>'
   +'<h4 class=rgs>Système</h4>'
+  +'<button class=rglb id=rsv><i>⤓</i><span><b>Sauvegarde</b><small>Exporter ou importer une partie</small></span><u>›</u></button>'
   +'<button class=rglb id=rj2><i>✦</i><span><b>Code secret</b><small>Débloquer la fin cachée</small></span><u>›</u></button>'
   +(hasPre()?'<button class=rglb id=ru><i>↶</i><span><b>Annuler le code secret</b><small>Revenir à l\'état d\'avant</small></span><u>›</u></button>':'')
   +'<button class="rglb dg" id=rr><i>↺</i><span><b>Recommencer la timeline</b><small>La sauvegarde actuelle est copiée avant</small></span><u>›</u></button>'
@@ -63,6 +64,7 @@ function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;
  $('#rbs').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;Best.show(()=>{if(G)G.paused=false})};
  $('#rj').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;showJournal()};
  $('#rfin').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;FinS.gallery(()=>{if(G)G.paused=false})};
+ $('#rsv').onclick=e=>{e.stopPropagation();saveDlg()};
  $('#rj2').onclick=e=>{e.stopPropagation();const c=prompt('Code secret :');if(c===null)return;if(c.trim().toLowerCase()=='jojo'){d.hidden=true;d.onclick=null;toEnd()}else alert('Code incorrect.')};
  const ru=$('#ru');if(ru)ru.onclick=e=>{e.stopPropagation();if(confirm('Revenir à l\'état d\'avant le code secret (donjons, argent, succès) ?'))undoCode()};
  $('#rr').onclick=e=>{e.stopPropagation();if(confirm('Recommencer la timeline ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(0)};
@@ -71,6 +73,34 @@ function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;
  $('#rcf').onclick=e=>{e.stopPropagation();close()};
  /* fermer en touchant le fond sombre */
  d.onclick=e=>{if(e.target===d)close()};
+}
+/* v82 : export / import de la sauvegarde — un code texte (TFT1:...) ou un fichier, pour retrouver sa partie sur un autre appareil */
+const svEnc=s=>{const b=new TextEncoder().encode(JSON.stringify(s));let t='';for(let i=0;i<b.length;i+=4096)t+=String.fromCharCode.apply(null,b.subarray(i,i+4096));return 'TFT1:'+btoa(t)};
+const svDec=c=>{const g=String(c||'').trim().replace(/\s+/g,'');if(g.slice(0,5)!='TFT1:')throw new Error('prefix');const r=atob(g.slice(5)),b=new Uint8Array(r.length);for(let i=0;i<r.length;i++)b[i]=r.charCodeAt(i);const o=JSON.parse(new TextDecoder().decode(b));if(!o||typeof o!='object'||!Array.isArray(o.done)||typeof o.pro!='number'||typeof o.gold!='number')throw new Error('shape');return o};
+function saveDlg(){const d=$('#dlg'),inGame=!!G;if(G)G.paused=true;d.hidden=false;
+ const code=svEnc(S),dn=Math.min((S.done||[]).length,20);
+ d.innerHTML='<div class="box rg"><div class=rghd><h3>Sauvegarde</h3><button id=svx class=rgx aria-label="Fermer">✕</button></div>'
+  +'<p class=rgmeta>'+dn+' / 20 donjons · Niv '+S.lvl+' · ● '+fmt(S.gold||0)+' pièces</p>'
+  +'<h4 class=rgs>Exporter</h4>'
+  +'<p class=rgp>Le code ci-dessous contient toute ta partie : donjons, argent, objets, succès, bestiaire, fins et réglages. Garde-le ou télécharge-le.</p>'
+  +'<textarea id=svo class=rgta rows=3 readonly spellcheck=false aria-label="Code de sauvegarde">'+code+'</textarea>'
+  +'<button class=rglb id=svc><i>⧉</i><span><b>Copier le code</b><small id=svcs>Pour le coller ailleurs</small></span><u>›</u></button>'
+  +'<a class=rglb id=svd download="tft-sauvegarde.txt" href="data:text/plain;charset=utf-8,'+encodeURIComponent(code)+'"><i>⤓</i><span><b>Télécharger le fichier</b><small>tft-sauvegarde.txt</small></span><u>›</u></a>'
+  +'<h4 class=rgs>Importer</h4>'
+  +'<p class=rgp>Colle un code exporté, ou le contenu du fichier. La partie actuelle est remplacée et la page se recharge.</p>'
+  +'<textarea id=svi class=rgta rows=3 spellcheck=false placeholder="TFT1:…" aria-label="Code à importer"></textarea>'
+  +'<button class="rglb dg" id=svi2><i>⇥</i><span><b>Importer ce code</b><small>Remplace la sauvegarde actuelle</small></span><u>›</u></button>'
+  +'<button class=rgf id=svf>Fermer</button></div>';
+ const close=()=>{d.hidden=true;d.onclick=null;panel(inGame)};
+ $('#svx').onclick=e=>{e.stopPropagation();close()};$('#svf').onclick=e=>{e.stopPropagation();close()};
+ d.onclick=e=>{if(e.target===d)close()};
+ $('#svc').onclick=async e=>{e.stopPropagation();const t=$('#svo'),lb=$('#svcs');
+  try{await navigator.clipboard.writeText(code);lb.textContent='Copié !'}catch(_){try{t.focus();t.select();document.execCommand('copy');lb.textContent='Copié !'}catch(__){lb.textContent='Sélectionne puis copie à la main'}}};
+ $('#svi2').onclick=e=>{e.stopPropagation();let o;try{o=svDec($('#svi').value)}catch(_){alert('Code invalide : il doit commencer par TFT1: et être complet (copie tout, sans rien couper).');return}
+  if(!confirm('Importer cette sauvegarde ?\n\n'+Math.min((o.done||[]).length,20)+' / 20 donjons · Niv '+(o.lvl||1)+' · ● '+fmt(o.gold||0)+'\n\nLa partie actuelle est remplacée et la page se recharge.'))return;
+  try{Save._p=null;if(Save._t){clearTimeout(Save._t);Save._t=0}const old=localStorage.getItem(Save.k);if(old)localStorage.setItem(Save.k+'_old_'+Date.now(),old);localStorage.setItem(Save.k,JSON.stringify(o))}
+  catch(err){alert("Impossible d'écrire la sauvegarde dans ce navigateur.");return}
+  location.reload()};
 }
 const pd=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();A.init();f()});
 pd('#bA',()=>{inp.tx=null;inp.a=1});pd('#bH',()=>{inp.tx=null;inp.h=1});pd('#bD',()=>inp.dash=1);pd('#bE',()=>inp.use=1);pd('#bP',()=>panel(true));pd('#bQ',()=>inp.q=1);pd('#bX',()=>inp.sk=1);

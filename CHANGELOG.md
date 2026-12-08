@@ -2,6 +2,13 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v82 — La sauvegarde s'exporte et s'importe
+- **Où** : Réglages → Système → **Sauvegarde**. La sauvegarde était liée au navigateur et à l'adresse du site : elle disparaissait en changeant d'appareil, en vidant les données ou en changeant de domaine. On peut désormais l'emporter.
+- **Exporter** : un code texte `TFT1:…` (JSON compressé en base64, tout compris : donjons, argent, objets, succès, bestiaire, fins, réglages), avec un bouton **Copier le code** et un lien **Télécharger le fichier** (`tft-sauvegarde.txt`).
+- **Importer** : on colle un code (ou le contenu du fichier) et on valide. Le code est vérifié (préfixe, base64, JSON, champs attendus) avant tout remplacement ; un code invalide est refusé avec un message. La partie actuelle est d'abord **copiée** (`tft_save_old_<horodatage>`), puis remplacée et la page se recharge. L'écriture en attente du jeu est vidée avant, pour qu'elle ne réécrive pas par-dessus l'import.
+- **Ergonomie** : le dialogue suit l'écran de réglages (mêmes sections, mêmes tuiles), la fermeture ramène aux réglages, la cible « Importer » est marquée en rouge comme les actions destructrices.
+- **Vérifications** : aller-retour code → sauvegarde identique au caractère près (accents compris) ; code invalide refusé ; copie confirmée par « Copié ! » ; import d'une sauvegarde modifiée (Niv 7, 4 242 pièces) → la page se recharge sur Niv 7, pièces retrouvées, ancienne sauvegarde conservée en copie ; aucune erreur console.
+
 ## v81 — Les cinématiques de phase ne sont plus sautables
 - **Non sautables** : un tap (ou un clic) sur l'écran ne fait plus passer la transition de phase d'un boss — 3,2 s par boss, 5 s pour le boss final. `cinUpd` ignore le drapeau de saut pour `phase`, et la ligne « Toucher pour passer » n'est plus dessinée sur ces scènes, pour ne pas promettre une action qui ne fait rien.
 - **Rien d'autre ne change** : l'arrivée dans un donjon, la victoire, les fins et les cinématiques de mort restent sautables au tap ; la mort du joueur et la mort du boss l'étaient déjà et le restent.

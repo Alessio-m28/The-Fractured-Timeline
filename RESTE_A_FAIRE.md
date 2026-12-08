@@ -1,6 +1,6 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v80. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v82. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
 
 ## 0 bis. Bestiaire (v74) — ce qui reste ouvert
 - **Anciennes sauvegardes** : les monstres ne sont comptés qu'à partir de la v74 ; un joueur qui avait déjà tout tué ouvre un bestiaire de monstres à zéro (les boss, eux, sont rattrapés).
@@ -40,7 +40,7 @@
 - **Succès** : liste de succès avec notification à l'obtention.
 - ~~**Timeline +** (nouvelle partie plus difficile) avec **fin alternative**~~ : fait (Timeline + depuis la v62, et dix fins alternatives en v73).
 - **Réglages de confort** : taille des boutons, sensibilité du joystick, vibrations, qualité graphique, daltonisme.
-- **Export / import de sauvegarde** (la sauvegarde est liée à l'adresse du site : elle est perdue si on change d'appareil ou de navigateur).
+- ~~**Export / import de sauvegarde**~~ : fait (v82, Réglages → Système → Sauvegarde). Reste ouvert : pas d'import direct depuis un fichier choisi (il faut coller son contenu), et pas de sauvegarde automatique dans le nuage.
 - **Tutoriel** au premier lancement (déplacement, frappe, esquive, coffres, énigmes).
 
 ## 2. PWA (application installable) — rien n'est fait
