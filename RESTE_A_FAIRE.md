@@ -1,6 +1,6 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v83. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v84. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
 
 ## 0 bis. Bestiaire (v74) — ce qui reste ouvert
 - **Anciennes sauvegardes** : les monstres ne sont comptés qu'à partir de la v74 ; un joueur qui avait déjà tout tué ouvre un bestiaire de monstres à zéro (les boss, eux, sont rattrapés).
@@ -22,6 +22,7 @@
 - **1080p (v75)** : le coût par image à 1728 × 1080 n'a été mesuré que sur la VM de test sans GPU (139 ms contre 20 ms en 640 × 400) ; sur un vrai appareil, le navigateur accélère le canvas et le repli automatique doit suffire, mais la fluidité reste à confirmer sur un téléphone et sur un vieux PC.
 - Le décor est peint en 1280 × 800 : sur un écran plus grand que 1280 de large il reste un léger agrandissement (les monstres et le boss, eux, sont à 256/480 px).
 - Les sprites ne sont pas régénérés quand la fenêtre change de taille : ils sont peints une fois pour toutes à 2× (monstres) et 3× (boss), pas à la résolution exacte de l'écran.
+- **Rendu 3D (v84)** : le relief du boss reste une grille de cellules : de très près (mort du boss), la mosaïque se devine encore — un maillage triangulé avec normales par sommet et texture réelle serait nécessaire pour du AAA. Les primitives sont plus fines (jusqu'à 24 pans) mais restent facettées.
 - **Rendu 3D (v83)** : le relief reste un relief (une seule vue, celle du dessin) ; la découpe des parois qui remplissent l'écran est un contournement — une vraie occlusion (le mur caché disparaît sans laisser de trou) demanderait un test de visibilité par objet. Les reliefs à 120/144 cellules coûtent ~49 ms par image en 1000 × 625 sur la VM sans GPU.
 - **Boss des cinématiques (v79)** : c'est le dessin du jeu converti en relief 3D (grille 96 × 96 + hauteur). De très près, le contour montre des marches d'escalier d'une cellule (≈ 1 % de la hauteur du boss) et le dos est le même relief vu de l'autre côté — un vrai modèle plein serait nécessaire pour un rendu dos/face complet.
 - **Héros et kill cam (v80)** : le héros est un assemblage de volumes articulés, pas un maillage sculpté — les doigts ne se referment pas sur la garde et la cape reste cinq lames plutôt qu'un tissu simulé. La kill cam est un relief du sprite : elle hérite des mêmes limites que le boss (contour en marches d'une cellule, une seule vue — celle du dessin — donc le monstre se présente de profil face au héros).

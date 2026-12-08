@@ -2,6 +2,15 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v84 — Moins cubique : décors arrondis, surfaces lissées, lumière plus douce
+- **Colonnes et piliers ronds** : les colonnes de la cathédrale (et des autres donjons « nobles ») passent de cubes à des **cylindres à 24 pans** avec base, fût et chapiteau ; les piliers des machines passent à 22 pans, les troncs d'arbres à 12, les houppiers et les cristaux à 8-14, les obélisques du désert à 8. C'était la source la plus visible du côté « boîtes ».
+- **Sols adoucis** : le damier du sol est atténué (les deux teintes sont rapprochées de 55 %) et chaque dalle reçoit une très légère variation de valeur (± 3,5 %), ce qui casse l'aspect « plateau d'échecs ».
+- **Surfaces du boss et des monstres lissées** : les couleurs du relief subissent maintenant un flou gaussien séparable (noyau 1-3-6-7-6-3-1) au lieu de deux petites passes 3 × 3 ; la mosaïque de cellules disparaît au profit d'une surface continue, et l'éclairage (normales lissées, liseré, spéculaire) fait le reste.
+- **Héros plus fin** : les membres passent de 5 à 6-9 pans et les sphères de 6 à 9-10, donc les bras, les jambes, la capuche et les épaulières ne montrent plus d'arêtes.
+- **Exposition** : le halo de la porte d'arrivée est réduit (0,9 → 0,5) ; l'image ne brûle plus au centre.
+- **Coût** : 58 ms par image pour la scène de boss (la plus lourde) en 1000 × 625 sur la VM sans GPU, 10 ms pour l'arrivée. Les cinématiques restent fluides sur un appareil accéléré.
+- **Vérifications** : arrivée, victoire, mort de boss et les dix types de cinématiques joués jusqu'au bout **sans exception** ; captures de la cathédrale (colonnes rondes), du royaume des machines et de la forêt.
+
 ## v83 — Rendu 3D des cinématiques refait, et plus de caméra dans les murs
 - **Éclairage à trois sources** : une clé chaude, un remplissage froid et un liseré de contour calculés par facette, plus un reflet spéculaire (les armures, le métal et les yeux des reliefs brillent). Les ombres ne sont plus du noir pur mais un bleu froid : les volumes gardent leur teinte et gagnent en profondeur.
 - **Reliefs lissés** : la hauteur du relief donne maintenant une normale lissée par cellule (au lieu de la normale brute de chaque quad), donc le boss et les monstres sont éclairés en continu — fini le damier de facettes. L'occlusion est cuite dans la couleur (bords légèrement assombris) et les traits de contour sont retirés sur les reliefs, ce qui supprime le moiré noir des gros plans.
