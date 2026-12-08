@@ -113,11 +113,15 @@ function rdSwing(p){const a=Math.atan2(p.fy,p.fx),u=1-p.at/.2,w=IT(S.eq.w),col=(
  for(let j=0;j<3;j++){const an=head+R(-.5,.5),rr=R(18,46);X.globalAlpha=.55*Math.sin(cl(u,0,1)*3.14);X.drawImage(glow(j?'#fff':col),hx+Math.cos(an)*rr-5,hy+Math.sin(an)*rr-5,10,10)}
  X.globalAlpha=1;X.restore()}
 function rdParts(){for(const q of G.pt){const sp=Math.hypot(q.vx,q.vy)||1,al=cl(q.l*1.6,0,1),n=Math.min(11,sp*.04);X.globalAlpha=al;X.drawImage(glow(q.c),q.x-6,q.y-6,12,12);if(n>2.2){X.strokeStyle=q.c;X.lineWidth=1.5;X.lineCap='round';X.beginPath();X.moveTo(q.x,q.y);X.lineTo(q.x-q.vx/sp*n*2,q.y-q.vy/sp*n*2);X.stroke()}}X.globalAlpha=1}
-function rdHit(x,y,dx,dy,big){(G.rf=G.rf||[]).push({k:'ring',x,y,t0:G.t,big,a:Math.atan2(dy,dx)});G.rf.push({k:'cut',x,y,t0:G.t,big,a:Math.atan2(dy,dx)})}
+/* v89 : les critiques ont leur propre éclat en étoile et un anneau plus large et plus clair */
+function rdHit(x,y,dx,dy,big,cr){(G.rf=G.rf||[]).push({k:'ring',x,y,t0:G.t,big,cr,a:Math.atan2(dy,dx)});G.rf.push({k:'cut',x,y,t0:G.t,big,a:Math.atan2(dy,dx)});if(cr)G.rf.push({k:'critstar',x,y,t0:G.t,a:Math.atan2(dy,dx)})}
 function rdDie(x,y){(G.rf=G.rf||[]).push({k:'ring',x,y,t0:G.t,big:1,c:'#c9a6ff'});for(let i=0;i<5;i++)G.rf.push({k:'wisp',x:x+R(-10,10),y,t0:G.t+i*.05,ph:R(0,6),c:i%2?'#c9a6ff':'#e8d8ff'})}
 function rdFx(){const L=G.rf;if(!L||!L.length)return;X.save();X.globalCompositeOperation='lighter';
  for(let i=L.length-1;i>=0;i--){const f=L[i],age=G.t-f.t0;if(age<0)continue;
-  if(f.k=='ring'){const T=f.big?.4:.26;if(age>T){L.splice(i,1);continue}const u=age/T,r=(f.big?46:30)*(1-Math.pow(1-u,3))+4;X.globalAlpha=(1-u)*.9;X.strokeStyle=f.c||'#ffd8a0';X.lineWidth=(f.big?5:3)*(1-u)+.6;X.shadowColor=f.c||'#ff9a50';X.shadowBlur=10;X.beginPath();X.ellipse(f.x,f.y,r,r*.62,0,0,7);X.stroke();X.shadowBlur=0;if(u<.3){X.globalAlpha=(1-u/.3)*.8;X.drawImage(glow('#ffffff'),f.x-18,f.y-18,36,36)}}
+  if(f.k=='ring'){const T=f.cr?.4:f.big?.4:.26;if(age>T){L.splice(i,1);continue}const u=age/T,r=(f.cr?48:f.big?46:30)*(1-Math.pow(1-u,3))+4;X.globalAlpha=(1-u)*.9;X.strokeStyle=f.cr?'#fff3b8':f.c||'#ffd8a0';X.lineWidth=(f.cr?5.5:f.big?5:3)*(1-u)+.6;X.shadowColor=f.cr?'#ffe38a':f.c||'#ff9a50';X.shadowBlur=f.cr?12:10;X.beginPath();X.ellipse(f.x,f.y,r,r*.62,0,0,7);X.stroke();X.shadowBlur=0;if(u<.3){const gg=f.cr?28:36;X.globalAlpha=(1-u/.3)*(f.cr?.55:.8);X.drawImage(glow('#ffffff'),f.x-gg/2,f.y-gg/2,gg,gg)}}
+  else if(f.k=='critstar'){const T=.22;if(age>T){L.splice(i,1);continue}const u=age/T,rr=16+34*u;X.save();X.translate(f.x,f.y);X.rotate(f.a);X.globalAlpha=1-u;X.strokeStyle='rgba(255,246,190,.9)';X.lineCap='round';
+   for(const an of[0,Math.PI/2,Math.PI,Math.PI*1.5]){X.lineWidth=an%Math.PI?1.6:2.6;X.beginPath();X.moveTo(Math.cos(an)*rr*.25,Math.sin(an)*rr*.25*.7);X.lineTo(Math.cos(an)*rr,Math.sin(an)*rr*.7);X.stroke()}
+   X.globalAlpha=(1-u)*.75;X.fillStyle='#fff';X.beginPath();X.arc(0,0,3.2,0,7);X.fill();X.restore()}
   else if(f.k=='cut'){const T=.16;if(age>T){L.splice(i,1);continue}const u=age/T,len=(f.big?42:28)*(.4+u*.6);X.globalAlpha=1-u;X.strokeStyle='#fff';X.lineCap='round';X.shadowColor='#ffb070';X.shadowBlur=8;for(const o of[-.55,.5]){X.lineWidth=(f.big?3:2)*(1-u)+.5;X.beginPath();X.moveTo(f.x-Math.cos(f.a+o)*len*.4,f.y-Math.sin(f.a+o)*len*.4);X.lineTo(f.x+Math.cos(f.a+o)*len,f.y+Math.sin(f.a+o)*len);X.stroke()}X.shadowBlur=0}
   else if(f.k=='wisp'){const T=.9;if(age>T){L.splice(i,1);continue}const u=age/T,wx=f.x+Math.sin(f.ph+u*7)*7,wy=f.y-u*46;X.globalAlpha=(1-u)*.8;X.drawImage(glow(f.c),wx-7+4*(1-u),wy-7,14*(1-u*.5),14*(1-u*.5))}
   else if(f.k=='bigring'){const T=.72;if(age>T){L.splice(i,1);continue}const u=age/T,r=(f.r||150)*(1-Math.pow(1-u,3));X.globalAlpha=(1-u)*.95;
@@ -147,6 +151,13 @@ function rdLoad(d){const app=document.getElementById('app');if(!app)return;let o
 
 /* ====== v53 : images rémanentes de l'esquive (phase 6) ======
    Pendant une esquive, le héros laisse derrière lui jusqu'à 8 images fantômes qui s'effacent en 0,28 s. */
+/* v89 : éclats de mort (dessinés sous les effets lumineux, en composition normale) */
+function drawDebris(){const L=G.sd;if(!L||!L.length)return;X.save();X.lineJoin='round';for(const q of L){const a=cl(q.l/q.m,0,1),co=Math.cos(q.rot),si=Math.sin(q.rot),s=q.s,x0=q.x,y0=q.y;
+ X.globalAlpha=a;X.fillStyle=q.c;X.beginPath();
+ X.moveTo(x0+s*si,y0-s*co);X.lineTo(x0+s*.55*co,y0+s*.55*si);X.lineTo(x0-s*.85*si,y0+s*.85*co);X.lineTo(x0-s*.5*co,y0-s*.5*si);X.closePath();X.fill();
+ X.strokeStyle='rgba(8,2,14,.5)';X.lineWidth=.7;X.stroke();
+ X.globalAlpha=a*.8;X.fillStyle=q.c2;X.beginPath();X.moveTo(x0+s*.8*si,y0-s*.8*co);X.lineTo(x0+s*.22*co+s*.05*si,y0+s*.22*si-s*.05*co);X.lineTo(x0-s*.25*si,y0+s*.25*co);X.closePath();X.fill()}
+ X.restore();X.globalAlpha=1}
 function rdGhost(p,ia){const L=G.gh=G.gh||[];
  if(p.dash>0&&(!L.length||G.t-L[L.length-1].t0>.032))L.push({x:p.x,y:p.y,t0:G.t,h:Object.assign({},p.h)});
  for(let i=0;i<L.length;i++){const g=L[i],age=G.t-g.t0;if(age>.28){L.splice(i--,1);continue}up(g.x,g.y,()=>heroDraw(X,g.h,0,24,1.22,(ia==null?1:ia)*.38*(1-age/.28)))}}

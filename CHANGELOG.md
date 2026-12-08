@@ -2,6 +2,16 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v89 — Le combat prend du poids : traînée d'épée, critiques lisibles, éclats de mort
+- **La traînée d'épée s'affiche enfin** : `rdSwing` existait depuis la v50 mais n'était appelée nulle part — le croissant de lame était du code mort. Il est désormais dessiné à chaque coup (0,2 s, 17 images par frappe), dans la direction visée, avec la couleur de rareté de l'arme, un cœur blanc et une tête lumineuse.
+- **Les critiques se voient** : un coup critique (Précision, équipement) ajoute une étoile de choc blanc-or, un anneau plus large, un chiffre de dégâts plus grand et doré, 9 étincelles supplémentaires, une secousse de 9,5 au lieu de 7, un arrêt sur image de 80 ms et son propre son (`crit`). Le multi-cible reste cohérent : deux ennemis touchés par le même coup critique le sont tous les deux.
+- **Éclats de mort** : un ennemi tué éclate en 14 morceaux anguleux qui tournent, retombent et s'effacent, colorés par son type (ou par la famille du donjon) avec un liseré clair. Ils ralentissent très brièvement l'action et passent à 8 en qualité légère.
+- **Dégâts reçus lisibles** : chaque coup encaissé affiche un `-N` rouge au-dessus du héros et une gerbe rouge, en plus de la vignette et de la vibration existantes.
+- **Impact des boules d'énergie** : l'explosion d'un projectile du héros a maintenant son anneau, son éclair, ses étincelles et une petite secousse (avant : quelques particules seulement).
+- **Secousse directionnelle** : l'écran est poussé dans l'axe du coup au lieu d'un tremblement purement aléatoire ; les dégâts subis gardent une secousse neutre.
+- **Coût mesuré** : 47,8 ms par image sans effets contre 51,7 ms avec traînée + 14 éclats + étoile de critique en 1000 × 625 sur la VM sans GPU, soit +3,9 ms pendant les effets seulement (donjon 1, qualité auto).
+- **Vérifications** : `node --check` et `python3 build.py` ; en jeu réel avec la boucle d'animation, 4,9 s dans le premier donjon → 3 monstres tués, porte ouverte, aucune exception ; 4 s de coups sur le boss du donjon 6 (195 dégâts) sans exception ; critique forcé → chiffre doré, étoile, 16 étincelles, secousse 9,5, arrêt 80 ms ; mort → 14 éclats (8 en qualité légère) et déplacement vérifié sur 20 images ; traînée confirmée au pixel (3 226 pixels modifiés dans l'axe de l'attaque) et sur capture ; deux cibles critiques simultanées ; aucune erreur console. Pas testé sur un vrai téléphone.
+
 ## v88 — Talents : un choix à chaque niveau, six voies de progression
 - **Un point par niveau** : à chaque montée de niveau, le jeu met le combat en pause et propose **trois cartes de talent** tirées parmi celles qui ne sont pas encore au maximum. Le choix est immédiat et définitif pour la timeline en cours — deux parties ne se jouent donc plus de la même façon.
 - **Les six talents** (5 rangs chacun, 30 rangs en tout) :

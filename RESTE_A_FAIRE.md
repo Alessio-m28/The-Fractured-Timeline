@@ -1,6 +1,6 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v88. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v89. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
 
 ## 0 bis. Bestiaire (v74) — ce qui reste ouvert
 - **Anciennes sauvegardes** : les monstres ne sont comptés qu'à partir de la v74 ; un joueur qui avait déjà tout tué ouvre un bestiaire de monstres à zéro (les boss, eux, sont rattrapés).
@@ -55,7 +55,7 @@ Hors code : hébergement HTTPS (un service worker ne fonctionne pas en ouvrant l
 Point d'attention : le dossier `assets/` n'est pas fourni ; le cache hors ligne ne doit lister que des fichiers existants.
 
 ## 3. Améliorations possibles
-- **Effets de combat** : étincelles d'impact, traînée d'épée, éclats à la mort des monstres.
+- ~~**Effets de combat** : étincelles d'impact, traînée d'épée, éclats à la mort des monstres.~~ Fait (v89). Reste ouvert : la traînée ne change que de couleur selon l'arme (même forme pour toutes), pas de marque au sol ni d'effet propre à chaque type d'arme, et les cris des monstres ne sont pas retravaillés.
 - **Variété d'ennemis** : chargeur, téléporteur, soigneur et protecteur sont faits (v21). Idées restantes : invocateur, kamikaze, tireur d'élite, ennemi qui se divise ; ennemis spéciaux dans les invocations de boss ; sprites propres à chaque type (ils réutilisent ceux du corps-à-corps et du lanceur, distingués par l'aura et l'icône).
 - ~~**Progression** : arbre de talents~~ : fait en partie (v88, six talents passifs à cinq rangs). Reste ouvert : pas de compétences actives à lancer, pas de respec (un point placé ne se reprend pas), pas d'arbre à embranchements (les six voies sont indépendantes), et l'équilibrage n'a pas été joué sur une partie longue — les valeurs ont été mesurées mais pas éprouvées sur 20 donjons.
 - **Interface** : boutons, barre de vie et menus à harmoniser avec une charte visuelle.
@@ -70,6 +70,7 @@ Plusieurs énigmes ont exactement la même règle (seuls le nom et les nombres c
 - « Les Gouttes suspendues » et « L'Horloge des âmes » ; « Les Lances du zénith » et « Le Dernier battement » ; « Les Rouages solidaires », « Les Roues funéraires » et « L'Origine alignée » ; « Le Chemin des dalles » et « Le Cœur de la timeline ».
 
 ## 4. À vérifier (non testé)
+- **Effets de combat (v89)** : traînée d'épée, critiques et éclats de mort vérifiés par mesure et en capture sur ordinateur ; non testés sur un vrai téléphone (densité de particules, lisibilité des éclats, vibrations).
 - **Aucun test sur vrai téléphone** : fluidité, mémoire, rendu, sons (équilibre à l'oreille).
 - **Équilibrage** : les 21 boss, le rythme de l'équipement et la difficulté n'ont pas été joués de bout en bout.
 - **Énigmes** : les 42 sont résolubles (vérifié par simulation) et leurs consignes décrivent leur vraie règle. Non testé à la main sur téléphone (déplacements, frappes).

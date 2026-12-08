@@ -55,6 +55,7 @@ Object.assign(A,{tens:.15,fd:0,an2:[],ai:0,
    case'heavy':N(t,.3,'bandpass',500,1600,1.1,.3,{att:.1});T(t,110,55,.28,'sawtooth',.06,{att:.05});break;
    case'hit':T(t,200+r()*40,48,.16,'sine',.5);N(t,.07,'lowpass',2800,900,.8,.35);N(t,.05,'highpass',3500,5000,1,.1);T(t,1500,1100,.06,'triangle',.05);break;
    case'hitbig':T(t,150,36,.28,'sine',.7);N(t,.14,'lowpass',1800,500,.8,.45);N(t,.08,'bandpass',2800,2800,3,.14);break;
+   case'crit':T(t,150,36,.3,'sine',.65);T(t,320,70,.2,'square',.12);N(t,.12,'lowpass',2200,500,.8,.5);N(t,.09,'bandpass',4200,1800,2.6,.32);T(t,1500,700,.12,'sine',.12);break;
    case'hurt':T(t,130,45,.3,'sine',.6);N(t,.18,'lowpass',1600,350,.9,.35);T(t,330,180,.25,'sawtooth',.07);break;
    case'mkill':T(t,300,70,.35,'sawtooth',.1);N(t,.35,'bandpass',1400,300,1.6,.22);T(t,90,40,.3,'sine',.4);break;
    case'dash':N(t,.22,'bandpass',600,3800,1.2,.2,{att:.05});break;
