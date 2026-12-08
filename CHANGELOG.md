@@ -2,6 +2,14 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v79 — Le boss des cinématiques est enfin le modèle actuel, sculpté en volume
+- **Fini les anciens modèles** : les sept familles génériques (arbre, kraken, golem, robe, ailé, bête, vide) dessinées à la main dans `cine3d.js` sont supprimées. Le boss des cinématiques est maintenant construit **à partir du dessin exact du jeu** (`rdBossBody`), donc des 21 boss actuels : silhouette, couleurs, yeux, armure, cœur, tentacules, masque, etc.
+- **Relief 3D** : le dessin est échantillonné sur une grille de 96 × 96, les couleurs sont lissées, et chaque cellule reçoit une hauteur tirée de la distance au bord (transformée de chamelle). Le résultat est une surface continue, éclairée et ombrée par le moteur 3D (perspective, brouillard, tri en profondeur) qui tourne avec le boss — plus une image plate posée face caméra.
+- **Effets de l'ancien modèle retirés** : les racines, tentacules et blocs de débris générés par `bossDyn` (qui dessinaient l'ancien design autour du nouveau) sont enlevés ; les particules, glows, cues sonores et textes restent.
+- **Cadrage** : la caméra de phase recule de 34 % et celle de la mort du boss de 16 %, pour cadrer le volume entier.
+- **Performances** : 3 400 à 4 600 quads par boss, ~30-45 ms par image en 1000 × 625 sur la VM sans GPU (contre 139 ms pour le jeu complet en 1728 × 1080 dans les mêmes conditions) ; instantané de construction mis en cache par donjon.
+- **Vérifications** : arrivée (arbre, kraken, machine, bête, Néant), phase et mort du boss capturées ; les trois cinématiques jouées jusqu'au bout sans exception ; le jeu en combat, le bestiaire et la timeline utilisent toujours le sprite, inchangé.
+
 ## v78 — Nouvel écran de réglages
 - **Menu refait** : l'ancienne liste de boutons devient un écran à sections — **Son**, **Affichage**, **Progression**, **Système**, plus **Partie en cours** en jeu. En-tête avec le niveau, les pièces et l'avancement des succès, croix de fermeture, bouton « Fermer » en bas et fermeture en touchant le fond sombre.
 - **Son** : deux curseurs pleine largeur avec le pourcentage en direct et un bouton pour couper/rétablir chaque piste (le volume précédent est retrouvé). Les valeurs restent dans la sauvegarde.
