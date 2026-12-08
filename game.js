@@ -107,18 +107,24 @@ function enter(i,kn){document.getElementById('app').classList.add('playing');
     timeline au lieu de laisser un écran mort sans boucle d'images. */
  try{rdLoad(i);const id=++lid;errFrame.n=0;errFrame.t=0;G={an:null,d:i,r:0,p:{x:200,y:570,fx:0,fy:-1,ax:0,ay:-1,hp:1,h:mkHero(),pa:null},t:0,dead:0,win:0,paused:false,pt:[],rf:[],fx:null,mo:dkMotes(i),ban:null,hs:0,sh:0,fl:0,ts:0,dn:[],rt:0,tipT:R(30,45),ti:0,unl:0,tip:null,bossDead:0,hr:-1,ds:[],sd:[],kx:0,ky:0};if(!kn){S.cur=i;Save.write(S)}const rs=!kn&&S.cp&&S.cp[i]>0&&S.cp[i]<6?S.cp[i]:0;if(rs==5&&S.bp&&S.bp[i]){G.bsnap=S.bp[i];potRestore(G.bsnap)}startRoom(rs);last=performance.now();
  if(rs>0){if(!G.cin)G.paused=false}else{G.paused=true;G.cin=mkCin(kn||'in',i)}
- const f=t=>{if(id!=lid)return;if(document.hidden){last=t;requestAnimationFrame(f);return}perfAdj(t-last);const dt=Math.min(.05,(t-last)/1000);last=t;
+ const f=t=>{if(id!=lid)return;if(document.hidden){last=t;requestAnimationFrame(f);return}
   /* v91 : une image qui lève une exception ne doit plus figer la partie — la boucle s'arrêtait
-     avant de demander l'image suivante, donc un seul bug bloquait le jeu jusqu'au rechargement. */
-  try{if(G.cin)cinUpd(dt);else if(!G.paused)upd(dt);draw()}catch(e){errFrame(e)}
+     avant de demander l'image suivante, donc un seul bug bloquait le jeu jusqu'au rechargement.
+     Tout ce qui peut lever est dans le try, et l'image suivante est demandée dans tous les cas. */
+  try{const raw=t-last;perfAdj(raw);const dt=Math.min(.05,raw/1000);last=t;if(G.cin)cinUpd(dt);else if(!G.paused)upd(dt);draw()}catch(e){try{errFrame(e)}catch(_){}}
   requestAnimationFrame(f)};requestAnimationFrame(f)
- }catch(e){errFrame(e);try{const l=document.getElementById('ld');if(l)l.remove();RD.lw=0;RD.lp=0}catch(_){}try{quit()}catch(_){}try{showTL()}catch(_){}}}
+ }catch(e){try{errFrame(e)}catch(_){}
+  try{const l=document.getElementById('ld');if(l)l.remove();RD.lw=0;RD.lp=0}catch(_){}
+  try{quit()}catch(_){}
+  /* le menu doit être visible même si showTL() échoue à son tour */
+  try{const a=document.getElementById('app');if(a)a.classList.remove('playing');const tl=document.getElementById('tl');if(tl)tl.hidden=false;const c=document.getElementById('ctl');if(c)c.hidden=true}catch(_){}
+  try{showTL()}catch(_){}}}
 /* v91 : signale une image en erreur sans arrêter le jeu. La bannière reste affichée tant que les
    erreurs se répètent (rafraîchie toutes les 4 s) ; la console garde la pile des 8 premières. */
 function errFrame(e){const n=errFrame.n=(errFrame.n||0)+1;
  if(n<=8){try{console.error('[image '+n+']',e)}catch(_){}}
  const now=Date.now();if(n>1&&now-(errFrame.t||0)<4000)return;errFrame.t=now;
- try{const o=document.getElementById('errb');if(o)o.remove();const d=document.createElement('pre');d.id='errb';d.style.cssText='position:fixed;z-index:9;top:0;left:0;right:0;background:#600d;color:#fff;padding:6px 8px;font-size:11px;white-space:pre-wrap;pointer-events:none;max-height:3.2em;overflow:hidden';d.textContent='Erreur : '+(e&&e.message||e)+' (le jeu continue)';document.body.appendChild(d);setTimeout(()=>{if(d.parentNode)d.remove()},5000)}catch(_){}}
+ try{showErr('Erreur : '+(e&&e.message||e)+' (le jeu continue)')}catch(_){}}
 function quit(){lid++;G=null;document.getElementById('ctl').classList.remove('cin')}
 function hurt(d,src){const p=G.p;if(p.inv>0||p.dash>0)return;if(S.tp)d=Math.round(d*TP_DMG);const dd=Math.max(1,d-bonus('def'));p.hp-=dd;p.inv=.8;p.hrt=0;G.room.bh=1;G.kx=0;G.ky=0;A.fx('hurt');vib(18);G.sh=Math.max(G.sh,6);G.hs=.06;G.hv=.55;G.slow=Math.max(G.slow||0,.12);G.dn.push({x:p.x,y:p.y-30,s:'-'+dd,t:0,col:'#ff8a8a'});for(let k=0;k<7;k++){const a=R(0,6.283),s=R(40,140);G.pt.push({x:p.x,y:p.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:R(.2,.45),c:k%2?'#ff6a6a':'#ffd0a0'})}if(p.hp<=0){p.hp=0;AC.ev('death');const s0=src||(G.room.bs&&G.room.bs.hp>0?{k:'boss',a:'fan'}:{k:'mob',t:'c'});G.cin=mkCin('kill',G.d);G.cin.src=s0;G.cin.nm=s0.k=='boss'?DUN[G.d][1]:s0.k=='trap'?'un piège de l\'énigme':s0.t=='s'?'un Lanceur de sorts':'un Fonceur';G.dead=0;hSet(p.h,'death')}else hSet(p.h,'hurt')}
 /* ====== v90 : la zone de touche des boss épouse le corps dessiné ======
