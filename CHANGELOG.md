@@ -2,6 +2,20 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v83 — Rendu 3D des cinématiques refait, et plus de caméra dans les murs
+- **Éclairage à trois sources** : une clé chaude, un remplissage froid et un liseré de contour calculés par facette, plus un reflet spéculaire (les armures, le métal et les yeux des reliefs brillent). Les ombres ne sont plus du noir pur mais un bleu froid : les volumes gardent leur teinte et gagnent en profondeur.
+- **Reliefs lissés** : la hauteur du relief donne maintenant une normale lissée par cellule (au lieu de la normale brute de chaque quad), donc le boss et les monstres sont éclairés en continu — fini le damier de facettes. L'occlusion est cuite dans la couleur (bords légèrement assombris) et les traits de contour sont retirés sur les reliefs, ce qui supprime le moiré noir des gros plans.
+- **Plus de détail en gros plan** : le relief du boss passe de 96 à 120 cellules dans les plans larges, à 144 dans les gros plans (mort du boss, rupture de phase) ; celui des monstres passe à 112. Coût mesuré : 49 ms par image contre 35 ms avant, en 1000 × 625 sur la VM sans GPU.
+- **Ombres portées** : le héros, le monstre et le boss projettent une tache d'ombre au sol, ce qui les pose enfin dans le décor.
+- **Anti-clipping** :
+  - la caméra ne passe plus sous le sol (y ≥ 0,55) ;
+  - chaque décor enregistre ses colonnes, arbres et piliers (`E.ob`) et la caméra en est repoussée (deux passes) ;
+  - elle reste à l'intérieur du couloir (|x| ≤ 7) : la caméra d'arrivée, qui rasait les colonnes à x = −8, est rentrée à −6,4 ;
+  - les faces sont désormais **découpées au plan proche** au lieu d'être jetées : plus de trous ni de sauts quand un mur passe devant la caméra ;
+  - une paroi collée à la caméra et qui remplit plus de 45 % de l'écran est retirée (on voit à travers au lieu de traverser) ;
+  - la caméra de phase recule de 30 % pour que le boss tienne dans le cadre.
+- **Vérifications** : arrivée (forêt, machines), phase, mort de boss, kill cam (Fonceur, Lanceur, piège, boss) et toutes les autres cinématiques jouées jusqu'au bout **sans exception** ; captures avant/après sur les scènes qui passaient dans les murs (`shots/540`, `541`, `551`).
+
 ## v82 — La sauvegarde s'exporte et s'importe
 - **Où** : Réglages → Système → **Sauvegarde**. La sauvegarde était liée au navigateur et à l'adresse du site : elle disparaissait en changeant d'appareil, en vidant les données ou en changeant de domaine. On peut désormais l'emporter.
 - **Exporter** : un code texte `TFT1:…` (JSON compressé en base64, tout compris : donjons, argent, objets, succès, bestiaire, fins, réglages), avec un bouton **Copier le code** et un lien **Télécharger le fichier** (`tft-sauvegarde.txt`).
