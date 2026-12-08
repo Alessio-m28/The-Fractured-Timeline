@@ -2,6 +2,12 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v85 — Toutes les surfaces courbes lissées (dégradé par facette)
+- **Plus de facettes visibles** : chaque quad des primitives courbes (cylindres, sphères, membres du héros) porte maintenant une normale par sommet ; le rendu calcule la lumière aux deux bords de la face et la peint avec un **dégradé continu**, puis redessine le contour avec le même dégradé pour des arêtes antialiasées. Les colonnes, troncs, piliers, capuches, bras, épaulières et la lame ne montrent plus de bandes : ce sont des surfaces qui s'éclairent progressivement, comme un maillage lissé.
+- **Normales transformées** : les normales suivent la rotation du modèle (le héros tourne dans les scènes), donc l'éclairage reste juste dans tous les plans.
+- **Coût maîtrisé** : les dégradés ne sont calculés que pour les faces visibles de plus de 140 px² (les petits détails gardent une couleur plate) ; le relief du boss passe de 120 à 104 cellules et le gros plan de 144 à 132, ce qui compense en partie le surcoût. Mesures sur la VM sans GPU, 1000 × 625 : 63 à 85 ms pour la scène de boss (la plus lourde, mesures bruitées), 9 ms pour l'arrivée, 44 ms pour la mort du boss.
+- **Vérifications** : les dix types de cinématiques (arrivée, victoire, fin, fin 2, mort, boss, phase, mort du boss, reset, kill × 3 monstres) jouées jusqu'au bout **sans exception** ; captures de la cathédrale (colonnes parfaitement lisses), de la forêt (troncs ronds) et du gros plan de mort du boss.
+
 ## v84 — Moins cubique : décors arrondis, surfaces lissées, lumière plus douce
 - **Colonnes et piliers ronds** : les colonnes de la cathédrale (et des autres donjons « nobles ») passent de cubes à des **cylindres à 24 pans** avec base, fût et chapiteau ; les piliers des machines passent à 22 pans, les troncs d'arbres à 12, les houppiers et les cristaux à 8-14, les obélisques du désert à 8. C'était la source la plus visible du côté « boîtes ».
 - **Sols adoucis** : le damier du sol est atténué (les deux teintes sont rapprochées de 55 %) et chaque dalle reçoit une très légère variation de valeur (± 3,5 %), ce qui casse l'aspect « plateau d'échecs ».

@@ -1,6 +1,6 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v84. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v85. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
 
 ## 0 bis. Bestiaire (v74) — ce qui reste ouvert
 - **Anciennes sauvegardes** : les monstres ne sont comptés qu'à partir de la v74 ; un joueur qui avait déjà tout tué ouvre un bestiaire de monstres à zéro (les boss, eux, sont rattrapés).
@@ -22,6 +22,8 @@
 - **1080p (v75)** : le coût par image à 1728 × 1080 n'a été mesuré que sur la VM de test sans GPU (139 ms contre 20 ms en 640 × 400) ; sur un vrai appareil, le navigateur accélère le canvas et le repli automatique doit suffire, mais la fluidité reste à confirmer sur un téléphone et sur un vieux PC.
 - Le décor est peint en 1280 × 800 : sur un écran plus grand que 1280 de large il reste un léger agrandissement (les monstres et le boss, eux, sont à 256/480 px).
 - Les sprites ne sont pas régénérés quand la fenêtre change de taille : ils sont peints une fois pour toutes à 2× (monstres) et 3× (boss), pas à la résolution exacte de l'écran.
+- **Rendu 3D (v85)** : les dégradés par facette donnent des surfaces lisses mais restent du remplissage plat par quad : pas de vrai Gouraud par triangle, et les objets droits (caisses, arches, socles) restent anguleux par nature. Le relief du boss reste une grille (104-132 cellules) : en très gros plan, la trame se devine encore.
+- **Coût (v85)** : ~63-85 ms par image pour la scène de boss en 1000 × 625 sur la VM sans GPU (contre 58 ms en v84) ; sur un appareil sans accélération graphique, baisser la qualité serait nécessaire (pas de réglage dédié aux cinématiques).
 - **Rendu 3D (v84)** : le relief du boss reste une grille de cellules : de très près (mort du boss), la mosaïque se devine encore — un maillage triangulé avec normales par sommet et texture réelle serait nécessaire pour du AAA. Les primitives sont plus fines (jusqu'à 24 pans) mais restent facettées.
 - **Rendu 3D (v83)** : le relief reste un relief (une seule vue, celle du dessin) ; la découpe des parois qui remplissent l'écran est un contournement — une vraie occlusion (le mur caché disparaît sans laisser de trou) demanderait un test de visibilité par objet. Les reliefs à 120/144 cellules coûtent ~49 ms par image en 1000 × 625 sur la VM sans GPU.
 - **Boss des cinématiques (v79)** : c'est le dessin du jeu converti en relief 3D (grille 96 × 96 + hauteur). De très près, le contour montre des marches d'escalier d'une cellule (≈ 1 % de la hauteur du boss) et le dos est le même relief vu de l'autre côté — un vrai modèle plein serait nécessaire pour un rendu dos/face complet.
