@@ -1,6 +1,6 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v74. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v80. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
 
 ## 0 bis. Bestiaire (v74) — ce qui reste ouvert
 - **Anciennes sauvegardes** : les monstres ne sont comptés qu'à partir de la v74 ; un joueur qui avait déjà tout tué ouvre un bestiaire de monstres à zéro (les boss, eux, sont rattrapés).
@@ -23,6 +23,7 @@
 - Le décor est peint en 1280 × 800 : sur un écran plus grand que 1280 de large il reste un léger agrandissement (les monstres et le boss, eux, sont à 256/480 px).
 - Les sprites ne sont pas régénérés quand la fenêtre change de taille : ils sont peints une fois pour toutes à 2× (monstres) et 3× (boss), pas à la résolution exacte de l'écran.
 - **Boss des cinématiques (v79)** : c'est le dessin du jeu converti en relief 3D (grille 96 × 96 + hauteur). De très près, le contour montre des marches d'escalier d'une cellule (≈ 1 % de la hauteur du boss) et le dos est le même relief vu de l'autre côté — un vrai modèle plein serait nécessaire pour un rendu dos/face complet.
+- **Héros et kill cam (v80)** : le héros est un assemblage de volumes articulés, pas un maillage sculpté — les doigts ne se referment pas sur la garde et la cape reste cinq lames plutôt qu'un tissu simulé. La kill cam est un relief du sprite : elle hérite des mêmes limites que le boss (contour en marches d'une cellule, une seule vue — celle du dessin — donc le monstre se présente de profil face au héros).
 - L'éclairage du relief est pré-calculé par facette (le boss reste lumineux comme son sprite) : la lumière ne tourne donc pas avec la caméra comme sur les autres modèles.
 - Les seuils de qualité (20 ms / 90 images) sont réglés au jugé sur le navigateur de développement ; à ajuster après mesure sur un vrai téléphone.
 - Pas de réglage manuel de la qualité dans le menu (uniquement automatique), ni de choix « haute qualité forcée ».

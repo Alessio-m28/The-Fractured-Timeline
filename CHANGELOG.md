@@ -2,6 +2,15 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v80 — Le héros des cinématiques refait, et la kill cam montre le vrai monstre
+- **Héros reconstruit** (`hero3D`) : le pantin trapu de 1,2 unité est remplacé par un modèle articulé de 1,75 unité aux proportions humaines (hanches, épaules, tête, cuisse/tibia, bras), habillé comme le sprite du jeu : capuche teal à liseré doré et pointe souple, visage d'ombre, deux yeux cyan lumineux, houppette blanche, écharpe rouge en cinq segments qui ondulent, plastron d'acier à bordure et emblème dorés, épaulières, ceinture à boucle et bourse, deux tassettes, jambes blindées, bottes à anneau doré, cape en cinq lames doublée et ourlée d'or.
+- **Armes** : elles suivent l'équipement — épée à garde croisée, pommeau et rune rouge ; hache à large tranchant ; lance à pointe d'acier. La lame est un prisme à quatre pans, donc lisible de face comme de profil (avant, elle disparaissait quand on la voyait par la tranche).
+- **Animation conservée** : le modèle lit les mêmes poses que le sprite (`hPose` / `hUpd`) — marche, course, saut, dégâts, garde, arme levée — les cinématiques d'arrivée, de victoire et de fin gardent donc leur mise en scène.
+- **Kill cam** : `mob3D` n'a plus de modèle générique. Le monstre est un **relief 3D du dessin du jeu** (`gMob`), construit par la même fonction que le boss (`reliefOf` : grille 96 × 96, couleurs lissées, hauteur = distance au bord), orienté face au héros, avec une inclinaison à l'impact. Le lanceur (`'s'`) passe par le même chemin.
+- **Partage du code** : `bossVox` et `mobVox` utilisent désormais `reliefOf(canvas, N, taille, luminosité)` ; le relief du monstre est mis en cache par monstre et par variante.
+- **Exposition corrigée** : le halo du monstre est décalé derrière lui et fortement réduit (il blanchissait toute l'image), et le flash d'impact de la kill cam passe de 5 à 3,2 unités et de 100 % à 70 % d'opacité, pour qu'on voie encore le monstre au moment du coup.
+- **Vérifications** : héros rendu de face et de trois quarts, kill cam (Fonceur, Lanceur, piège, boss) et cinématiques (arrivée, victoire, fin, fin 2, mort, phase, mort du boss) jouées jusqu'au bout **sans exception** ; `node --check` et `python3 build.py` OK.
+
 ## v79 — Le boss des cinématiques est enfin le modèle actuel, sculpté en volume
 - **Fini les anciens modèles** : les sept familles génériques (arbre, kraken, golem, robe, ailé, bête, vide) dessinées à la main dans `cine3d.js` sont supprimées. Le boss des cinématiques est maintenant construit **à partir du dessin exact du jeu** (`rdBossBody`), donc des 21 boss actuels : silhouette, couleurs, yeux, armure, cœur, tentacules, masque, etc.
 - **Relief 3D** : le dessin est échantillonné sur une grille de 96 × 96, les couleurs sont lissées, et chaque cellule reçoit une hauteur tirée de la distance au bord (transformée de chamelle). Le résultat est une surface continue, éclairée et ombrée par le moteur 3D (perspective, brouillard, tri en profondeur) qui tourne avec le boss — plus une image plate posée face caméra.

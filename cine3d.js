@@ -114,13 +114,10 @@ function drawCin(){const c=G.cin,t=c.t,T=c.T,d=c.d,k=c.k,E=c.E,ty=BA[d],cm=camFo
 
 /* v79 : le boss des cinématiques est le dessin du jeu sculpté en volume — relief 3D du sprite (silhouette, couleurs et profondeur tirées du modèle courant) */
 const VXC=[];
-function bossVox(d){
- if(VXC[d]!==undefined)return VXC[d];
- const N=96,SZ=240,c=mkc(SZ,SZ),x=c.getContext('2d'),col=d==20?'#7a4fd0':DUN[d][2];
- let ok=false;
- try{x.clearRect(0,0,SZ,SZ);ok=!!rdBossBody(d,x,{col,lt:mx(col,.5),md:mx(col,.1),dk:mx(col,-.55),ec:['#ffd24a','#ff5a3a','#7af','#f6f'][d%4],rd:rng(d*131+7),ol:'#0a0610'})}catch(e){ok=false}
- if(!ok){VXC[d]=null;return null}
- const sd=x.getImageData(0,0,SZ,SZ).data,cs=SZ/N,n2=N*N,mk=new Uint8Array(n2),cr=new Float32Array(n2),cg=new Float32Array(n2),cb=new Float32Array(n2);
+/* relief 3D générique : à partir d'un dessin (fond transparent), renvoie les facettes du volume */
+function reliefOf(cv,N,size,br){
+ const SZ=cv.width,x=cv.getContext('2d'),sd=x.getImageData(0,0,SZ,SZ).data,cs=SZ/N,n2=N*N,
+  mk=new Uint8Array(n2),cr=new Float32Array(n2),cg=new Float32Array(n2),cb=new Float32Array(n2);
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
   let cov=0,r=0,g=0,b=0,ws=0;
   for(let sy=0;sy<3;sy++)for(let sx=0;sx<3;sx++){
@@ -129,7 +126,7 @@ function bossVox(d){
   const k=j*N+i;
   if(cov>=3){mk[k]=1;ws=ws||1;cr[k]=r/ws;cg[k]=g/ws;cb[k]=b/ws}
  }
- /* lissage des couleurs (3x3 pondéré) : le relief reste massif au lieu de scintiller voxel par voxel */
+ /* lissage des couleurs (3x3 pondéré, deux passes) */
  const sr=new Float32Array(n2),sg=new Float32Array(n2),sb=new Float32Array(n2);
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(!mk[k])continue;let r=cr[k]*4,g=cg[k]*4,b=cb[k]*4,w=4;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const ii=i+dx,jj=j+dy;if(ii<0||jj<0||ii>=N||jj>=N)continue;const q=jj*N+ii;if(!mk[q])continue;r+=cr[q];g+=cg[q];b+=cb[q];w++}
@@ -137,31 +134,45 @@ function bossVox(d){
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(!mk[k])continue;let r=sr[k]*4,g=sg[k]*4,b=sb[k]*4,w=4;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const ii=i+dx,jj=j+dy;if(ii<0||jj<0||ii>=N||jj>=N)continue;const q=jj*N+ii;if(!mk[q])continue;r+=sr[q];g+=sg[q];b+=sb[q];w++}
   cr[k]=r/w;cg[k]=g/w;cb[k]=b/w}
+ /* distance au bord (chamfer), puis hauteur de relief */
  const D=new Float32Array(n2),NB=[[-1,0,3],[0,-1,3],[-1,-1,4],[1,-1,4],[-1,1,4],[1,1,4]];
  for(let k=0;k<n2;k++)D[k]=mk[k]?1e9:0;
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(!mk[k])continue;let v=D[k];for(const q2 of NB){const ii=i+q2[0],jj=j+q2[1];if(ii<0||jj<0||ii>=N||jj>=N)continue;const w=D[jj*N+ii]+q2[2];if(w<v)v=w}D[k]=v}
  for(let j=N-1;j>=0;j--)for(let i=N-1;i>=0;i--){const k=j*N+i;if(!mk[k])continue;let v=D[k];for(const q2 of NB){const ii=i-q2[0],jj=j-q2[1];if(ii<0||jj<0||ii>=N||jj>=N)continue;const w=D[jj*N+ii]+q2[2];if(w<v)v=w}D[k]=v}
  let dm=1;for(let k=0;k<n2;k++)if(D[k]>dm)dm=D[k];
-  const cell=7.6/N,ox=N/2,fc=[];
- /* surface : relief lissé (hauteur par cellule, sommets partagés) — pas de cubes, le boss reste le dessin du jeu en volume */
+ const cell=size/N,ox=N/2,fc=[],DP=size*.28;
  const ZC=new Float32Array((N+1)*(N+1));
  for(let cj=0;cj<=N;cj++)for(let ci=0;ci<=N;ci++){
   let z=0,w=0;
-  for(let dy=-1;dy<=0;dy++)for(let dx=-1;dx<=0;dx++){const i=ci+dx,j=cj+dy;if(i<0||j<0||i>=N||j>=N)continue;const k=j*N+i;if(!mk[k])continue;z+=2.1*Math.pow(Math.min(1,(D[k]-3)/Math.max(1,dm-3)),.55);w++}
+  for(let dy=-1;dy<=0;dy++)for(let dx=-1;dx<=0;dx++){const i=ci+dx,j=cj+dy;if(i<0||j<0||i>=N||j>=N)continue;const k=j*N+i;if(!mk[k])continue;z+=DP*Math.pow(Math.min(1,(D[k]-3)/Math.max(1,dm-3)),.55);w++}
   ZC[cj*(N+1)+ci]=w?z/w:0;
  }
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
   const k=j*N+i;if(!mk[k])continue;
-  const e=cell*.14,x0=(i-ox)*cell-e,x1=(i-ox)*cell+cell+e,y1=7.6-j*cell+e,y0=7.6-(j+1)*cell-e,
+  const e=cell*.14,x0=(i-ox)*cell-e,x1=(i-ox)*cell+cell+e,y1=size-j*cell+e,y0=size-(j+1)*cell-e,
    z00=ZC[j*(N+1)+i],z10=ZC[j*(N+1)+i+1],z11=ZC[(j+1)*(N+1)+i+1],z01=ZC[(j+1)*(N+1)+i],
    q=[[x0,y1,z00],[x1,y1,z10],[x1,y0,z11],[x0,y0,z01]],
    ux=q[1][0]-q[0][0],uy=q[1][1]-q[0][1],uz=q[1][2]-q[0][2],vx=q[3][0]-q[0][0],vy=q[3][1]-q[0][1],vz=q[3][2]-q[0][2],
    nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,nl=Math.hypot(nx,ny,nz)||1,
    sh2=Math.min(1.14,.74+.36*Math.abs(nz/nl)+.16*Math.max(0,ny/nl)),
-   cc=[Math.min(255,cr[k]*1.12*sh2),Math.min(255,cg[k]*1.12*sh2),Math.min(255,cb[k]*1.12*sh2)];
+   cc=[Math.min(255,cr[k]*(br||1.12)*sh2),Math.min(255,cg[k]*(br||1.12)*sh2),Math.min(255,cb[k]*(br||1.12)*sh2)];
   fc.push({q,c:cc,em:1,cx:(x0+x1)/2,cy:(y0+y1)/2,cz:(z00+z10+z11+z01)/4});
  }
- return VXC[d]={f:fc,cell};
+ return {f:fc,cell};
+}
+function bossVox(d){
+ if(VXC[d]!==undefined)return VXC[d];
+ const c=mkc(240,240),x=c.getContext('2d'),col=d==20?'#7a4fd0':DUN[d][2];
+ let ok=false;
+ try{x.clearRect(0,0,240,240);ok=!!rdBossBody(d,x,{col,lt:mx(col,.5),md:mx(col,.1),dk:mx(col,-.55),ec:['#ffd24a','#ff5a3a','#7af','#f6f'][d%4],rd:rng(d*131+7),ol:'#0a0610'})}catch(e){ok=false}
+ return VXC[d]=ok?reliefOf(c,96,7.6):null;
+}
+const MXC={};
+function mobVox(d,ty){
+ const k=d+ty;if(MXC[k]!==undefined)return MXC[k];
+ let cv=null;
+ try{cv=spr('mob_'+d+ty,()=>gMob(d,ty))}catch(e){}
+ return MXC[k]=cv?reliefOf(cv,96,2.3,1.5):null;
 }
 function boss3D(c,bd){const d=c.d,V=bossVox(d),a=bd.a==null?1:bd.a;
  if(!V||a<=.01)return;
@@ -172,64 +183,113 @@ function boss3D(c,bd){const d=c.d,V=bossVox(d),a=bd.a==null?1:bd.a;
 }
 
 const L3=(a,b,r0,r1,c,n,e)=>limb3(a,b,r0,r1,c,Math.min(n||5,5),e),Sp=(x,y,z,r,c,e,n,sy)=>sphere3(x,y,z,r,c,e,Math.min(n||6,6),sy);
-function hero3D(x,y,z,ry,h,s){const P=h.cur,k=.05,sin=Math.sin,cos=Math.cos,hy=(24-P.bo)*k,T=h.t2;TR={x,y,z,ry,s:s||1,pz:HZ};
- const pant=[34,44,68],pant2=[24,32,52],coat=[28,70,108],coat2=[20,52,84],teal=[34,128,152],teal2=[22,96,122],gold=[226,188,96],steel=[168,184,206],steel2=[120,136,160],red=[190,48,58],boot=[88,56,32],leather=[96,62,34],sh=[sin(P.ln)*17*k,hy+cos(P.ln)*17*k,0],hd=[sh[0]+sin(P.ln+P.hd)*8*k,sh[1]+cos(P.ln+P.hd)*8*k+.12,0],wv=h.sv*.004+P.cl*.1;
- // jambes : cuisse, genouillère, tibia, botte
- for(const[sd,ta,ka] of[[-1,P.ta,P.ka],[1,P.tb,P.kb]]){const kn=[sin(ta)*11*k,hy-cos(ta)*11*k,sd*.3],ft=[kn[0]+sin(ta-ka)*11*k,kn[1]-cos(ta-ka)*11*k,sd*.3];L3([0,hy,sd*.3],kn,.2,.15,sd<0?pant2:pant,7);Sp(kn[0]+.04,kn[1],kn[2],.15,steel2,0,6);L3(kn,ft,.15,.12,sd<0?pant2:pant,7);L3([kn[0]+(ft[0]-kn[0])*.2,kn[1]+(ft[1]-kn[1])*.2,kn[2]],[kn[0]+(ft[0]-kn[0])*.75,kn[1]+(ft[1]-kn[1])*.75,kn[2]],.17,.15,steel2,7);L3([ft[0],ft[1]+.12,ft[2]],[ft[0]+.04,ft[1]-.02,ft[2]],.17,.16,boot,7);box3(ft[0]+.16,ft[1]-.06,ft[2],.46,.11,.28,[44,26,14],0);L3([ft[0],ft[1]+.02,ft[2]],[ft[0]+.34,ft[1],ft[2]],.14,.11,boot,6)}
- // cape : bandes avec ourlet dentelé
- for(let i=0;i<4;i++){const z0=-.42+i*.21,z1=z0+.21,by=.1+(i%2)*.2,sy=sin(T*3+i*1.3)*.06;pf([[sh[0]-.08,sh[1]-.04,z0],[sh[0]-.08,sh[1]-.04,z1],[-.26-wv-.08*i%2+sy,by,z1],[-.26-wv+sy,.12+((i+1)%2)*.2,z0]],i%2?teal2:teal,0,0)}
- for(let i=0;i<3;i++)L3([sh[0]-.08,sh[1]-.04,-.3+i*.3],[-.2-wv*.8,.5,-.3+i*.3],.025,.02,[16,70,92],3);
- // torse : tunique, plastron, ceinture, bourse, fourreau
- L3([0,hy,0],sh,.36,.44,coat,8);L3([.08,hy+.25,0],[sh[0]+.1,sh[1]-.08,0],.3,.38,steel,8);L3([.1,hy+.55,0],[sh[0]+.12,sh[1]-.05,0],.05,.07,gold,5,.2);
- box3(0,hy-.05,0,.64,.12,.82,leather,0);box3(.34,hy-.04,0,.1,.14,.2,gold,.2);box3(.05,hy-.3,.46,.2,.22,.14,[70,44,22],0);L3([-.1,hy+.05,-.44],[-.62,hy-.62,-.5],.09,.07,[44,30,22],5);Sp(-.62,hy-.64,-.5,.08,gold,0,5);
- // tête : capuche, visage sombre, yeux, mèches
- Sp(hd[0],hd[1],0,.35,[34,98,124],0,10);L3([hd[0]-.1,hd[1]+.2,0],[hd[0]-.52-wv*.4,hd[1]-.05+sin(T*3)*.04,0],.2,.04,[26,80,104],6);Sp(hd[0]+.2,hd[1]-.02,0,.23,[8,11,18],0,8);Sp(hd[0]+.34,hd[1]+.03,.1,.055,[150,255,255],1,5);Sp(hd[0]+.34,hd[1]+.03,-.1,.055,[150,255,255],1,5);
- for(let i=0;i<3;i++)L3([hd[0]-.05,hd[1]+.32,-.1+i*.1],[hd[0]-.34-wv*.3,hd[1]+.12+sin(T*4+i)*.04,-.14+i*.14],.03,.01,[238,244,252],3);
- // foulard
- let q0=[sh[0],sh[1]+.05,0];for(let i=0;i<5;i++){const q1=[q0[0]-.32-wv*.5,q0[1]+Math.sin(T*5+i)*.1-.03,Math.sin(T*3+i)*.1];L3(q0,q1,.085-i*.006,.08-i*.006,i%2?[210,60,70]:red,4);q0=q1}
- // bras, épaulières, avant-bras blindés, gants, arme
- for(const[sd,sa,ea,wp] of[[-1,P.sb,P.eb,0],[1,P.sa,P.ea,1]]){const sp=[sh[0],sh[1]-.05,sd*.5],el=[sp[0]+sin(sa)*8*k,sp[1]-cos(sa)*8*k,sd*.55],a2=sa+ea,hnd=[el[0]+sin(a2)*8*k,el[1]-cos(a2)*8*k,sd*.55];L3(sp,el,.13,.115,sd<0?coat2:coat,7);L3(el,hnd,.115,.1,sd<0?coat2:coat,7);L3([el[0]+(hnd[0]-el[0])*.25,el[1]+(hnd[1]-el[1])*.25,el[2]],[el[0]+(hnd[0]-el[0])*.8,el[1]+(hnd[1]-el[1])*.8,el[2]],.13,.12,steel2,7);Sp(hnd[0],hnd[1],hnd[2],.1,leather,0,6);
-  Sp(sp[0],sp[1]+.08,sd*.5,.25,steel,0,8,.8);L3([sp[0],sp[1]+.16,sd*.5],[sp[0]+.02,sp[1]-.04,sd*.5],.22,.24,gold,8,.15);
-  if(wp){const a=a2+P.wp,wk=h.wk,L={'Dague':.75,'Hache':1.3,'Lance':2.3}[wk]||1.5,dx=sin(a),dy=cos(a),at=u=>[hnd[0]+dx*u,hnd[1]+dy*u,hnd[2]];
-   if(wk=='Hache'){L3(at(-.2),at(L),.055,.055,[112,76,42],5);const a0=at(L*.68),a1=at(L*.98);pf([[a0[0],a0[1],a0[2]],[a1[0],a1[1],a1[2]],[a1[0]+dx*.1-dy*.1,a1[1]+dy*.1+dx*.1,a1[2]+.42],[a0[0]-dy*.05,a0[1]+dx*.05,a0[2]+.5]],steel,.1);pf([[a0[0],a0[1],a0[2]],[a1[0],a1[1],a1[2]],[a1[0]+dx*.1-dy*.1,a1[1]+dy*.1+dx*.1,a1[2]+.42],[a0[0]-dy*.05,a0[1]+dx*.05,a0[2]+.5]].reverse(),steel2,0)}
-   else if(wk=='Lance'){L3(at(-.3),at(L),.05,.05,[112,76,42],5);const b0=at(L),b1=at(L+.5);pf([[b0[0],b0[1],b0[2]+.1],[b0[0],b0[1],b0[2]-.1],[b1[0],b1[1],b1[2]]],[236,244,255],.35)}
-   else{const w=wk=='Dague'?.07:.1,b0=at(.22),m0=at(L*.86),t0=at(L);L3(at(-.22),at(.1),.05,.05,leather,5);Sp(at(-.24)[0],at(-.24)[1],hnd[2],.07,gold,0,5);L3([b0[0]-dy*.0,b0[1],b0[2]-.2],[b0[0],b0[1],b0[2]+.2],.045,.045,gold,5);
-    pf([[b0[0],b0[1],b0[2]+w],[b0[0],b0[1],b0[2]-w],[m0[0],m0[1],m0[2]-w*.9],[m0[0],m0[1],m0[2]+w*.9]],[238,244,252],.4);pf([[m0[0],m0[1],m0[2]+w*.9],[m0[0],m0[1],m0[2]-w*.9],[t0[0],t0[1],t0[2]]],[250,252,255],.5);pf([[b0[0],b0[1],b0[2]+w*.15],[b0[0],b0[1],b0[2]-w*.15],[m0[0],m0[1],m0[2]-w*.15],[m0[0],m0[1],m0[2]+w*.15]],[150,166,190],.1)}}}
+function hero3D(x,y,z,ry,h,s){
+ /* v80 : héros refait sur un squelette aux proportions humaines (1,75 unité), habillé comme le sprite du jeu */
+ const P=h.cur,sin=Math.sin,cos=Math.cos,T=h.t2,
+  HY=.92-P.bo*.003,SY=1.34-P.bo*.003,HDY=SY+.20,                       // hanches, épaules, tête
+  sh=[sin(P.ln)*.10+sin(P.hd)*.02,SY,0],
+  hd2=[sh[0]+sin(P.ln+P.hd)*.10,HDY+.02,0],
+  coat=[36,116,146],coatD=[18,74,100],coatL=[96,204,228],steel=[182,202,226],steelD=[100,118,146],
+  gold=[232,194,102],goldD=[150,116,42],red=[202,58,68],redD=[124,28,40],boot=[110,76,48],bootD=[54,34,18],
+  leather=[96,64,38],pant=[40,54,80],pantD=[22,30,48],dark=[8,11,20],glowC=[150,255,255],hair=[238,244,252],
+  wv=h.sv*.0035+P.cl*.05, L3=(a,b,r0,r1,c,n,e)=>limb3(a,b,r0,r1,c,Math.min(n||6,6),e),
+  Sp=(x2,y2,z2,r,c,e,n,sy)=>sphere3(x2,y2,z2,r,c,e,Math.min(n||6,6),sy);
+ TR={x,y,z,ry,s:s||1,pz:HZ};
+ const TH=.46,SH=.45,AU=.33,AF=.31;
+ /* ---- jambes : cuisse, genouillère, tibia blindé, botte à anneau doré ---- */
+ const leg=(ta,ka,sd,front)=>{const kn=[sin(ta)*TH,HY-cos(ta)*TH,sd*.10],ft=[kn[0]+sin(ta-ka)*SH,kn[1]-cos(ta-ka)*SH,kn[2]],
+   c1=front?pant:pantD;
+  L3([0,HY,sd*.10],kn,.085,.072,c1,6);
+  Sp(kn[0],kn[1],kn[2],.078,steel,0,6);
+  L3([kn[0],kn[1],kn[2]],ft,.072,.062,c1,6);
+  L3([kn[0]+(ft[0]-kn[0])*.22,kn[1]+(ft[1]-kn[1])*.22,kn[2]],[kn[0]+(ft[0]-kn[0])*.9,kn[1]+(ft[1]-kn[1])*.9,kn[2]],.082,.068,steelD,6);
+  L3([ft[0],ft[1]+.02,ft[2]],[ft[0]+.14,ft[1]-.02,ft[2]],.075,.062,boot,6);
+  L3([ft[0]+.02,ft[1]-.02,ft[2]],[ft[0]+.15,ft[1]-.03,ft[2]],.075,.05,bootD,4);
+  L3([ft[0]+.03,ft[1]+.05,ft[2]],[ft[0]+.11,ft[1]+.04,ft[2]],.078,.072,gold,4);};
+ /* ---- bras : épaule, manche, avant-bras blindé, anneaux dorés, gant ---- */
+ const arm=(sa,ea,sd,front)=>{const sp2=[sh[0],sh[1]-.02,sd*.16],el=[sp2[0]+sin(sa)*AU,sp2[1]-cos(sa)*AU,sp2[2]],
+   a2=sa+ea,hn=[el[0]+sin(a2)*AF,el[1]-cos(a2)*AF,el[2]],c1=front?coat:coatD;
+  L3(sp2,el,.075,.065,c1,6);
+  Sp(el[0],el[1],el[2],.068,c1,0,5);
+  L3(el,hn,.068,.058,c1,6);
+  L3([el[0]+(hn[0]-el[0])*.25,el[1]+(hn[1]-el[1])*.25,el[2]],[el[0]+(hn[0]-el[0])*.86,el[1]+(hn[1]-el[1])*.86,el[2]],.074,.062,steel,6);
+  for(const q of[.36,.68]){const px=el[0]+(hn[0]-el[0])*q,py=el[1]+(hn[1]-el[1])*q;Sp(px,py,el[2],.07,gold,0,5)}
+  Sp(hn[0],hn[1],hn[2],.06,leather,0,6);
+  /* épaulière d'acier bordée d'or */
+  Sp(sp2[0],sp2[1]+.03,sp2[2],.115,steel,0,6,.8);
+  L3([sp2[0]-.02,sp2[1]+.08,sp2[2]],[sp2[0]+.02,sp2[1]-.03,sp2[2]],.105,.11,gold,6,.15);
+  if(front){const a=a2+P.wp,wk=h.wk,dx=sin(a),dy=-cos(a),per=[-dy,dx],at=q=>[hn[0]+dx*q,hn[1]+dy*q,hn[2]],
+   long=wk=='Dague'?.55:wk=='Lance'?1.5:.92,w=wk=='Dague'?.030:.046;
+   if(wk=='Hache'){L3(at(-.14),at(long*.6),.032,.032,boot,5);const a0=at(long*.64),a1=at(long*.98);
+    pf([[a0[0],a0[1],a0[2]],[a1[0],a1[1],a1[2]],[a1[0]+per[0]*.26,a1[1]+per[1]*.26,a1[2]+.30],[a0[0]+per[0]*.18,a0[1]+per[1]*.18,a0[2]+.33]],steel,.1);
+    pf([[a0[0],a0[1],a0[2]],[a1[0],a1[1],a1[2]],[a1[0]+per[0]*.26,a1[1]+per[1]*.26,a1[2]+.30],[a0[0]+per[0]*.18,a0[1]+per[1]*.18,a0[2]+.33]].reverse(),steelD,0)}
+   else if(wk=='Lance'){L3(at(-.18),at(long),.028,.028,boot,5);const b0=at(long),b1=at(long+.34);
+    pf([[b0[0],b0[1],b0[2]+.06],[b0[0],b0[1],b0[2]-.06],[b1[0],b1[1],b1[2]]],[236,244,255],.35);Sp(b0[0],b0[1],b0[2],.045,gold,0,5)}
+   else{const b0=at(.05),m0=at(long*.80),t0=at(long);
+    L3(at(-.07),at(.04),.030,.030,leather,5);
+    Sp(at(-.08)[0],at(-.08)[1],hn[2],.05,gold,0,6);
+    L3([b0[0]-per[0]*.15,b0[1]-per[1]*.15,b0[2]],[b0[0]+per[0]*.15,b0[1]+per[1]*.15,b0[2]],.038,.038,gold,4);
+    /* lame à quatre pans : visible de face comme de profil */
+    L3(b0,m0,w,w,[230,240,252],4,.35);
+    L3([b0[0]+per[0]*w*.6,b0[1]+per[1]*w*.6,b0[2]+w*.6],[m0[0],m0[1],m0[2]+w*.6],w*.28,w*.22,[252,254,255],3,.55);
+    L3(m0,t0,w*.96,.012,[250,252,255],4,.5);
+    L3([b0[0]+per[0]*.012,b0[1]+per[1]*.012,b0[2]+w],[m0[0],m0[1],m0[2]+w],.012,.010,[214,42,58],3,.9)}}};
+ /* ---- cape : cinq lames d'étoffe, doublure claire, ourlet doré ---- */
+ for(let i2=0;i2<5;i2++){const z0=(-.14+i2*.07),sw=Math.sin(T*2.4+i2*.8)*.012+wv*(.5+i2*.1),
+  top=[sh[0]-.05,sh[1]+.02,z0],mid=[sh[0]-.20-sw,HY*.72,z0*.9],bot=[sh[0]-.30-sw*1.5,.16+(i2%2)*.05,z0*1.15];
+  L3(top,mid,.105,.115,i2%2?coatD:coat,4);
+  L3(mid,bot,.115,.10,i2%2?coat:coatD,4);
+  L3([bot[0]+.01,bot[1]-.04,bot[2]],[bot[0]+.05,bot[1]-.10,bot[2]],.10,.03,i2%2?coatL:coatD,4);
+  if(i2%2==0)L3([bot[0]+.02,bot[1]-.09,bot[2]],[bot[0]+.055,bot[1]-.12,bot[2]],.085,.022,gold,4)}
+ /* ---- torse, plastron, ceinture, tassettes ---- */
+ L3([0,HY,0],[sh[0],sh[1]+.03,0],.135,.175,coat,6);
+ L3([.03,HY-.02,0],[sh[0]+.05,sh[1]-.05,0],.15,.19,steel,6);
+ L3([.10,HY-.02,0],[sh[0]+.12,sh[1]-.07,0],.022,.028,gold,4);
+ L3([.07,HY-.02,-.10],[sh[0]+.09,sh[1]-.06,-.10],.016,.02,goldD,3);
+ L3([.07,HY-.02,.10],[sh[0]+.09,sh[1]-.06,.10],.016,.02,goldD,3);
+ Sp(sh[0]*.4+.07,HY+(sh[1]-HY)*.32,.10,.045,gold,.8,5);
+ box3(0,HY-.09,0,.30,.055,.20,leather,0);
+ box3(sh[0]*0+.15,HY-.10,0,.05,.07,.075,gold,.3);
+ box3(.05,HY-.24,.12,.09,.10,.06,bootD,0);
+ for(const sd of[-1,1]){box3(sd*.10,HY-.26,.10,.12,.14,.05,steelD,0);
+  box3(sd*.10,HY-.10,.10,.12,.025,.05,gold,.25)}
+ /* ---- écharpe : quatre segments qui retombent en ondulant ---- */
+ let q0=[sh[0]-.03,sh[1]+.02,0];
+ for(let i2=0;i2<5;i2++){const q1=[q0[0]-(.15+i2*.02),q0[1]-(.05+i2*.045)+Math.sin(T*5+i2*1.2)*.016,q0[2]+Math.sin(T*3.4+i2*.8)*.035];
+  L3(q0,q1,.045-i2*.006,.041-i2*.006,i2%2?red:redD,4);q0=q1}
+ /* ---- tête : capuche, visage d'ombre, yeux lumineux, houppette, pointe ---- */
+ const hc=hd2;
+ Sp(hc[0]-.01,hc[1],hc[2],.155,coat,0,6,1.05);
+ Sp(hc[0]+.055,hc[1],hc[2],.105,dark,0,6);
+ L3([hc[0]-.05,hc[1]+.13,hc[2]],[hc[0]-.17,hc[1]+.09,hc[2]],.085,.022,coatD,4);
+ L3([hc[0]+.01,hc[1]+.05,hc[2]+.12],[hc[0]+.04,hc[1]-.01,hc[2]+.145],.02,.012,gold,3);
+ L3([hc[0]+.01,hc[1]+.05,hc[2]-.12],[hc[0]+.04,hc[1]-.01,hc[2]-.145],.02,.012,gold,3);
+ Sp(hc[0]+.115,hc[1]+.02,.037,.020,glowC,1,6);
+ Sp(hc[0]+.115,hc[1]+.02,-.037,.020,glowC,1,6);
+ for(let i2=0;i2<4;i2++)L3([hc[0]-.03,hc[1]+.10,-.045+i2*.03],[hc[0]-.13-wv*.1,hc[1]+.05+Math.sin(T*4+i2)*.01,-.05+i2*.033],.02,.005,hair,3);
+ /* ---- ordre de dessin : cape, bras arrière, jambe arrière, torse, jambe avant, bras avant ---- */
+ arm(P.sb,P.eb,-1,false);leg(P.tb,P.kb,-1,false);leg(P.ta,P.ka,1,true);arm(P.sa,P.ea,1,true);
  TR=null}
 
 /* ====== v16 : monstres en 3D pour la kill cam ====== */
-function mob3D(c,s,kz,wu,st,rc){const d=c.d,f=FAM[d],t=c.t,cas=s.t=='s',c0=DUN[d][2]=='#000000'?'#4a2a6a':DUN[d][2],m=rgb(mixc(FB[f],c0,.45)),l=mc(m,[255,255,255],.3),k=mc(m,[0,0,0],.45),dk=mc(m,[0,0,0],.7),ey=rgb(FE[f]),bone=[233,225,200],sw=(i,a)=>Math.sin(t*3+i)*a,cr=1-.16*wu*(1-st);
- TR={x:0,y:0,z:kz,ry:0,s:(f==2?1.15:1)};const E=(x,y,z,r)=>Sp(x,y,z,r,ey,1,6);
- if(cas){const rb=mc(m,[40,50,90],.4);prism3(0,0,0,1.05,.32,2.3,rb,10);L3([.3,1.9,.2],[.9,2.4,.7],.17,.12,rb,6);L3([-.3,1.9,.2],[-.8,1.2,.7],.17,.12,rb,6);L3([1,0,.7],[.95,3.3,.7],.05,.05,[90,62,36],5);
-  if(f==0){Sp(0,2.65,0,.4,bone,0,8);for(const sd of[-1,1]){L3([sd*.25,2.9,0],[sd*.6,3.5,0],.05,.03,bone,4);L3([sd*.6,3.5,0],[sd*.75,3.9,0],.04,.02,bone,4)}E(-.15,2.65,.34,.06);E(.15,2.65,.34,.06)}
-  else if(f==1){Sp(0,2.65,0,.42,l,0,8,.9);for(let i=0;i<4;i++)L3([-.22+i*.15,2.4,.2],[-.3+i*.2+sw(i,.08),1.8,.25],.06,.02,k,4);E(-.16,2.7,.36,.07);E(.16,2.7,.36,.07)}
-  else if(f==2){box3(0,2.35,0,.7,.7,.7,[170,184,208]);box3(-.26,2.62,.36,.52,.1,.04,ey,1);box3(0,3.05,0,.1,.3,.2,[210,70,50])}
-  else if(f==3){Sp(0,2.7,0,.46,mc(m,[0,0,0],.3),0,8);Sp(0,2.66,.12,.32,[4,5,10],0,8);E(-.12,2.7,.4,.06);E(.12,2.7,.4,.06)}
-  else if(f==4){Sp(0,2.65,0,.4,[110,170,80],0,8);for(let i=0;i<6;i++){const a=i*1.047;prism3(Math.cos(a)*.3,2.85+Math.sin(a)*.1,Math.sin(a)*.3,.08,0,.5,[190,230,120],4)}E(-.14,2.65,.34,.06);E(.14,2.65,.34,.06)}
-  else if(f==5){Sp(0,2.65,0,.4,bone,0,8);box3(-.2,2.2,.12,.4,.2,.1,bone);E(-.14,2.7,.34,.07);E(.14,2.7,.34,.07)}
-  else if(f==6){Sp(0,2.65,0,.4,[200,80,70],0,8);for(const sd of[-1,1])prism3(sd*.26,2.9,0,.07,0,.6,bone,4);E(-.14,2.7,.34,.07);E(.14,2.7,.34,.07)}
-  else{Sp(0,2.65,0,.46,[16,8,30],0,8);E(-.14,2.7,.38,.06);E(.14,2.7,.38,.06);E(0,2.5,.4,.05)}
-  S3.push({im:glow(FE[f]),p:tp([.95,3.4,.7]),w:2.2+Math.sin(t*6)*.2,h:2.2,a:.95,add:1})}
- else if(f==0){const b=cr;Sp(0,1.05*b,0,1,l,0,10,.78);Sp(0,1.55*b,.95,.6,m,0,8);box3(-.2,1.2*b,1.35,.4,.3,.4,k);for(const sd of[-1,1]){prism3(sd*.38,1.95*b,.9,.2,0,.55,k,3);L3([sd*.6,.7,.5],[sd*.7,0,.8],.28,.2,m,6);L3([sd*.6,.7,-.4],[sd*.7,0,-.5],.28,.2,m,6);E(sd*.28,1.7*b,1.38,.09);prism3(sd*.14,1.2*b,1.62,.05,0,.28,[250,245,225],4)}for(let i=0;i<6;i++)prism3(0,1.7*b-i*.03,-.6+i*.28,.12,0,.35,dk,3)}
- else if(f==1){const b=cr;Sp(0,1.7*b,0,1.15,l,0,10,.82);for(let i=0;i<7;i++){const a=i*.9,r=.7;let p0=[Math.cos(a)*r*.6,1.3,Math.sin(a)*r*.6];for(let j=0;j<4;j++){const p1=[p0[0]+Math.cos(a)*.4+sw(i+j,.18),p0[1]-.42,p0[2]+Math.sin(a)*.4+sw(i+j+2,.18)];L3(p0,p1,.17-.03*j,.14-.03*j,k,5);p0=p1}}Sp(-.4,1.9*b,.95,.26,ey,.9,6);Sp(.4,1.9*b,.95,.26,ey,.9,6);Sp(-.4,1.9*b,1.1,.1,[4,4,4],0,5);Sp(.4,1.9*b,1.1,.1,[4,4,4],0,5)}
- else if(f==2){const b=cr;box3(-.35,0,0,.5,.9,.5,k);box3(.35,0,0,.5,.9,.5,k);box3(0,.9*b,0,1.5,1.5*b,.95,l);box3(-1.05,1.9*b,0,.65,.65,.7,m);box3(1.05,1.9*b,0,.65,.65,.7,m);for(const sd of[-1,1]){box3(sd*1.15,.8*b,.25+(sd>0?sw(1,.1):0),.6,.95,.6,m);box3(sd*1.15,.2,.3,.75,.7,.7,k)}box3(0,2.4*b,0,.78,.7,.7,l);box3(-.3,2.7*b,.36,.6,.1,.04,ey,1);box3(-.05,1.2*b,.48,.1,.9,.04,ey,1);box3(-.4,1.6*b,.48,.5,.08,.04,ey,1)}
- else if(f==3){const b=cr;prism3(0,0,0,1.2,.4,2.4*b,mc(m,[255,255,255],.1),9);Sp(0,2.55*b,0,.55,mc(m,[0,0,0],.2),0,8);Sp(0,2.5*b,.2,.38,[4,5,10],0,8);E(-.14,2.55*b,.5,.07);E(.14,2.55*b,.5,.07);for(const sd of[-1,1]){L3([sd*.45,1.9,.1],[sd*.9,1.3,.9+(sd>0?sw(1,.1):0)],.14,.08,dk,5);for(let j=-1;j<=1;j++)L3([sd*.9,1.3,.9],[sd*.9+j*.1,1.05,1.2],.03,.01,[220,216,235],3)}}
- else if(f==4){const b=cr;Sp(0,1.2*b,0,1.05,l,0,10,.95);for(let i=0;i<12;i++){const a=i*.52,r=.9;prism3(Math.cos(a)*r*.7,1.2+Math.sin(i*1.7)*.4,Math.sin(a)*r*.7,.16,0,.75,[190,226,120],4)}box3(-.5,.6,.85,1,.45,.3,[30,4,10]);for(let i=0;i<5;i++)prism3(-.4+i*.2,1.05,1.04,.05,0,.2,[250,245,225],3);E(-.35,1.75,.9,.12);E(.35,1.75,.9,.12);for(let i=0;i<4;i++){const sd=i<2?-1:1,o=(i%2)*.3;L3([sd*(.4+o),.3,.2],[sd*(1+o),0,.3+sw(i,.1)],.14,.09,m,5)}}
- else if(f==5){const b=cr;for(const sd of[-1,1]){L3([sd*.25,1,0],[sd*.3,0,.05],.09,.07,bone,5);L3([sd*.55,1.9,0],[sd*.85,1.2,.5+(sd>0?sw(1,.1):0)],.08,.06,bone,5);for(let j=-1;j<=1;j++)L3([sd*.85,1.2,.5],[sd*(.85+j*.08),.95,.7],.03,.01,bone,3)}L3([0,1,0],[0,2.1*b,0],.1,.09,bone,5);for(let i=0;i<4;i++)box3(-.4,1.2+i*.22,.05,.8,.06,.25,bone);prism3(0,.6,0,.7,.3,1.2,[60,40,44],7);Sp(0,2.5*b,.05,.38,bone,0,8);box3(-.2,2.22*b,.1,.4,.16,.2,bone);E(-.14,2.55*b,.34,.07);E(.14,2.55*b,.34,.07)}
- else if(f==6){const b=cr,fl=sw(0,.35);Sp(0,1.1*b,0,.65,l,0,8,1.2);Sp(0,2.05*b,.08,.45,l,0,8);for(const sd of[-1,1]){prism3(sd*.3,2.3*b,0,.09,0,.65,bone,4);L3([sd*.4,1.6,-.1],[sd*1.9,2.4+fl*sd,-.3],.1,.03,k,4);L3([sd*1.9,2.4+fl*sd,-.3],[sd*2.4,1.3,-.3],.05,.02,k,3);pf([[sd*.4,1.6,-.1],[sd*1.9,2.4+fl*sd,-.3],[sd*2.4,1.3,-.3],[sd*1.4,1,-.2]],mc(m,[0,0,0],.2),0);L3([sd*.25,.5,0],[sd*.3,0,.2],.14,.1,m,5)}E(-.17,2.1*b,.4,.07);E(.17,2.1*b,.4,.07);L3([0,.5,-.4],[-.5,.2,-1.1],.1,.05,dk,4)}
- else{const b=cr;Sp(0,1.9*b,0,1.1,[22,12,44],0,10);for(let r=0;r<2;r++)for(let i=0;i<18;i++){const a=i/18*6.283+t*(r?-.7:.7);box3(Math.cos(a)*(1.7+r*.4),1.9+Math.sin(a)*(.45+r*.15),Math.sin(a)*(1.7+r*.4),.14,.14,.14,ey,.9)}for(const[x0,y0] of[[-.35,2],[.35,2],[0,1.6],[0,2.4]])E(x0,y0*b,.98,.12);for(let i=0;i<6;i++){const a=i*1.047;let p0=[Math.cos(a)*.5,1,Math.sin(a)*.5];for(let j=0;j<3;j++){const p1=[p0[0]+Math.cos(a)*.3+sw(i+j,.15),p0[1]-.4,p0[2]+Math.sin(a)*.3];L3(p0,p1,.12-.03*j,.09-.03*j,dk,4);p0=p1}}}
- TR=null}
-
+/* v80 : la kill cam utilise le dessin du monstre du jeu, en relief 3D (comme le boss) */
+function mob3D(c,s,kz,wu,st,rc){
+ const ty=s.t=='s'?'s':'c',V=mobVox(c.d,ty);if(!V)return;
+ const t=c.t,a=Math.min(1,wu*1.6+ .2),lean=(1-st)*.22*Math.min(1,wu*2),bob=Math.sin(t*6)*.025*st;
+ TR={x:0,y:bob,z:kz,ry:-Math.PI/2,s:1+.02*Math.sin(t*5),pz:lean};
+ for(const f of V.f)pf(f.q,f.c,f.em,1);
+ TR=null;
+}
 /* ====== v15 : kill cam (le tueur refait l'attaque fatale, puis le héros s'effondre) ====== */
 function killScene(c,bb){const t=c.t,s=c.src||{k:'mob',t:'c'},d=c.d,boss=s.k=='boss',trap=s.k=='trap',col=boss?BF[BA[d]][0]:trap?'#ff9a4a':(s.t=='s'?'#c9a0ff':'#ff6a4a'),
  ranged=trap||(s.k=='mob'&&s.t=='s')||(boss&&s.a!='contact'&&s.a!='charge'),wu=sm(t/1.2),st=sm((t-1.2)/.3),rc=sm((t-1.9)/1.4);
  let kz=boss?-8:-6;if(!ranged)kz=lp(lp(kz,-1.6,st),-4.6,rc);
  if(boss){boss3D(c,{y:0,a:1,sc:1+.1*wu*(1-st),z:kz});bb(glow(col),[0,3.4,kz],lp(4,13,wu)*(1-rc*.8),lp(4,13,wu)*(1-rc*.8),.55*wu*(1-rc),1);
   if(ranged&&(s.a=='ring'||s.a=='wave')&&t>1.2){const r=(t-1.2)*8;for(let k=0;k<20;k++){const a1=k/20*6.283,a2=(k+1)/20*6.283;F3.push({p:[[Math.cos(a1)*r,.05,kz+Math.sin(a1)*r],[Math.cos(a2)*r,.05,kz+Math.sin(a2)*r],[Math.cos(a2)*(r+.7),.05,kz+Math.sin(a2)*(r+.7)],[Math.cos(a1)*(r+.7),.05,kz+Math.sin(a1)*(r+.7)]],c:rgb(col.length==7?col:'#ffd0a0'),em:.9})}}}
- else if(!trap){mob3D(c,s,kz,wu,st,rc);bb(glow(col),[0,1.8,kz],5*wu*(1-rc),5*wu*(1-rc),.5*wu*(1-rc),1)}
+ else if(!trap){mob3D(c,s,kz,wu,st,rc);bb(glow(col),[0,1.15,kz-.9],2.4*wu*(1-rc*.8),2.4*wu*(1-rc*.8),.20*wu*(1-rc),1)}
  if(ranged&&t>1.2&&t<1.62){const u=cp((t-1.2)/.4,0,1);for(let j=-2;j<=2;j++){if(!boss&&!trap&&j!=0)continue;if(trap&&j!=0&&Math.abs(j)>1)continue;
    for(let q=0;q<4;q++){const uu=Math.max(0,u-q*.07),x=trap?lp(j<0?-9:9,0,uu)*(j==0?1:1):j*.9*(1-uu*.8),z=trap?0:lp(kz+1,0,uu);bb(glow(col),[trap?x:x,1.7+(j==0?0:.15*j),trap?(j*.9):z],2.4-q*.4,2.4-q*.4,1-q*.22,1);if(q==0)bb(glow('#ffffff'),[x,1.7,trap?(j*.9):z],1,1,1,1)}}}
- if(t>1.6){const u=cp((t-1.6)/.6,0,1);bb(glow('#ffffff'),[0,1.8,0],lp(5,0,u),lp(5,0,u),1-u,1);for(let k=0;k<12;k++){const a=k*.524,r=u*2.6;bb(glow(col),[Math.cos(a)*r,1.8+Math.sin(a)*r,0],.55,.55,1-u,1)}}}
+ if(t>1.6){const u=cp((t-1.6)/.6,0,1);bb(glow('#ffffff'),[0,1.8,0],lp(3.2,0,u),lp(3.2,0,u),(1-u)*.7,1);for(let k=0;k<12;k++){const a=k*.524,r=u*2.6;bb(glow(col),[Math.cos(a)*r,1.8+Math.sin(a)*r,0],.55,.55,1-u,1)}}}
 
 /* ====== v18 : cinématique de mort des boss (saut, épée dans le point faible, salto arrière, explosion propre à chaque boss) ====== */
 const WP=[[0,3.2,1.6,'Cœur de bois','splinter',[110,210,100]],[0,5.6,2.6,'Œil central','water',[90,170,255]],[0,3,1.45,'Noyau en fusion','fire',[255,140,50]],[0,7.7,1.1,'Joyau de la mitre','light',[255,235,160]],[0,3.6,3.3,'Gemme du front','shatter',[200,120,255]],[0,3.2,1.6,'Bouton de rose','petal',[255,120,180]],[0,7.3,1.25,'Masque vierge','sand',[230,200,130]],[0,3.4,.9,'Faille du plastron','light',[200,230,255]],[0,3,1.45,'Engrenage maître','gear',[230,190,100]],[0,4,2.5,'Œil du dévoreur','implode',[180,140,255]],[0,5,1.5,'Nœud des fils','splinter',[190,110,210]],[0,4,.9,'Cadran du temps','gear',[255,215,100]],[0,4,2.5,'Faille centrale','shatter',[140,200,255]],[0,3,1.45,'Braise-mère','ash',[240,190,150]],[0,3.2,3.2,'Gorge du dragon','fire',[255,110,40]],[0,4.5,1.7,'Rune du reflet','shatter',[200,230,255]],[0,5.2,1.5,'Halo mourant','light',[255,233,160]],[0,4.5,1.7,'Cœur écarlate','blood',[220,40,60]],[0,3.4,.9,'Halo brisé','feather',[210,210,235]],[0,4.5,1.7,'Page blanche','light',[240,240,255]],[0,4,2.5,'Singularité','implode',[201,166,255]]];
