@@ -452,7 +452,10 @@ function rdSegAnimG(b,a,dt){const S=SGB[G.d];if(!S)return;const g=a.sg=a.sg||{};
   if(hh){s.v+=(pr.hit||-2.2);s.Y.v+=(pr.hity||0)}
   spg(s,t,pr.spr||90,pr.dmp||8,dt);spg(s.Y,dy,pr.spr||90,pr.dmp||8,dt)}}
 function rdBossSegG(b,a,z){const S=SGB[G.d];if(!S||!a.sg)return false;const im=spr('boss_'+G.d,()=>gBoss(G.d)),B=rdSegMake('boss_'+G.d,im,S,240),k=z/B.W,g=a.sg;
- for(const p of B.parts){const s=g[p.n]||{p:0,Y:{p:0}};X.save();X.scale(k,k);X.translate(p.pv[0],p.pv[1]);X.rotate(s.p);X.translate(0,s.Y.p);X.translate(-p.pv[0],-p.pv[1]);X.drawImage(p.c,p.x,p.y);X.restore()}return true}
+ /* v90 : les pièces sont dessinées dans l'espace du sprite (0..W) ; sans ce recentrage le boss
+    apparaissait décalé de z/2 vers le bas et la droite par rapport à son ancre, donc à sa hitbox. */
+ X.save();X.scale(k,k);X.translate(-B.W/2,-B.H/2);
+ for(const p of B.parts){const s=g[p.n]||{p:0,Y:{p:0}};X.save();X.translate(p.pv[0],p.pv[1]);X.rotate(s.p);X.translate(0,s.Y.p);X.translate(-p.pv[0],-p.pv[1]);X.drawImage(p.c,p.x,p.y);X.restore()}X.restore();return true}
 function rdMobSeg(e,dt){const S=SGF[FAM[G.d]];if(!S)return null;const im=spr('mob_'+G.d+e.t,()=>gMob(G.d,e.t)),Sg=rdSegMake('mob_'+G.d+e.t,im,S,128);
  const st=e.st,T=G.t,kw=st=='wind'?cl(e.stT/(e.t=='c'?.45:.55),0,1):0,ka=st=='atk'?1:0,hh=e.h>0&&!e.sgh;if(hh)e.sgh=1;if(e.h<=0)e.sgh=0;
  rdSegStep(e.sg,Sg,st,kw,ka,dt||.016,T,hh);return Sg}

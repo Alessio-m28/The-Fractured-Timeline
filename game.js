@@ -107,9 +107,46 @@ function enter(i,kn){document.getElementById('app').classList.add('playing');rdL
  const f=t=>{if(id!=lid)return;if(document.hidden){last=t;requestAnimationFrame(f);return}perfAdj(t-last);const dt=Math.min(.05,(t-last)/1000);last=t;if(G.cin)cinUpd(dt);else if(!G.paused)upd(dt);draw();requestAnimationFrame(f)};requestAnimationFrame(f)}
 function quit(){lid++;G=null;document.getElementById('ctl').classList.remove('cin')}
 function hurt(d,src){const p=G.p;if(p.inv>0||p.dash>0)return;if(S.tp)d=Math.round(d*TP_DMG);const dd=Math.max(1,d-bonus('def'));p.hp-=dd;p.inv=.8;p.hrt=0;G.room.bh=1;G.kx=0;G.ky=0;A.fx('hurt');vib(18);G.sh=Math.max(G.sh,6);G.hs=.06;G.hv=.55;G.slow=Math.max(G.slow||0,.12);G.dn.push({x:p.x,y:p.y-30,s:'-'+dd,t:0,col:'#ff8a8a'});for(let k=0;k<7;k++){const a=R(0,6.283),s=R(40,140);G.pt.push({x:p.x,y:p.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:R(.2,.45),c:k%2?'#ff6a6a':'#ffd0a0'})}if(p.hp<=0){p.hp=0;AC.ev('death');const s0=src||(G.room.bs&&G.room.bs.hp>0?{k:'boss',a:'fan'}:{k:'mob',t:'c'});G.cin=mkCin('kill',G.d);G.cin.src=s0;G.cin.nm=s0.k=='boss'?DUN[G.d][1]:s0.k=='trap'?'un piège de l\'énigme':s0.t=='s'?'un Lanceur de sorts':'un Fonceur';G.dead=0;hSet(p.h,'death')}else hSet(p.h,'hurt')}
+/* ====== v90 : la zone de touche des boss épouse le corps dessiné ======
+   Le sprite d'un boss remplit presque tout son cadre de 240 x 240 : un cercle fixe de 30 px
+   laissait l'épée entrer de 40 px dans le dessin avant de porter, et un contact à 46 px
+   laissait le héros traverser le boss sans dégât. On mesure donc une fois par donjon la masse
+   du corps (pixels opaques de rdBossBody), son centre et son étendue aux 90e centiles :
+   la zone de touche suit le dessin, y compris pendant les écarts d'animation. */
+const BHURT={};
+function bossBody(b){
+ const d=G.d;let E=BHURT[d];
+ if(!E){
+  try{
+   const c=mkc(240,240),x=c.getContext('2d');x.lineJoin=x.lineCap='round';
+   const col=d==20?'#7a4fd0':DUN[d][2],lt=mx(col,.5),md=mx(col,.1),dk=mx(col,-.55);
+   if(rdBossBody(d,x,{col,lt,md,dk,ec:['#ffd24a','#ff5a3a','#7af','#f6f'][d%4],rd:rng(d*131+7),ol:'#0a0610'})){
+    const W=c.width,Hh=c.height,px=x.getImageData(0,0,W,Hh).data,u=240/W,hx=new Float64Array(240),hy=new Float64Array(240);
+    let n=0,sx=0,sy=0;
+    for(let y=0;y<Hh;y++)for(let X2=0;X2<W;X2++)if(px[(y*W+X2)*4+3]>40){n++;sx+=X2*u;sy+=y*u}
+    if(n>64){
+     const cx=sx/n,cy=sy/n;
+     for(let y=0;y<Hh;y++)for(let X2=0;X2<W;X2++)if(px[(y*W+X2)*4+3]>40){const ax=Math.abs(X2*u-cx),ay=Math.abs(y*u-cy);hx[ax>239?239:ax|0]++;hy[ay>239?239:ay|0]++}
+     const q=h=>{let a=0;for(let i=0;i<240;i++){a+=h[i];if(a>=n*.9)return i+1}return 240};
+     E={cx:cx-120,cy:cy-120,rx:q(hx),ry:q(hy)};
+    }
+   }
+  }catch(e){}
+  if(!E)E={cx:0,cy:6,rx:72,ry:66};
+  BHURT[d]=E;
+ }
+ const a=b&&b.an,k=(d==20?190:150)/240,sx=a?a.sx.p:1,sy=a?a.sy.p:1,ox=a?a.ox.p:0,oy=a?a.oy.p:0;
+ return {x:b.x+E.cy*k*sy+oy,y:b.y-E.cx*k*sx-ox,rx:E.ry*k*sy,ry:E.rx*k*sx};
+}
+/* distance normalisée à l'ellipse (1 = bord du corps, pad = rayon ajouté) */
+function bossDist(h,x,y,pad){const dx=(x-h.x)/(h.rx+(pad||0)),dy=(y-h.y)/(h.ry+(pad||0));return Math.sqrt(dx*dx+dy*dy)}
+/* l'épée porte dès que sa portée touche le corps dessiné */
+function bossSword(h,x,y,rg){const gx=x-h.x,gy=y-h.y,gl=Math.hypot(gx,gy);if(gl<30)return true;
+ const nx=gx/gl,ny=gy/gl,nd=Math.sqrt((nx/h.rx)*(nx/h.rx)+(ny/h.ry)*(ny/h.ry));
+ return gl-1/nd<rg+5}
 function hit(t,d,dx,dy,cr){const o=G.room;if(cr==null)cr=CRIT;CRIT=0;const big=d>=dmgP()*wm().dm*2.5;if(t===o.bs&&t.iv>0){G.dn.push({x:t.x,y:t.y-20,s:'—',t:0,big:0});return}if(t!==o.bs&&(t.st=='tpout'||t.st=='tpin')){G.dn.push({x:t.x,y:t.y-20,s:'—',t:0,big:0});return}if(t!==o.bs){if(t.sh)d=Math.round(d*.4);if(t.k=='ch'&&t.st=='rec')d=Math.round(d*1.5);if(t.k=='he'&&t.st=='wind')t.cd=1.5}if(t!==o.bs&&t.hp>d&&!t.dead&&!(t.k=='ch'&&t.st=='atk')){t.st='hurt';t.stT=0}if(t===o.bs)d=Math.max(1,Math.round(d*BOSS_TAKE));t.hp-=d;t.h=.15;t.x=cl(t.x+dx*(big?14:8),BX0,BX1);t.y=cl(t.y+dy*(big?14:8),BY0,BY1);const wq=IT(S.eq.w),wc=(wq&&RC[wq.r])||'#ffcf8a';if(cr)A.fx('crit');else A.fx(big?'hitbig':'hit');
- G.hs=Math.max(G.hs,cr?.08:big?.09:.05);G.sh=Math.max(G.sh,cr?9.5:big?7:3.5);G.kx=dx;G.ky=dy;G.dn.push({x:t.x,y:t.y-20,s:Math.round(d),t:0,big,cr});
- rdHit(t.x,t.y,dx,dy,big,cr);const nk=(big?14:7)+(cr?9:0);for(let k=0;k<nk;k++){const a=cr?R(0,6.283):Math.atan2(dy,dx)+R(-.9,.9),s=R(80,cr?330:260);G.pt.push({x:t.x,y:t.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:R(.2,.5),c:cr?(k%3?'#fff6c8':'#ffffff'):(k%3?wc:(k%2?'#ffe9a0':'#ff8a5a'))})}
+ G.hs=Math.max(G.hs,cr?.08:big?.09:.05);G.sh=Math.max(G.sh,cr?9.5:big?7:3.5);G.kx=dx;G.ky=dy;const hb=t===o.bs?bossBody(t):null,ex=hb?hb.x:t.x,ey=hb?hb.y:t.y;G.dn.push({x:ex,y:ey-20,s:Math.round(d),t:0,big,cr});
+ rdHit(ex,ey,dx,dy,big,cr);const nk=(big?14:7)+(cr?9:0);for(let k=0;k<nk;k++){const a=cr?R(0,6.283):Math.atan2(dy,dx)+R(-.9,.9),s=R(80,cr?330:260);G.pt.push({x:ex,y:ey,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:R(.2,.5),c:cr?(k%3?'#fff6c8':'#ffffff'):(k%3?wc:(k%2?'#ffe9a0':'#ff8a5a'))})}
  if(t===o.bs){if(t.hp<=0&&!G.bossDead){if(G.secBoss){Best.boss('sec',G.d);exSecWin();return}G.bossDead=1;Best.boss(G.d);AC.ev('boss',G.d);G.dn.push({x:200,y:200,s:'+'+fmt(giveGold(100+G.d*40))+' ●',t:0,big:1});G.ep={t:0,s:LORE.d[G.d][5]};hSet(G.p.h,'victory');o.b.length=0;o.e.length=0;o.ch={x:200,y:300};G.ts=0;G.cin=mkCin('bkill',G.d);}}
  else if(t.hp<=0){t.dead=1;t.st='death';t.stT=0;exKill(t);Best.kill(t);rdDie(t.x,t.y);debris(t.x,t.y,t.k?KIND[t.k].col:FB[FAM[G.d]],14);G.slow=Math.max(G.slow||0,.08);for(let k=0;k<10;k++)G.pt.push({x:t.x,y:t.y,vx:R(-120,120),vy:R(-120,120),l:R(.3,.7),c:'#c9a6ff'});gain(4+G.d);AC.ev('kill');giveGold(3+Math.round(G.d*1.5));A.fx('mkill');if(!G.room.e.some(x=>!x.dead))setTimeout(()=>A.fx('door'),500);G.hs=.12;G.sh=Math.max(G.sh,6);if(Math.random()<.14){addC(Math.random()<.7?'heal':'vig',1);G.an={t:0,s:'Butin : potion'}}}}
 const ORB_COST=25;
@@ -225,15 +262,17 @@ function atk(heavy,tx,ty){const p=G.p;if(p.cd>0||G.dead||G.win||p.pa)return;if(h
  const st=heavy?'cast':(p.h.st=='atk1'&&p.h.t<.55?'atk2':'atk1');p.cd=(heavy?.5:.3*wm().cd)*(1-.06*T('ce'));if(heavy)p.en-=ORB_COST;hSet(p.h,st);p.pa={st,heavy:heavy?1:0};p.hv=0;if(!heavy)A.fx('swing')}
 /* boule d'énergie du héros (touche Boule) */
 function fireOrb(){AC.inc('orbs');const p=G.p,o=G.room;autoAim();const dm=Math.round(pdmg(2*ORB_RATIO)),cr=CRIT;CRIT=0;o.pb.push({x:p.x+p.fx*20,y:p.y+p.fy*20,vx:p.fx*420,vy:p.fy*420,d:dm,cr,t:0});A.fx('orb');G.sh=Math.max(G.sh,1.5);mobBurst(p.x+p.fx*20,p.y+p.fy*20,'#9fe8ff',8)}
-function orbBoom(q,e){const o=G.room,l=Math.hypot(q.vx,q.vy)||1;hit(e,q.d,q.vx/l,q.vy/l,q.cr);for(const t of[...o.e.filter(t=>!t.dead&&t!==e&&t.st!='tpout'&&t.st!='tpin'),...(o.bs&&o.bs.hp>0&&o.bs!==e?[o.bs]:[])])if(Math.hypot(t.x-q.x,t.y-q.y)<46)hit(t,Math.round(q.d*.5),(t.x-q.x)/l,(t.y-q.y)/l,q.cr);mobBurst(q.x,q.y,'#9fe8ff',16);mobBurst(q.x,q.y,'#ffffff',6);skImpact(q.x,q.y,'#9fe8ff',{r:88,rings:2,sparks:12,shake:3,flash:.14,ts:.06,slow:.05,zoom:.05})}
+function orbBoom(q,e){const o=G.room,l=Math.hypot(q.vx,q.vy)||1;hit(e,q.d,q.vx/l,q.vy/l,q.cr);for(const t of[...o.e.filter(t=>!t.dead&&t!==e&&t.st!='tpout'&&t.st!='tpin'),...(o.bs&&o.bs.hp>0&&o.bs!==e?[o.bs]:[])])if(t===o.bs?bossDist(bossBody(t),q.x,q.y,46)<1:Math.hypot(t.x-q.x,t.y-q.y)<46)hit(t,Math.round(q.d*.5),(t.x-q.x)/l,(t.y-q.y)/l,q.cr);mobBurst(q.x,q.y,'#9fe8ff',16);mobBurst(q.x,q.y,'#ffffff',6);skImpact(q.x,q.y,'#9fe8ff',{r:88,rings:2,sparks:12,shake:3,flash:.14,ts:.06,slow:.05,zoom:.05})}
 function orbUpd(dt,o){for(let i=o.pb.length-1;i>=0;i--){const q=o.pb[i];q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;G.pt.push({x:q.x,y:q.y,vx:R(-25,25),vy:R(-25,25)-30,l:.22,c:'#9fe8ff'});
   let gone=q.x<BX0-8||q.x>BX1+8||q.y<BY0-8||q.y>BY1+8||q.t>2;
-  if(!gone)for(const e of[...o.e.filter(e=>!e.dead&&e.st!='tpout'&&e.st!='tpin'),...(o.bs&&o.bs.hp>0?[o.bs]:[])])if(Math.hypot(e.x-q.x,e.y-q.y)<(e===o.bs?36:18)){orbBoom(q,e);gone=true;break}
+  if(!gone)for(const e of[...o.e.filter(e=>!e.dead&&e.st!='tpout'&&e.st!='tpin'),...(o.bs&&o.bs.hp>0?[o.bs]:[])])if(e===o.bs?bossDist(bossBody(e),q.x,q.y,6)<1:Math.hypot(e.x-q.x,e.y-q.y)<18){orbBoom(q,e);gone=true;break}
   for(let j=o.b.length-1;j>=0;j--){const w=o.b[j];if(w.k=='n'&&!(w.src&&w.src.k=='trap')&&Math.hypot(w.x-q.x,w.y-q.y)<14){o.b.splice(j,1);mobBurst(w.x,w.y,'#9fe8ff',5)}}
   if(gone){if(q.t<=2&&!(q.x<BX0-8||q.x>BX1+8||q.y<BY0-8||q.y>BY1+8)){}else mobBurst(q.x,q.y,'#9fe8ff',6);o.pb.splice(i,1)}}}
 function strike(heavy){if(heavy){fireOrb();return}const p=G.p,o=G.room;p.at=.2;p.x=cl(p.x+p.fx*6,BX0,BX1);p.y=cl(p.y+p.fy*6,BY0,BY1);
  const rg=68*wm().rg,d=pdmg(2*(p.h.st=='atk2'?1.15:1)),cr=CRIT;CRIT=0,t=[...o.e.filter(e=>!e.dead),...(o.bs&&o.bs.hp>0?[o.bs]:[])];
- for(const e of t){const dx=e.x-p.x,dy=e.y-p.y,l=Math.hypot(dx,dy)||1;if(l<rg+(e===o.bs?30:10)&&((dx*p.fx+dy*p.fy)/l>.2||l<24))hit(e,Math.round(d),dx/l,dy/l,cr)}
+ for(const e of t){const dx=e.x-p.x,dy=e.y-p.y,l=Math.hypot(dx,dy)||1;
+  if(e===o.bs){const h=bossBody(e),gx=h.x-p.x,gy=h.y-p.y,gl=Math.hypot(gx,gy)||1;if(bossSword(h,p.x,p.y,rg)&&((gx*p.fx+gy*p.fy)/gl>.2||gl<30))hit(e,Math.round(d),dx/l,dy/l,cr)}
+  else if(l<rg+10&&((dx*p.fx+dy*p.fy)/l>.2||l<24))hit(e,Math.round(d),dx/l,dy/l,cr)}
  if(o.pz)for(const s of o.pz.sw){const dx=s.x-p.x,dy=s.y-p.y,l=Math.hypot(dx,dy)||1;if(l<rg&&((dx*p.fx+dy*p.fy)/l>.2||l<24))pzHit(s)}exStrike(p,rg)}
 function shoot(x,y,a,sp,d){G.room.b.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,d,c:'#ff7a4a',t:0,k:'n'})}
 function pr(k,n,b,p){const o=G.room,B=o.b,d=(6+G.d)*2*(G.d==20?2.5:1),s=115+G.d*3+b.ph*12,aim=Math.atan2(p.y-b.y,p.x-b.x),col=b.col,sp=j=>(j-(n-1)/2);
@@ -295,7 +334,7 @@ function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slo
   if(b.p2){b.p2.t-=dt;if(b.p2.t<=0&&b.hp>0){const a2=b.p2.a;b.p2=null;pr(a2[1],+a2[2],b,p)}}
   else if(b.cd<=0&&b.hp>0&&b.st!='phase'){const a=BS[G.d][Math.min(ph,BS[G.d].length-1)];b.pend=a;b.wl=a[1]=='charge'?.7:.5;b.wt=b.wl;b.st='wind';b.stT=0;G.an={t:0,s:a[0]};b.cd=99}
   if(b.st=='atk'&&b.stT>.35){b.st='idle';b.stT=0}
-  if(b.hp>0&&Math.hypot(b.x-p.x,b.y-p.y)<46)hurt((8+G.d)*2*(G.d==20?2.5:1),{k:'boss',a:'contact'})}}
+  if(b.hp>0&&bossDist(bossBody(b),p.x,p.y,8)<1)hurt((8+G.d)*2*(G.d==20?2.5:1),{k:'boss',a:'contact'})}}
  if(G.stop<=0)for(let i=o.b.length-1;i>=0;i--){const q=o.b[i];
   if(q.dl>0){q.dl-=dt;if(q.dl<=0&&q.rb&&b){q.x=b.x;q.y=b.y}continue}
   q.t+=dt;

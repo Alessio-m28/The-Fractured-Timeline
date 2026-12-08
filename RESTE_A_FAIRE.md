@@ -1,6 +1,11 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v89. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v90. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+
+## 0. Zones de touche des boss (v90)
+- **Vérification partielle** : le dessin recentré et la zone mesurée ont été regardés à l'œil sur 4 des 21 boss (donjons 1, 7, 11 et 21) ; les 17 autres sont couverts par la mesure mais pas par une capture.
+- **Équilibrage non rejoué** : le héros touche maintenant le boss dès que la lame atteint le dessin, donc d'un peu plus loin qu'avant (~140 px du centre au lieu de ~98), et le contact du boss commence au bord du corps (~65-75 px au lieu de 46). Les combats de boss n'ont pas été refaits à la main après ce changement ; à sentir en vrai et à ajuster si les boss deviennent trop faciles ou trop punitifs.
+- **Coût** : la mesure du corps dessiné prend ~35 ms sur la VM, une seule fois par donjon (mise en cache). Sur un téléphone lent, cela peut faire une micro-saccade à l'entrée de la salle du boss.
 
 ## 0 bis. Bestiaire (v74) — ce qui reste ouvert
 - **Anciennes sauvegardes** : les monstres ne sont comptés qu'à partir de la v74 ; un joueur qui avait déjà tout tué ouvre un bestiaire de monstres à zéro (les boss, eux, sont rattrapés).
