@@ -85,7 +85,7 @@ jz.addEventListener('pointerdown',e=>{if(jid!=null)return;A.init();jid=e.pointer
  jy.classList.add('on');jm(e);e.preventDefault()});
 jz.addEventListener('pointermove',e=>{if(e.pointerId==jid)jm(e)});
 const ju=e=>{if(e.pointerId==jid){jid=null;joy.x=joy.y=0;jhome()}};jz.addEventListener('pointerup',ju);jz.addEventListener('pointercancel',ju);
-C.addEventListener('pointerdown',e=>{A.init();if(G&&G.cin){if(G.cin.k!='kill'&&G.cin.k!='bkill')G.cin.sk=1;return}if(G&&!G.paused)aimAt(e.clientX,e.clientY,e.button==2)});C.addEventListener('contextmenu',e=>e.preventDefault());
+C.addEventListener('pointerdown',e=>{A.init();if(G&&G.cin){if(G.cin.k!='kill'&&G.cin.k!='bkill'&&G.cin.k!='phase')G.cin.sk=1;return}if(G&&!G.paused)aimAt(e.clientX,e.clientY,e.button==2)});C.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(k==' '||k=='q'){inp.dash=1;e.preventDefault();if(!e.repeat)setMode('pc')}if(k=='w'||k=='a'||k=='s'||k=='d'||k.startsWith('arrow'))setMode('pc');if(k=='e')inp.use=1;if(k=='x')inp.sk=1;if(k=='h')inp.q=1;if(k=='i'&&G)openInv();if(k=='f'){inp.tx=null;inp.h=1}if(k=='escape'&&G){const d=$('#dlg'),b=d.firstElementChild;if(!d.hidden&&b&&b.classList&&b.classList.contains('rg')){d.hidden=true;d.onclick=null;G.paused=false}else panel(true)}});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 /* v25 : détection de l'appareil — PC = clavier + souris, téléphone/tablette = joystick + boutons */

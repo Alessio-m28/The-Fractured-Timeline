@@ -2,6 +2,12 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v81 — Les cinématiques de phase ne sont plus sautables
+- **Non sautables** : un tap (ou un clic) sur l'écran ne fait plus passer la transition de phase d'un boss — 3,2 s par boss, 5 s pour le boss final. `cinUpd` ignore le drapeau de saut pour `phase`, et la ligne « Toucher pour passer » n'est plus dessinée sur ces scènes, pour ne pas promettre une action qui ne fait rien.
+- **Rien d'autre ne change** : l'arrivée dans un donjon, la victoire, les fins et les cinématiques de mort restent sautables au tap ; la mort du joueur et la mort du boss l'étaient déjà et le restent.
+- **Reprise du combat** : la scène se termine d'elle-même et remet le boss en `idle` avec `G.paused` à faux — vérifié.
+- **Vérifications** : vrai clic sur le canevas pendant une phase → la scène continue (drapeau de saut resté à 0, aucune exception) ; « Toucher pour passer » absent en phase et toujours présent sur une victoire ; saut d'une cinématique d'arrivée toujours effectif ; fin de phase normale → boss en `idle`, jeu débloqué ; phase du boss final (5 s) non sautable non plus.
+
 ## v80 — Le héros des cinématiques refait, et la kill cam montre le vrai monstre
 - **Héros reconstruit** (`hero3D`) : le pantin trapu de 1,2 unité est remplacé par un modèle articulé de 1,75 unité aux proportions humaines (hanches, épaules, tête, cuisse/tibia, bras), habillé comme le sprite du jeu : capuche teal à liseré doré et pointe souple, visage d'ombre, deux yeux cyan lumineux, houppette blanche, écharpe rouge en cinq segments qui ondulent, plastron d'acier à bordure et emblème dorés, épaulières, ceinture à boucle et bourse, deux tassettes, jambes blindées, bottes à anneau doré, cape en cinq lames doublée et ourlée d'or.
 - **Armes** : elles suivent l'équipement — épée à garde croisée, pommeau et rune rouge ; hache à large tranchant ; lance à pointe d'acier. La lame est un prisme à quatre pans, donc lisible de face comme de profil (avant, elle disparaissait quand on la voyait par la tranche).
