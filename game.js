@@ -102,15 +102,23 @@ function potSnap(){return S.inv.filter(x=>x.cat=='c').map(x=>JSON.parse(JSON.str
 function potRestore(c){S.inv=S.inv.filter(x=>x.cat!='c').concat(c.map(x=>JSON.parse(JSON.stringify(x))));Save.write(S)}
 function startRoom(r,keep){if(r==5){if(G.bsnap)potRestore(G.bsnap);else{G.bsnap=potSnap();S.bp=S.bp||{};S.bp[G.d]=G.bsnap;Save.write(S)}}G.r=r;if(r>0&&r<6){S.cp=S.cp||{};if((S.cp[G.d]||0)<r){S.cp[G.d]=r;Save.write(S)}}if(G.hr!==r){G.hr=r;G.rt=0;G.unl=0;G.tipT=R(30,45);G.ti=0;G.tip=null}G.bossDead=0;G.hs=0;G.fx=null;G.ep=null;G.ex=null;G.exBan=null;G.exLock=false;G.rew=null;G.secT=0;if(r<6){G.secBoss=0;G.secDone=0;G.secName=null}G.room=keep||build(G.d,r);A.music(G.d,r==5);const p=G.p;p.x=200;p.y=570;p.hp=maxHp();p.en=100;p.inv=1;p.dash=0;p.cd=0;p.dc=0;p.at=0;p.scd=0;p.skl=null;G.cast=null;G.stop=0;G.skf=[];G.skc=null;G.slow=0;G.zm=0;G.hv=0;G.sd=[];G.kx=0;G.ky=0;p.pa=null;p.h.st='idle';p.h.t=0;p.h.bl=1;p.h.cur=fl({});G.dead=0;
  if(r==5&&!G.sb){G.sb=1;G.paused=true;G.cin=mkCin('boss',G.d)}}
-function enter(i,kn){document.getElementById('app').classList.add('playing');rdLoad(i);const id=++lid;errFrame.n=0;G={an:null,d:i,r:0,p:{x:200,y:570,fx:0,fy:-1,ax:0,ay:-1,hp:1,h:mkHero(),pa:null},t:0,dead:0,win:0,paused:false,pt:[],rf:[],fx:null,mo:dkMotes(i),ban:null,hs:0,sh:0,fl:0,ts:0,dn:[],rt:0,tipT:R(30,45),ti:0,unl:0,tip:null,bossDead:0,hr:-1,ds:[],sd:[],kx:0,ky:0};if(!kn){S.cur=i;Save.write(S)}const rs=!kn&&S.cp&&S.cp[i]>0&&S.cp[i]<6?S.cp[i]:0;if(rs==5&&S.bp&&S.bp[i]){G.bsnap=S.bp[i];potRestore(G.bsnap)}startRoom(rs);last=performance.now();
+function enter(i,kn){document.getElementById('app').classList.add('playing');
+ /* v91 : si la préparation d'une salle échoue (chargement, décor, cinématique), on revient à la
+    timeline au lieu de laisser un écran mort sans boucle d'images. */
+ try{rdLoad(i);const id=++lid;errFrame.n=0;errFrame.t=0;G={an:null,d:i,r:0,p:{x:200,y:570,fx:0,fy:-1,ax:0,ay:-1,hp:1,h:mkHero(),pa:null},t:0,dead:0,win:0,paused:false,pt:[],rf:[],fx:null,mo:dkMotes(i),ban:null,hs:0,sh:0,fl:0,ts:0,dn:[],rt:0,tipT:R(30,45),ti:0,unl:0,tip:null,bossDead:0,hr:-1,ds:[],sd:[],kx:0,ky:0};if(!kn){S.cur=i;Save.write(S)}const rs=!kn&&S.cp&&S.cp[i]>0&&S.cp[i]<6?S.cp[i]:0;if(rs==5&&S.bp&&S.bp[i]){G.bsnap=S.bp[i];potRestore(G.bsnap)}startRoom(rs);last=performance.now();
  if(rs>0){if(!G.cin)G.paused=false}else{G.paused=true;G.cin=mkCin(kn||'in',i)}
  const f=t=>{if(id!=lid)return;if(document.hidden){last=t;requestAnimationFrame(f);return}perfAdj(t-last);const dt=Math.min(.05,(t-last)/1000);last=t;
   /* v91 : une image qui lève une exception ne doit plus figer la partie — la boucle s'arrêtait
      avant de demander l'image suivante, donc un seul bug bloquait le jeu jusqu'au rechargement. */
   try{if(G.cin)cinUpd(dt);else if(!G.paused)upd(dt);draw()}catch(e){errFrame(e)}
-  requestAnimationFrame(f)};requestAnimationFrame(f)}
-/* v91 : signale une image en erreur sans arrêter le jeu (bannière les 2 premières fois, console ensuite) */
-function errFrame(e){const n=errFrame.n=(errFrame.n||0)+1;if(n<=2&&typeof window.onerror=='function'){try{window.onerror(e&&e.message||String(e),'',0,0,e)}catch(_){}}if(n<=8||n%300==0){try{console.error('[image '+n+']',e)}catch(_){}}}
+  requestAnimationFrame(f)};requestAnimationFrame(f)
+ }catch(e){errFrame(e);try{const l=document.getElementById('ld');if(l)l.remove();RD.lw=0;RD.lp=0}catch(_){}try{quit()}catch(_){}try{showTL()}catch(_){}}}
+/* v91 : signale une image en erreur sans arrêter le jeu. La bannière reste affichée tant que les
+   erreurs se répètent (rafraîchie toutes les 4 s) ; la console garde la pile des 8 premières. */
+function errFrame(e){const n=errFrame.n=(errFrame.n||0)+1;
+ if(n<=8){try{console.error('[image '+n+']',e)}catch(_){}}
+ const now=Date.now();if(n>1&&now-(errFrame.t||0)<4000)return;errFrame.t=now;
+ try{const o=document.getElementById('errb');if(o)o.remove();const d=document.createElement('pre');d.id='errb';d.style.cssText='position:fixed;z-index:9;top:0;left:0;right:0;background:#600d;color:#fff;padding:6px 8px;font-size:11px;white-space:pre-wrap;pointer-events:none;max-height:3.2em;overflow:hidden';d.textContent='Erreur : '+(e&&e.message||e)+' (le jeu continue)';document.body.appendChild(d);setTimeout(()=>{if(d.parentNode)d.remove()},5000)}catch(_){}}
 function quit(){lid++;G=null;document.getElementById('ctl').classList.remove('cin')}
 function hurt(d,src){const p=G.p;if(p.inv>0||p.dash>0)return;if(S.tp)d=Math.round(d*TP_DMG);const dd=Math.max(1,d-bonus('def'));p.hp-=dd;p.inv=.8;p.hrt=0;G.room.bh=1;G.kx=0;G.ky=0;A.fx('hurt');vib(18);G.sh=Math.max(G.sh,6);G.hs=.06;G.hv=.55;G.slow=Math.max(G.slow||0,.12);G.dn.push({x:p.x,y:p.y-30,s:'-'+dd,t:0,col:'#ff8a8a'});for(let k=0;k<7;k++){const a=R(0,6.283),s=R(40,140);G.pt.push({x:p.x,y:p.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:R(.2,.45),c:k%2?'#ff6a6a':'#ffd0a0'})}if(p.hp<=0){p.hp=0;AC.ev('death');const s0=src||(G.room.bs&&G.room.bs.hp>0?{k:'boss',a:'fan'}:{k:'mob',t:'c'});G.cin=mkCin('kill',G.d);G.cin.src=s0;G.cin.nm=s0.k=='boss'?DUN[G.d][1]:s0.k=='trap'?'un piège de l\'énigme':s0.t=='s'?'un Lanceur de sorts':'un Fonceur';G.dead=0;hSet(p.h,'death')}else hSet(p.h,'hurt')}
 /* ====== v90 : la zone de touche des boss épouse le corps dessiné ======
