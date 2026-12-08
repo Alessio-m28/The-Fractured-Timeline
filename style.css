@@ -370,3 +370,19 @@ input[type=range]::-moz-range-thumb{width:15px;height:24px;border-radius:3px;bac
 
 .rgz{font-size:11px;opacity:.42;text-align:center;margin:8px 0 0;letter-spacing:.05em}
 @media (max-width:520px){.box.rg{max-width:min(560px,94%);padding:13px 14px 11px}.box .rgt b{font-size:11.5px}.rgt u{font-size:10.5px}.rglb small{display:none}}
+
+/* v87 : réglages de confort — taille des commandes tactiles (Petite / Normale / Grande) */
+#joy{width:var(--jr,120px);height:var(--jr,120px)}
+#knob{left:calc(var(--jr,120px)/2 - 25px);top:calc(var(--jr,120px)/2 - 25px)}
+html.bs0{--jr:104px}html.bs1{--jr:120px}html.bs2{--jr:146px}
+html.bs0 #btns{transform:scale(.88);transform-origin:100% 100%}
+html.bs2 #btns{transform:scale(1.15);transform-origin:100% 100%}
+/* v87 : segments de choix des réglages */
+.rgseg{display:flex;gap:5px;margin-top:7px}
+.rgseg button{flex:1 1 0;padding:7px 4px;margin:0;font-size:12px;border-radius:8px;background:linear-gradient(#16111f,#100c18);border:1px solid #2c2439;color:#cbbf9f}
+.rgseg button.on{border-color:var(--or1);background:#2a2214;color:#f6ecca;font-weight:600}
+.rgseg button:focus-visible{outline:2px solid var(--or1);outline-offset:2px}
+@media (max-width:520px){.rgseg button{font-size:11px;padding:7px 2px}}
+/* v87 : le bouton de compétence suit la taille des commandes pour ne pas chevaucher la pastille Frappe */
+html.bs0 #bQ{right:calc(max(10px,env(safe-area-inset-right)) + 174px)}
+html.bs2 #bQ{right:calc(max(10px,env(safe-area-inset-right)) + 230px)}

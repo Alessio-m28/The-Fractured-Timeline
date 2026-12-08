@@ -7,7 +7,7 @@ const UI={say(lines,cb){const d=$('#dlg');let k=0;d.hidden=false;const sh=()=>d.
   $('#ep').onclick=e=>{e.stopPropagation();if(confirm('Commencer la Timeline + (10 fois plus dure, ordre des donjons aléatoire) ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(1)};
   $('#ex').onclick=e=>{e.stopPropagation();d.hidden=true};const eu=$('#eu');if(eu)eu.onclick=e=>{e.stopPropagation();if(confirm('Revenir à l\'état d\'avant le code secret (donjons, argent, succès) ?'))undoCode()}}};
 /* v35 : nouvelle timeline (plus=0 normale, plus=1 Timeline +). L'argent, les succès et les réglages sont conservés. */
-function newTL(plus){const m=S.music,f=S.sfx,ac=S.ach,sx=S.stats,gd=S.gold,cr=S.clr||0,cq=S.clrp||0,fn=S.fin||{},fs=S.finStreak||0;quit();S=Save.reset();S.music=m;S.sfx=f;S.ach=ac||{};S.stats=sx||{};S.gold=gd||0;S.clr=cr;S.clrp=cq;S.fin=fn;S.finStreak=fs;
+function newTL(plus){const m=S.music,f=S.sfx,ac=S.ach,sx=S.stats,gd=S.gold,cr=S.clr||0,cq=S.clrp||0,fn=S.fin||{},fs=S.finStreak||0,cf={btn:S.btn,sens:S.sens,vib:S.vib,q:S.q,cbd:S.cbd};quit();S=Save.reset();S.music=m;S.sfx=f;S.btn=cf.btn;S.sens=cf.sens;S.vib=cf.vib;S.q=cf.q;S.cbd=cf.cbd;S.ach=ac||{};S.stats=sx||{};S.gold=gd||0;S.clr=cr;S.clrp=cq;S.fin=fn;S.finStreak=fs;
  if(plus){const r=rng(S.seed*13+5),a=[...Array(20).keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}S.tp=1;S.ord=a}
  Save.write(S);const d=$('#dlg');d.hidden=true;d.onclick=null;$('#tl').hidden=true;$('#ctl').hidden=false;enter(20,plus?'resetp':'reset')}
 function st(i){if(S.done.includes(i))return'done';if(i==20)return S.done.filter(x=>x<20).length>=20?'ok':'lock';const p=pos(i)>>1;if(p==0||(S.done.includes(od(p*2-2))&&S.done.includes(od(p*2-1))))return S.cur===i?'cur':'ok';return'lock'}
@@ -36,6 +36,15 @@ function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;
   +'<div class=rgr><i class=ri>◈</i><div class=rb><div class=rbl><b>Effets</b><u id=rfv>'+vol(S.sfx)+'</u></div><input type=range id=rf min=0 max=1 step=.05 value='+(S.sfx||0)+' aria-label="Volume des effets"></div><button class="rgm'+(S.sfx?'':' off')+'" id=rfm aria-label="Couper les effets">'+(S.sfx?'🔊':'🔇')+'</button></div>'
   +'<h4 class=rgs>Affichage</h4>'
   +'<button class="rglb" id=rfs><i>⛶</i><span><b>Plein écran</b><small>'+(fsOn()?'Le jeu occupe tout l\'écran':'Afficher le jeu en plein écran')+'</small></span><u id=rfsv>'+(fsOn()?'Activé':'Inactif')+'</u></button>'
+  +'<h4 class=rgs>Confort</h4>'
+  +'<div class=rgr><i class=ri>▭</i><div class=rb><div class=rbl><b>Taille des commandes</b><u id=rbv>'+['Petite','Normale','Grande'][S.btn|0]+'</u></div><div class=rgseg id=rgb>'
+   +[0,1,2].map(v=>'<button data-v='+v+(S.btn==v?' class=on':'')+'>'+['Petite','Normale','Grande'][v]+'</button>').join('')+'</div></div></div>'
+  +'<div class=rgr><i class=ri>◎</i><div class=rb><div class=rbl><b>Sensibilité du joystick</b><u id=rsnV>'+Math.round((S.sens||1)*100)+' %</u></div><input type=range id=rsn min=.6 max=1.6 step=.05 value='+(S.sens||1)+' aria-label="Sensibilité du joystick"></div></div>'
+  +'<button class=rglb id=rvb><i>≈</i><span><b>Vibrations</b><small>Secousse à chaque coup reçu et au changement de phase</small></span><u id=rvbV>'+(S.vib?'Activées':'Coupées')+'</u></button>'
+  +'<div class=rgr><i class=ri>◍</i><div class=rb><div class=rbl><b>Qualité graphique</b><u id=rqv>'+['Auto','Haute','Légère'][S.q|0]+'</u></div><div class=rgseg id=rgq>'
+   +[0,1,2].map(v=>'<button data-v='+v+(S.q==v?' class=on':'')+'>'+['Auto','Haute','Légère'][v]+'</button>').join('')+'</div></div></div>'
+  +'<div class=rgr><i class=ri>◐</i><div class=rb><div class=rbl><b>Daltonisme</b><u id=rcbv>'+['Aucun','Deutéranopie','Protanopie','Tritanopie'][S.cbd|0]+'</u></div><div class=rgseg id=rgc>'
+   +[0,1,2,3].map(v=>'<button data-v='+v+(S.cbd==v?' class=on':'')+'>'+['Aucun','Deut.','Prot.','Trit.'][v]+'</button>').join('')+'</div></div></div>'
   +'<h4 class=rgs>Progression</h4><div class=rgg>'
   +'<button class=rgt id=ri><i>▣</i><b>Inventaire</b><u>'+pl((S.inv||[]).length,'objet')+' · '+pl(eqn,'équipé')+'</u></button>'
   +'<button class=rgt id=rk><i>★</i><b>Succès</b><u>'+okA+' / '+AC.L.length+' débloqués</u></button>'
@@ -60,6 +69,14 @@ function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;
  $('#rfm').onclick=e=>{e.stopPropagation();if(S.sfx>0){pvF=S.sfx;mset('sfx',0)}else mset('sfx',pvF||.8)};
  const fsUpd=()=>{const b=$('#rfs'),v=$('#rfsv');if(!b||!v)return;const on=fsOn();b.classList.toggle('on',on);v.textContent=on?'Activé':'Inactif'};
  $('#rfs').onclick=e=>{e.stopPropagation();toggleFS();setTimeout(fsUpd,150);setTimeout(fsUpd,700)};
+ /* v87 : réglages de confort, appliqués en direct et conservés dans la sauvegarde */
+ const segOn=(box,fn)=>{const b=$(box);if(!b)return;b.onclick=e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();fn(+t.dataset.v)}};
+ $('#rgb').onclick=e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();S.btn=+t.dataset.v;Save.write(S);applyComfort();$('#rbv').textContent=['Petite','Normale','Grande'][S.btn];[...$('#rgb').children].forEach(x=>x.classList.toggle('on',x===t))};
+ $('#rsn').oninput=e=>{S.sens=+e.target.value;Save.write(S);$('#rsnV').textContent=Math.round(S.sens*100)+' %'};
+ $('#rvb').onclick=e=>{e.stopPropagation();S.vib=S.vib?0:1;Save.write(S);$('#rvbV').textContent=S.vib?'Activées':'Coupées';$('#rvb').classList.toggle('on',!!S.vib);vib(22)};
+ if(S.vib)$('#rvb').classList.add('on');
+ segOn('#rgq',v=>{S.q=v;Save.write(S);$('#rqv').textContent=['Auto','Haute','Légère'][v];[...$('#rgq').children].forEach(x=>x.classList.toggle('on',+x.dataset.v===v));setQuality(v)});
+ segOn('#rgc',v=>{S.cbd=v;Save.write(S);$('#rcbv').textContent=['Aucun','Deutéranopie','Protanopie','Tritanopie'][v];[...$('#rgc').children].forEach(x=>x.classList.toggle('on',+x.dataset.v===v));applyComfort()});
  $('#ri').onclick=e=>{e.stopPropagation();openInv()};$('#rk').onclick=e=>{e.stopPropagation();showAch()};
  $('#rbs').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;Best.show(()=>{if(G)G.paused=false})};
  $('#rj').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;showJournal()};
@@ -106,7 +123,7 @@ const pd=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();A.i
 pd('#bA',()=>{inp.tx=null;inp.a=1});pd('#bH',()=>{inp.tx=null;inp.h=1});pd('#bD',()=>inp.dash=1);pd('#bE',()=>inp.use=1);pd('#bP',()=>panel(true));pd('#bQ',()=>inp.q=1);pd('#bX',()=>inp.sk=1);
 /* v26 : joystick fixe en bas à gauche, mais qui vient se placer sous le doigt quand on appuie n'importe où sur la moitié gauche de l'écran */
 const jy=$('#joy'),kn=$('#knob'),jz=$('#jz');let jid=null,jcx=0,jcy=0,jh=60;
-const jm=e=>{let dx=e.clientX-jcx,dy=e.clientY-jcy;const l=Math.hypot(dx,dy),m=jh*.8;if(l>m){dx=dx/l*m;dy=dy/l*m}joy.x=dx/m;joy.y=dy/m;kn.style.transform='translate('+dx+'px,'+dy+'px)'};
+const jm=e=>{let dx=e.clientX-jcx,dy=e.clientY-jcy;const l=Math.hypot(dx,dy),m=jh*.8;if(l>m){dx=dx/l*m;dy=dy/l*m}const ss=S.sens||1;joy.x=Math.max(-1,Math.min(1,dx/m*ss));joy.y=Math.max(-1,Math.min(1,dy/m*ss));kn.style.transform='translate('+dx+'px,'+dy+'px)'};
 const jhome=()=>{jy.style.left=jy.style.top=jy.style.bottom='';kn.style.transform='';jy.classList.remove('on')};
 jz.addEventListener('pointerdown',e=>{if(jid!=null)return;A.init();jid=e.pointerId;try{jz.setPointerCapture(jid)}catch(x){}
  jhome();const r=jy.getBoundingClientRect();jh=r.width/2;const hx=r.left+jh,hy=r.top+jh;
@@ -136,6 +153,19 @@ document.addEventListener('dblclick',e=>e.preventDefault());
 const audOff=()=>{try{if(A.c&&A.c.state=='running')A.c.suspend()}catch(e){}},audOn=()=>{try{if(A.c&&A.c.state!='running'&&A.c.state!='closed')A.c.resume()}catch(e){}};
 document.addEventListener('visibilitychange',()=>document.hidden?audOff():audOn());
 addEventListener('pagehide',audOff);addEventListener('pageshow',audOn);
+/* v87 : applique les réglages de confort — taille des commandes (classes html), filtre daltonisme (SVG sur le canevas) */
+function applyBtn(){const h=document.documentElement;h.classList.remove('bs0','bs1','bs2');h.classList.add('bs'+(S.btn|0))}
+function applyCB(){try{C.style.filter=['','url(#cbdeut)','url(#cbprot)','url(#cbtrit)'][S.cbd|0]||''}catch(e){}}
+function applyComfort(){applyBtn();applyCB()}
+(function(){try{const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');
+ s.setAttribute('width','0');s.setAttribute('height','0');s.setAttribute('aria-hidden','true');s.style.position='absolute';s.style.pointerEvents='none';
+ const m={cbdeut:'1.2625 -0.2625 0 0 0 -0.49 1.49 0 0 0 0 -0.21 1.21 0 0 0 0 0 1 0',
+          cbprot:'1.3031 -0.3031 0 0 0 -0.3906 1.3906 0 0 0 0 -0.1694 1.1694 0 0 0 0 0 1 0',
+          cbtrit:'1.035 -0.035 0 0 0 0 1.3969 -0.3969 0 0 0 -0.3325 1.3325 0 0 0 0 0 1 0'};
+ for(const k in m){const f=document.createElementNS(ns,'filter');f.setAttribute('id',k);f.setAttribute('color-interpolation-filters','sRGB');
+  const cm=document.createElementNS(ns,'feColorMatrix');cm.setAttribute('type','matrix');cm.setAttribute('values',m[k]);f.appendChild(cm);s.appendChild(f)}
+ document.body.appendChild(s)}catch(e){}})();
+applyComfort();try{setQuality(S.q|0)}catch(e){}
 showTL();
 
 function toggleFS(){const d=document.documentElement,fs=document.fullscreenElement||document.webkitFullscreenElement;if(fs){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}

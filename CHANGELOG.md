@@ -2,6 +2,15 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v87 — Réglages de confort : commandes, joystick, vibrations, qualité, daltonisme
+- **Nouvelle section « Confort »** dans les réglages (entre Affichage et Progression), avec cinq réglages réellement appliqués et conservés dans la sauvegarde (ils survivent aussi à « Recommencer la timeline »).
+- **Taille des commandes** : Petite / Normale / Grande. Les trois pastilles de combat et le joystick changent de taille ensemble (joystick 104 / 120 / 146 px, pastilles ×0,88 / ×1 / ×1,15), ancrés en bas à droite ou à gauche pour ne jamais sortir de l'écran. Le bouton de compétence des armes secrètes se décale avec la taille choisie pour ne pas chevaucher « Frappe ».
+- **Sensibilité du joystick** : curseur de 60 % à 160 % (100 % par défaut), appliqué au vecteur du doigt avant lecture — un réglage bas rend les déplacements plus fins, un réglage haut les rend plus vifs sans changer le rayon du joystick.
+- **Vibrations** : activées par défaut, coupables d'un tap. Secousse courte (18 ms) à chaque coup reçu, motif en trois temps (16 / 34 / 16 ms) au changement de phase d'un boss. Inactif sur les appareils sans `navigator.vibrate` (ordinateur).
+- **Qualité graphique** : Auto / Haute / Légère. Auto garde le repli automatique de la v72 ; Haute verrouille le bloom et la résolution (aucune rétrogradation même si l'image ralentit) ; Légère coupe le bloom et le contraste et plafonne la résolution à 1,5×. Le plafond est respecté aussi au redimensionnement et à la rotation.
+- **Daltonisme** : Aucun / Deutéranopie / Protanopie / Tritanopie. Un filtre SVG de daltonisation (matrice de correction appliquée au canevas, simulation de Bremner puis réinjection de l'erreur à 70 %) est appliqué à l'image du jeu ; le panneau reste lisible, seul le canevas est filtré.
+- **Vérifications** : chaque réglage cliqué dans le panneau et relu dans la sauvegarde, puis retrouvé **après rechargement de la page** (`btn=2, q=2, cbd=1, sens=0,8` → classes `bs2`, `LQ=1`, `RS_CAP=1,5`, filtre `url(#cbdeut)`) ; tailles mesurées dans le DOM (pastille 77 / 88 / 101 px, joystick 104 / 120 / 146 px) ; vibration comptée une fois par coup reçu avec `navigator.vibrate` simulé, zéro quand le réglage est coupé ; aucune erreur console ; capture du panneau et du HUD avec les grandes commandes (plus aucun chevauchement avec « Soin x0 »).
+
 ## v86 — Couleurs liées comme un dessin
 - **Lumière chaude, ombre froide** : chaque surface reçoit une petite quantité de lumière chaude proportionnelle à son éclairement, et les zones sombres sont teintées avec la couleur profonde du donjon (`E.sh`). Résultat : le héros, les colonnes, les troncs, les champignons et le boss partagent la même gamme chromatique au lieu d'avoir chacun son aplat — exactement comme les zones d'ombre et de lumière d'un dessin mis en couleurs.
 - **Voile atmosphérique unifié** : toutes les couleurs sont légèrement fondues vers la teinte du donjon (11 % de base, plus avec la distance), ce qui relie les objets proches et lointains dans une seule ambiance.
