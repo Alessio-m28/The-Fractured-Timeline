@@ -7,7 +7,7 @@ const UI={say(lines,cb){const d=$('#dlg');let k=0;d.hidden=false;const sh=()=>d.
   $('#ep').onclick=e=>{e.stopPropagation();if(confirm('Commencer la Timeline + (10 fois plus dure, ordre des donjons aléatoire) ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(1)};
   $('#ex').onclick=e=>{e.stopPropagation();d.hidden=true};const eu=$('#eu');if(eu)eu.onclick=e=>{e.stopPropagation();if(confirm('Revenir à l\'état d\'avant le code secret (donjons, argent, succès) ?'))undoCode()}}};
 /* v35 : nouvelle timeline (plus=0 normale, plus=1 Timeline +). L'argent, les succès et les réglages sont conservés. */
-function newTL(plus){const m=S.music,f=S.sfx,ac=S.ach,sx=S.stats,gd=S.gold,cr=S.clr||0,cq=S.clrp||0,fn=S.fin||{},fs=S.finStreak||0,cf={btn:S.btn,sens:S.sens,vib:S.vib,q:S.q,cbd:S.cbd};quit();S=Save.reset();S.music=m;S.sfx=f;S.btn=cf.btn;S.sens=cf.sens;S.vib=cf.vib;S.q=cf.q;S.cbd=cf.cbd;S.ach=ac||{};S.stats=sx||{};S.gold=gd||0;S.clr=cr;S.clrp=cq;S.fin=fn;S.finStreak=fs;
+function newTL(plus){const m=S.music,f=S.sfx,ac=S.ach,sx=S.stats,gd=S.gold,cr=S.clr||0,cq=S.clrp||0,fn=S.fin||{},fs=S.finStreak||0,tu=S.tut||0,cf={btn:S.btn,sens:S.sens,vib:S.vib,q:S.q,cbd:S.cbd};quit();S=Save.reset();S.music=m;S.sfx=f;S.btn=cf.btn;S.sens=cf.sens;S.vib=cf.vib;S.q=cf.q;S.cbd=cf.cbd;S.ach=ac||{};S.stats=sx||{};S.gold=gd||0;S.clr=cr;S.clrp=cq;S.fin=fn;S.finStreak=fs;S.tut=tu;
  if(plus){const r=rng(S.seed*13+5),a=[...Array(20).keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}S.tp=1;S.ord=a}
  Save.write(S);const d=$('#dlg');d.hidden=true;d.onclick=null;$('#tl').hidden=true;$('#ctl').hidden=false;enter(20,plus?'resetp':'reset')}
 function st(i){if(S.done.includes(i))return'done';if(i==20)return S.done.filter(x=>x<20).length>=20?'ok':'lock';const p=pos(i)>>1;if(p==0||(S.done.includes(od(p*2-2))&&S.done.includes(od(p*2-1))))return S.cur===i?'cur':'ok';return'lock'}
@@ -54,6 +54,7 @@ function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;
   +'</div>'
   +'<button class=rglb id=rfin><i>⚑</i><span><b>Galerie des fins</b><small>Les issues possibles de la timeline</small></span><u>'+FinS.n()+' / '+FinS.all().length+'</u></button>'
   +'<h4 class=rgs>Système</h4>'
+  +'<button class=rglb id=rtut><i>⟲</i><span><b>Revoir le tutoriel</b><small>Les six gestes de base, à l\'entrée d\'un donjon</small></span><u>›</u></button>'
   +'<button class=rglb id=rsv><i>⤓</i><span><b>Sauvegarde</b><small>Exporter ou importer une partie</small></span><u>›</u></button>'
   +'<button class=rglb id=rj2><i>✦</i><span><b>Code secret</b><small>Débloquer la fin cachée</small></span><u>›</u></button>'
   +(hasPre()?'<button class=rglb id=ru><i>↶</i><span><b>Annuler le code secret</b><small>Revenir à l\'état d\'avant</small></span><u>›</u></button>':'')
@@ -83,6 +84,9 @@ function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;
  $('#rj').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;showJournal()};
  $('#rtal').onclick=e=>{e.stopPropagation();if(!(S.talP>0)){alert('Aucun point de talent en attente.\n\nTu gagnes un point à chaque niveau : choisis alors l\'amélioration qui te plaît.');return}d.hidden=true;d.onclick=null;talShow(()=>panel(inGame))};
  $('#rfin').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;FinS.gallery(()=>{if(G)G.paused=false})};
+ $('#rtut').onclick=e=>{e.stopPropagation();S.tut=0;Save.write(S);d.hidden=true;d.onclick=null;
+  if(G){G.paused=false;if(G.r===0)tutStart();else G.an={t:0,s:'Tutoriel : il démarrera au prochain donjon'}}
+  else UI.say(["Le tutoriel se lancera à l'entrée de ton prochain donjon."])};
  $('#rsv').onclick=e=>{e.stopPropagation();saveDlg()};
  $('#rj2').onclick=e=>{e.stopPropagation();const c=prompt('Code secret :');if(c===null)return;if(c.trim().toLowerCase()=='jojo'){d.hidden=true;d.onclick=null;toEnd()}else alert('Code incorrect.')};
  const ru=$('#ru');if(ru)ru.onclick=e=>{e.stopPropagation();if(confirm('Revenir à l\'état d\'avant le code secret (donjons, argent, succès) ?'))undoCode()};

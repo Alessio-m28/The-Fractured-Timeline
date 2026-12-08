@@ -174,6 +174,13 @@ try {
     if (st.d !== 0 || st.r !== 0) throw new Error(`état inattendu ${JSON.stringify(st)}`);
     if (!(st.e > 0)) throw new Error('aucun ennemi dans la salle');
     if (!(st.w > 0)) throw new Error('canvas sans largeur');
+    // v92 : le tutoriel s'ouvre à la première salle et se coupe par « Passer ».
+    await page.waitForSelector('#tuto:not([hidden])', { timeout: 5000 });
+    const first = await page.locator('#tuto .tt').textContent();
+    if (first !== 'Frappe') throw new Error(`tutoriel : « ${first} » au lieu de « Frappe »`);
+    await page.click('#tuto .ts');
+    const tutOff = await page.evaluate(() => S.tut === 1 && document.getElementById('tuto').hidden);
+    if (!tutOff) throw new Error("le tutoriel ne se ferme pas avec Passer");
   });
 
   await step('esquive ×5', async () => {

@@ -2,6 +2,14 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v92 — Un tutoriel aux six gestes, à la première salle
+- **Déclenchement** : à la première salle d'un donjon, une fois par sauvegarde. Il ne s'affiche ni en reprise de donjon (on redémarre à la salle 3), ni après un redémarrage de timeline ou un code secret. Les sauvegardes antérieures à la v92 sont considérées comme déjà initiées : un nouveau joueur le voit, un joueur en cours n'est pas interrompu.
+- **Six étapes, validées par l'action** : **Frappe** (vraie attaque légère), **Esquive** (dash lancé), **Boule** (attaque lourde), **Porte** (passage à la salle suivante), **Énigme** (énigme résolue), **Coffre** (coffre ouvert). Aucune ne se valide au bout d'un délai : chaque drapeau est posé dans la fonction qui fait réellement l'action (`atk`, la boucle de dash, `startRoom`, `pzSolve`, `openChest`).
+- **Sans fenêtre modale** : un bandeau en haut, au-dessus du jeu et sous les menus, qui laisse passer les clics sauf sur « Passer ». Le jeu n'est jamais mis en pause ; le bandeau se cache pendant les cinématiques, les menus et la mort, puis revient.
+- **Passer / revoir** : « Passer » marque le tutoriel comme vu (`S.tut`) et indique où le retrouver ; **Réglages → Système → Revoir le tutoriel** le réarme (immédiatement si l'on est à la première salle, sinon à l'entrée du prochain donjon). Les astuces aléatoires sont suspendues tant qu'il est affiché, pour ne pas empiler deux bandeaux.
+- **Code** : `tuto.js` (nouveau, ajouté à `build.py` et `index_modulaire.html`), un champ `tut` dans `Save.def()` (les anciennes sauvegardes le reçoivent à 1), les appels `tutAct(...)` dans `game.js`, l'entrée et la boucle d'images, le bouton de réglages dans `ui.js`, le CSS du bandeau.
+- **Vérifications** : `node --check` sur les 28 modules et le test, `python3 build.py` (index.html 790 ko), test de fumée **17/17** dont un nouveau contrôle « le tutoriel s'ouvre sur Frappe et se coupe par Passer ». Parcours complet piloté dans Chromium : Frappe → Esquive → Boule → Porte → Énigme → Coffre, `S.tut` passe à 1 et le bandeau disparaît, aucune exception. Pas testé sur un vrai téléphone ; le parcours complet utilise les actions du jeu, il n'a pas été rejoué à la main salle par salle.
+
 ## v91 — Le dash ne fige plus le jeu
 - **Symptôme** : à chaque dash, le jeu s'arrêtait net et une bande rouge « Erreur : … » apparaissait en haut de l'écran. Reproduit à l'identique : `TypeError: Cannot read properties of undefined (reading 'push')`.
 - **Cause** : la traînée du dash écrivait dans la liste d'effets `G.rf` sans la créer (`if(G.p.dash>0)…G.rf.push({k:'ghost',…})`). Cette liste n'était créée que par le premier effet de combat (les autres appels utilisent `G.rf=G.rf||[]`). Tant qu'aucun coup n'avait porté dans la partie, `G.rf` valait `undefined` : le premier dash plantait. La ligne existe depuis la v70, d'où le bug latent.

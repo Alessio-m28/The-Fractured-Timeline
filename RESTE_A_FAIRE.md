@@ -56,7 +56,7 @@
 - ~~**Timeline +** (nouvelle partie plus difficile) avec **fin alternative**~~ : fait (Timeline + depuis la v62, et dix fins alternatives en v73).
 - ~~**Réglages de confort** : taille des boutons, sensibilité du joystick, vibrations, qualité graphique, daltonisme.~~ Fait (v87). Reste ouvert : les vibrations n'ont pas été essayées sur un vrai téléphone ; le daltonisme est une matrice de daltonisation approximative (pas un profil mesuré par personne) ; la taille des commandes ne change pas celle du bouton de soin `H` ni du menu burger ; la sensibilité ne s'applique pas au clavier/souris.
 - ~~**Export / import de sauvegarde**~~ : fait (v82, Réglages → Système → Sauvegarde). Reste ouvert : pas d'import direct depuis un fichier choisi (il faut coller son contenu), et pas de sauvegarde automatique dans le nuage.
-- **Tutoriel** au premier lancement (déplacement, frappe, esquive, coffres, énigmes).
+- ~~**Tutoriel** au premier lancement (frappe, esquive, boule, porte, énigme, coffre).~~ Fait (v92 : six étapes non modales, validées par l'action, sautables et rejouables depuis Réglages → Système). Reste ouvert : pas encore joué sur un vrai téléphone.
 
 ## 2. PWA (application installable) — rien n'est fait
 À créer : `manifest.webmanifest`, `sw.js` (service worker), icônes (192, 512, maskable, 180 iPhone).

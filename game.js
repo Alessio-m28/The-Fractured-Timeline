@@ -100,12 +100,15 @@ function build(i,r){const o={e:[],b:[],pb:[],bs:null,ch:null,key:false,pz:null,p
  return o}
 function potSnap(){return S.inv.filter(x=>x.cat=='c').map(x=>JSON.parse(JSON.stringify(x)))}
 function potRestore(c){S.inv=S.inv.filter(x=>x.cat!='c').concat(c.map(x=>JSON.parse(JSON.stringify(x))));Save.write(S)}
-function startRoom(r,keep){if(r==5){if(G.bsnap)potRestore(G.bsnap);else{G.bsnap=potSnap();S.bp=S.bp||{};S.bp[G.d]=G.bsnap;Save.write(S)}}G.r=r;if(r>0&&r<6){S.cp=S.cp||{};if((S.cp[G.d]||0)<r){S.cp[G.d]=r;Save.write(S)}}if(G.hr!==r){G.hr=r;G.rt=0;G.unl=0;G.tipT=R(30,45);G.ti=0;G.tip=null}G.bossDead=0;G.hs=0;G.fx=null;G.ep=null;G.ex=null;G.exBan=null;G.exLock=false;G.rew=null;G.secT=0;if(r<6){G.secBoss=0;G.secDone=0;G.secName=null}G.room=keep||build(G.d,r);A.music(G.d,r==5);const p=G.p;p.x=200;p.y=570;p.hp=maxHp();p.en=100;p.inv=1;p.dash=0;p.cd=0;p.dc=0;p.at=0;p.scd=0;p.skl=null;G.cast=null;G.stop=0;G.skf=[];G.skc=null;G.slow=0;G.zm=0;G.hv=0;G.sd=[];G.kx=0;G.ky=0;p.pa=null;p.h.st='idle';p.h.t=0;p.h.bl=1;p.h.cur=fl({});G.dead=0;
+function startRoom(r,keep){if(G.r!==r)tutAct('door');if(r==5){if(G.bsnap)potRestore(G.bsnap);else{G.bsnap=potSnap();S.bp=S.bp||{};S.bp[G.d]=G.bsnap;Save.write(S)}}G.r=r;if(r>0&&r<6){S.cp=S.cp||{};if((S.cp[G.d]||0)<r){S.cp[G.d]=r;Save.write(S)}}if(G.hr!==r){G.hr=r;G.rt=0;G.unl=0;G.tipT=R(30,45);G.ti=0;G.tip=null}G.bossDead=0;G.hs=0;G.fx=null;G.ep=null;G.ex=null;G.exBan=null;G.exLock=false;G.rew=null;G.secT=0;if(r<6){G.secBoss=0;G.secDone=0;G.secName=null}G.room=keep||build(G.d,r);A.music(G.d,r==5);const p=G.p;p.x=200;p.y=570;p.hp=maxHp();p.en=100;p.inv=1;p.dash=0;p.cd=0;p.dc=0;p.at=0;p.scd=0;p.skl=null;G.cast=null;G.stop=0;G.skf=[];G.skc=null;G.slow=0;G.zm=0;G.hv=0;G.sd=[];G.kx=0;G.ky=0;p.pa=null;p.h.st='idle';p.h.t=0;p.h.bl=1;p.h.cur=fl({});G.dead=0;
  if(r==5&&!G.sb){G.sb=1;G.paused=true;G.cin=mkCin('boss',G.d)}}
 function enter(i,kn){document.getElementById('app').classList.add('playing');
  /* v91 : si la préparation d'une salle échoue (chargement, décor, cinématique), on revient à la
     timeline au lieu de laisser un écran mort sans boucle d'images. */
- try{rdLoad(i);const id=++lid;errFrame.n=0;errFrame.t=0;G={an:null,d:i,r:0,p:{x:200,y:570,fx:0,fy:-1,ax:0,ay:-1,hp:1,h:mkHero(),pa:null},t:0,dead:0,win:0,paused:false,pt:[],rf:[],fx:null,mo:dkMotes(i),ban:null,hs:0,sh:0,fl:0,ts:0,dn:[],rt:0,tipT:R(30,45),ti:0,unl:0,tip:null,bossDead:0,hr:-1,ds:[],sd:[],kx:0,ky:0};if(!kn){S.cur=i;Save.write(S)}const rs=!kn&&S.cp&&S.cp[i]>0&&S.cp[i]<6?S.cp[i]:0;if(rs==5&&S.bp&&S.bp[i]){G.bsnap=S.bp[i];potRestore(G.bsnap)}startRoom(rs);last=performance.now();
+ try{rdLoad(i);const id=++lid;errFrame.n=0;errFrame.t=0;G={an:null,d:i,r:0,p:{x:200,y:570,fx:0,fy:-1,ax:0,ay:-1,hp:1,h:mkHero(),pa:null},t:0,dead:0,win:0,paused:false,pt:[],rf:[],fx:null,mo:dkMotes(i),ban:null,hs:0,sh:0,fl:0,ts:0,dn:[],rt:0,tipT:R(30,45),ti:0,unl:0,tip:null,bossDead:0,hr:-1,ds:[],sd:[],kx:0,ky:0};if(!kn){S.cur=i;Save.write(S)}const rs=!kn&&S.cp&&S.cp[i]>0&&S.cp[i]<6?S.cp[i]:0;if(rs==5&&S.bp&&S.bp[i]){G.bsnap=S.bp[i];potRestore(G.bsnap)} startRoom(rs);last=performance.now();
+ /* v92 : premier lancement — le tutoriel démarre à la première salle d'un donjon, jamais en reprise. */
+ try{if(rs===0&&!kn&&!S.tut)tutStart();else tutStop()}catch(e){}
+
  if(rs>0){if(!G.cin)G.paused=false}else{G.paused=true;G.cin=mkCin(kn||'in',i)}
  const f=t=>{if(id!=lid)return;if(document.hidden){last=t;requestAnimationFrame(f);return}
   /* v91 : une image qui lève une exception ne doit plus figer la partie — la boucle s'arrêtait
@@ -116,6 +119,7 @@ function enter(i,kn){document.getElementById('app').classList.add('playing');
   /* mise à jour et dessin séparés : une erreur de l'une ne doit pas empêcher l'autre */
   try{if(G.cin)cinUpd(dt);else if(!G.paused)upd(dt)}catch(e){try{errFrame(e)}catch(_){}}
   try{draw()}catch(e){try{errFrame(e)}catch(_){}}
+  try{tutUpd()}catch(e){try{errFrame(e)}catch(_){}}
   requestAnimationFrame(f)};requestAnimationFrame(f)
  }catch(e){try{errFrame(e)}catch(_){}
   try{const l=document.getElementById('ld');if(l)l.remove();RD.lw=0;RD.lp=0}catch(_){}
@@ -129,7 +133,7 @@ function errFrame(e){const n=errFrame.n=(errFrame.n||0)+1;
  if(n<=8){try{console.error('[image '+n+']',e)}catch(_){}}
  const now=Date.now();if(n>1&&now-(errFrame.t||0)<4000)return;errFrame.t=now;
  try{showErr('Erreur : '+(e&&e.message||e)+' (le jeu continue)')}catch(_){}}
-function quit(){lid++;G=null;document.getElementById('ctl').classList.remove('cin')}
+function quit(){lid++;G=null;document.getElementById('ctl').classList.remove('cin');try{tutHide()}catch(_){}}
 function hurt(d,src){const p=G.p;if(p.inv>0||p.dash>0)return;if(S.tp)d=Math.round(d*TP_DMG);const dd=Math.max(1,d-bonus('def'));p.hp-=dd;p.inv=.8;p.hrt=0;G.room.bh=1;G.kx=0;G.ky=0;A.fx('hurt');vib(18);G.sh=Math.max(G.sh,6);G.hs=.06;G.hv=.55;G.slow=Math.max(G.slow||0,.12);G.dn.push({x:p.x,y:p.y-30,s:'-'+dd,t:0,col:'#ff8a8a'});for(let k=0;k<7;k++){const a=R(0,6.283),s=R(40,140);G.pt.push({x:p.x,y:p.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:R(.2,.45),c:k%2?'#ff6a6a':'#ffd0a0'})}if(p.hp<=0){p.hp=0;AC.ev('death');const s0=src||(G.room.bs&&G.room.bs.hp>0?{k:'boss',a:'fan'}:{k:'mob',t:'c'});G.cin=mkCin('kill',G.d);G.cin.src=s0;G.cin.nm=s0.k=='boss'?DUN[G.d][1]:s0.k=='trap'?'un piège de l\'énigme':s0.t=='s'?'un Lanceur de sorts':'un Fonceur';G.dead=0;hSet(p.h,'death')}else hSet(p.h,'hurt')}
 /* ====== v90 : la zone de touche des boss épouse le corps dessiné ======
    Le sprite d'un boss remplit presque tout son cadre de 240 x 240 : un cercle fixe de 30 px
@@ -283,7 +287,7 @@ function pdmg(m){const cr=Math.random()<.08+S.lvl*.004+bonus('crit')/100+.05*T('
 function autoAim(){const p=G.p,o=G.room;let best=null,bd=1e9;const L=[...o.e.filter(e=>!e.dead&&e.st!='tpout'&&e.st!='tpin'),...(o.bs&&o.bs.hp>0?[o.bs]:[])];for(const e of L){const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)||1;if(d<bd){bd=d;best=[dx/d,dy/d]}}if(best){p.fx=best[0];p.fy=best[1]}}
 function atk(heavy,tx,ty){const p=G.p;if(p.cd>0||G.dead||G.win||p.pa)return;if(heavy&&p.en<ORB_COST)return;
  if(heavy)autoAim();else if(tx!=null){const l=Math.hypot(tx-p.x,ty-p.y)||1;p.fx=(tx-p.x)/l;p.fy=(ty-p.y)/l}
- const st=heavy?'cast':(p.h.st=='atk1'&&p.h.t<.55?'atk2':'atk1');p.cd=(heavy?.5:.3*wm().cd)*(1-.06*T('ce'));if(heavy)p.en-=ORB_COST;hSet(p.h,st);p.pa={st,heavy:heavy?1:0};p.hv=0;if(!heavy)A.fx('swing')}
+ const st=heavy?'cast':(p.h.st=='atk1'&&p.h.t<.55?'atk2':'atk1');p.cd=(heavy?.5:.3*wm().cd)*(1-.06*T('ce'));if(heavy)p.en-=ORB_COST;hSet(p.h,st);p.pa={st,heavy:heavy?1:0};p.hv=0;if(!heavy)A.fx('swing');tutAct(heavy?'orb':'atk')}
 /* boule d'énergie du héros (touche Boule) */
 function fireOrb(){AC.inc('orbs');const p=G.p,o=G.room;autoAim();const dm=Math.round(pdmg(2*ORB_RATIO)),cr=CRIT;CRIT=0;o.pb.push({x:p.x+p.fx*20,y:p.y+p.fy*20,vx:p.fx*420,vy:p.fy*420,d:dm,cr,t:0});A.fx('orb');G.sh=Math.max(G.sh,1.5);mobBurst(p.x+p.fx*20,p.y+p.fy*20,'#9fe8ff',8)}
 function orbBoom(q,e){const o=G.room,l=Math.hypot(q.vx,q.vy)||1;hit(e,q.d,q.vx/l,q.vy/l,q.cr);for(const t of[...o.e.filter(t=>!t.dead&&t!==e&&t.st!='tpout'&&t.st!='tpin'),...(o.bs&&o.bs.hp>0&&o.bs!==e?[o.bs]:[])])if(t===o.bs?bossDist(bossBody(t),q.x,q.y,46)<1:Math.hypot(t.x-q.x,t.y-q.y)<46)hit(t,Math.round(q.d*.5),(t.x-q.x)/l,(t.y-q.y)/l,q.cr);mobBurst(q.x,q.y,'#9fe8ff',16);mobBurst(q.x,q.y,'#ffffff',6);skImpact(q.x,q.y,'#9fe8ff',{r:88,rings:2,sparks:12,shake:3,flash:.14,ts:.06,slow:.05,zoom:.05})}
@@ -321,7 +325,7 @@ function openChest(){const o=G.room,id=G.d+':'+(G.r==5?4:G.r),first=!S.ch.includ
   L.push({t:it.n,c:col},{t:RAR[tier]+' · '+stStr(it),c:col},{t:'Potion de soin x'+pq,c:'#f88'});{const fi={1:0,3:1,5:2}[G.r];L.push({t:'Fragment de mémoire',c:'#9fd'},{q:LORE.d[G.d][1+(fi==null?2:fi)]})}Save.write(S)}
  else L.push({t:'Le reste du coffre est déjà vidé',c:'#999'});
  o.key=true;o.ct0=G.t;G.sh=Math.max(G.sh,2.5);hSet(G.p.h,'interact');if(G.bossDead&&G.r==5)G.win=L.some(l=>l.q)?7:2.4;G.fx={t:0,L,col,D:L.some(l=>l.q)?7.5:4.4};for(let k=0;k<60;k++){const a=R(0,6.28),s=R(40,220);G.pt.push({x:o.ch.x,y:o.ch.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,l:R(.6,1.5),c:k%3?col:'#fff'})}
- A.fx('chest')}
+ A.fx('chest');tutAct('chest')}
 function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slow-dt);dt*=.42}if(G.zm>0)G.zm=Math.max(0,G.zm-dt*1.9);if(G.hv>0)G.hv=Math.max(0,G.hv-dt*2.2);if(G.skc){G.skc.t+=dt;if(G.skc.t>G.skc.D)G.skc=null}if(G.stop>0)G.stop=Math.max(0,G.stop-dt);const fdt=G.stop>0?0:dt;const p=G.p,o=G.room;G.t+=dt;
  /* v88 : régénération (hors des 3 s qui suivent un coup reçu) et ouverture du choix de talent */
  {const pp=G.p;pp.hrt=(pp.hrt||0)+dt;const rg=T('rg');
@@ -342,7 +346,7 @@ function upd(dt){if(G.ts>0){G.ts-=dt;dt*=.3}if(G.slow>0){G.slow=Math.max(0,G.slo
  const tvx=mx*sp,tvy=my*sp;if(p.dash>0){p.mvx=tvx;p.mvy=tvy}else{const k=Math.min(1,dt*(l>.15?9:13));p.mvx=(p.mvx||0)+(tvx-(p.mvx||0))*k;p.mvy=(p.mvy||0)+(tvy-(p.mvy||0))*k}
  const spd=Math.hypot(p.mvx,p.mvy);p.x=cl(p.x+p.mvx*dt,BX0,BX1);p.y=cl(p.y+p.mvy*dt,BY0,BY1);if(spd>70){G.sf=(G.sf||0)-dt;if(G.sf<=0){G.sf=.36-Math.min(.12,spd/1800);A.fx('step')}}A.tens=G.room&&G.room.bs&&G.room.bs.hp>0?1:(G.room&&G.room.e.length?.7:.15);if(spd>70&&Math.random()<dt*16)G.ds.push({x:p.x-p.mvx*.02+R(-3,3),y:p.y-p.mvy*.02+R(-3,3),vx:-p.mvx*.12+R(-8,8),vy:-p.mvy*.12+R(-8,8),l:R(.35,.6),m:.6,s:R(3,6)});
  p.cd-=dt;p.scd=Math.max(0,(p.scd||0)-dt);p.bf=(p.bf||0)-dt;p.dc-=dt;p.inv-=dt;p.at-=dt;p.en=Math.min(100,p.en+18*dt);const wq=IT(S.eq.w);p.h.wk=(wq||{}).k||'Épée';p.h.wv=wq?(wq.vi!=null?wq.vi:((wq.ik||wq.id||0)%9)):0;hUpd(p.h,dt,p.dash>0?0:Math.min(1,spd/150)*150,-p.fy,0);if(p.pa){p.pa.t=(p.pa.t||0)+dt;if(p.pa.t>=AH[p.pa.st]){const hv=p.pa.heavy;p.pa=null;strike(hv)}}
- if(inp.dash&&p.dc<=0){AC.inc('dashes');p.dash=.18;p.dc=.8;p.inv=.3;hSet(p.h,'dash');A.fx('dash')}
+ if(inp.dash&&p.dc<=0){AC.inc('dashes');p.dash=.18;p.dc=.8;p.inv=.3;hSet(p.h,'dash');A.fx('dash');tutAct('dash')}
  if(inp.q)quick();if(inp.a)atk(0,inp.tx,inp.ty);if(inp.h)atk(1,inp.tx,inp.ty);if(inp.sk)useSkill();updCast(dt);
  pzUpd(dt);exUpd(dt);
  if(inp.use&&o.ch&&!o.key&&Math.hypot(o.ch.x-p.x,o.ch.y-p.y)<55)openChest();if(inp.use&&o.mk&&Math.hypot(o.mk.x-p.x,o.mk.y-p.y)<95){inp.use=0;openMarket()}
@@ -448,7 +452,7 @@ function pzHit(s){const pz=G.room.pz;if(pz.done||G.dead)return;const t=pz.t;A.fx
  else if(t=='sum')s.on^=1
  else if(t=='pairs'){if(pz.show||pz.wt>0||s.on||s.rv)return;s.rv=1;if(!pz.f)pz.f=s;else if(pz.mode=='reverse-memory'?pz.f.sym==s.sym:pz.f.c==s.c){pz.f.on=s.on=1;pz.f=null}else{pz.wr=[pz.f,s];pz.wt=.7;pz.f=null}}
  else if(t=='sweep'){const df=Math.abs(((Math.atan2(s.y-310,s.x-200)-pz.bm)%6.2832+9.4248)%6.2832-3.1416);if(df<(pz.mode=='precision'?.22:.5)){if(pz.mode!='ordered-sweep'||s.k==pz.need[pz.pos]){s.on=1;if(pz.mode=='ordered-sweep')pz.pos++}}}}
-function pzSolve(){const o=G.room;if(!o.pz)return;o.pi=o.pzs.length-1;o.pz.done=true;o.b.length=0;if(!o.ch)o.ch={x:200,y:330}}
+function pzSolve(){const o=G.room;if(!o.pz)return;o.pi=o.pzs.length-1;o.pz.done=true;o.b.length=0;if(!o.ch)o.ch={x:200,y:330};tutAct('pz')}
 function pzUpd(dt){const o=G.room,pz=o.pz,p=G.p;if(!pz||pz.done)return;const t=pz.t,n=pz.n;
  if(t=='runes'){if(pz.mode=='timed-order'){pz.L-=dt;if(pz.L<=0){pz.pos=0;pz.sw.forEach(s=>s.on=0);pz.L=12+n*2}}if(pz.mode!='strike-order')for(const s of pz.sw)if(!s.on&&Math.hypot(s.x-p.x,s.y-p.y)<24)pzHit(s)}
  if(t=='order'&&pz.show){pz.st+=dt;if(pz.st>pz.seq.length*.9)pz.show=false}
@@ -473,7 +477,7 @@ const TIPS={market:['Un seul exemplaire de chaque objet, et les prix sont rédui
  dial:['Chaque coup tourne aussi un autre cadran : cherche un cycle complet.','Remets toutes les flèches vers la porte.'],sum:['Teste des combinaisons : additionne les petits nombres.','Frappe une rune activée pour la désactiver.'],tiles:['Marcher sur une dalle change aussi les dalles voisines.','Ne marche sur chaque dalle qu\'une seule fois.'],pairs:['Retiens les couleurs avant qu\'elles se cachent.','Une mauvaise paire se referme : réessaie.'],sweep:['Attends que le rayon passe sur la rune avant de frapper.','Le rayon tourne : anticipe sa position.'],dodge:['Cherche le trou dans chaque rangée et passe pendant qu\'elle approche.','Utilise l\'esquive pour traverser un mur de tirs.']};
 function wrap(s,m){const w=s.split(' '),l=[''];for(const x of w){if((l[l.length-1]+' '+x).length>m)l.push(x);else l[l.length-1]+=(l[l.length-1]?' ':'')+x}return l}
 function help(dt){G.rt+=dt;G.tipT-=dt;if(G.tip){G.tip.t+=dt;if(G.tip.t>7)G.tip=null}
- if(G.tipT<=0){G.tipT=R(30,45);const o=G.room,a=TIPS[G.r==5?'boss':o.pz?o.pz.t:G.r==4?'market':'mob'];G.tip={t:0,s:a[(G.ti++)%a.length]}}
+ if(TUT.on)G.tip=null;else if(G.tipT<=0){G.tipT=R(30,45);const o=G.room,a=TIPS[G.r==5?'boss':o.pz?o.pz.t:G.r==4?'market':'mob'];G.tip={t:0,s:a[(G.ti++)%a.length]}}
  if(G.rt>300&&!G.unl){G.unl=1;const o=G.room;if(o.pz){pzSolve();G.tip={t:0,s:'Le temps se fige : l\'esprit du donjon résout l\'énigme pour toi.'}}else if(G.r==4){}else if(G.r==5){if(o.bs.hp>o.bs.m*.25)o.bs.hp=o.bs.m*.25;G.tip={t:0,s:'L\'esprit du donjon affaiblit le boss. Termine-le !'}}else{o.e.length=0;G.tip={t:0,s:'Le temps se fige : les ennemis s\'effondrent.'}}}}
 function hint(){const o=G.room,pz=o.pz;X.fillStyle='#fff';X.font='14px serif';X.textAlign='center';X.shadowColor='#000';X.shadowBlur=4;let s='';
  if(pz){if(o.ch&&!o.key)s='Approche du coffre et touche E';else if(!pz.done){const r=pz.ru;s={runes:r?'Allume les runes dans l\'ordre : 1, 2, 3…':'Active toutes les runes',order:r?'Mémorise, puis répète la séquence à l\'envers':'Mémorise la séquence, puis frappe dans l\'ordre',timed:'Allume toutes les runes avant qu\'elles s\'éteignent',dial:r?'Chaque coup tourne aussi un cadran éloigné':'Frappe les cadrans : flèches vers la porte',sum:'Totalise '+pz.tg+(r?' avec exactement '+pz.m+' runes':''),tiles:r?'Les dalles en diagonale s\'allument aussi':'Marche sur les dalles : toutes doivent briller',dodge:r?'Des pièges arrivent aussi du bas':'Traverse le couloir jusqu\'à l\'autel',pairs:'Retrouve les paires de runes de même couleur',sweep:'Frappe chaque rune quand le rayon de lumière la traverse'}[pz.t]}}
