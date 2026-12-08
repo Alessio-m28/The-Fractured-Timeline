@@ -24,15 +24,54 @@ function showTL(){AC.chk();document.getElementById('app').classList.remove('play
 function sheet(i){const d=$('#dlg'),s=st(i),ch=[1,3].filter(r=>S.ch.includes(i+':'+r)).length,cl=()=>{d.hidden=true;d.onclick=null};d.hidden=false;
  d.innerHTML='<div class="box sh" style="--c:'+(i==20?'#7a4fd0':DUN[i][2])+'"><span class="pt big" style="background-image:url('+pu(i)+')"></span><h3>'+(s=='lock'?'Donjon verrouillé':DUN[i][0])+'</h3>'+(s=='lock'?'<p>Termine la paire précédente pour débloquer ce donjon.</p>':'<p>'+DL[i]+'</p><p class=meta>Boss : '+DUN[i][1]+'<br>Coffres ouverts : '+ch+' / 2 · '+(s=='done'?'Terminé':'À conquérir')+'</p>')+(s=='ok'||s=='cur'?'<button id=go>'+(s=='cur'?'Reprendre':'Entrer')+'</button>':'')+'<button id=cl>Fermer</button></div>';
  d.onclick=e=>{if(e.target===d)cl()};$('#cl').onclick=cl;const g=$('#go');if(g)g.onclick=()=>{cl();$('#tl').hidden=true;$('#ctl').hidden=false;enter(i)}}
-function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;d.onclick=null;
- d.innerHTML='<div class=box><h3>Menu</h3><div class=rgl><span>Musique</span><input type=range id=rm min=0 max=1 step=.1 value='+S.music+'></div><div class=rgl><span>Effets</span><input type=range id=rf min=0 max=1 step=.1 value='+S.sfx+'></div><button id=ri>Inventaire</button><button id=rk>Succès</button><button id=rbs>Bestiaire</button><button id=rfs>Plein écran</button><button id=rj>Code secret</button><button id=rfin>Galerie des fins</button>'+(hasPre()?'<button id=ru>↶ Annuler le code secret</button>':'')+'<button id=rr>↺ Recommencer la timeline</button>'+(S.clr?'<button id=rp>↺ Timeline +</button>':'')+(inGame?'<button id=rq>Quitter le donjon</button>':'')+'<button id=rc>Fermer</button></div>';
- $('#rm').oninput=e=>{S.music=+e.target.value;Save.write(S)};$('#rf').oninput=e=>{S.sfx=+e.target.value;Save.write(S)};
- $('#ri').onclick=e=>{e.stopPropagation();openInv()};$('#rk').onclick=e=>{e.stopPropagation();showAch()};$('#rbs').onclick=e=>{e.stopPropagation();d.hidden=true;Best.show(()=>{if(G)G.paused=false})};$('#rfs').onclick=e=>{e.stopPropagation();toggleFS()};$('#rc').onclick=e=>{e.stopPropagation();d.hidden=true;if(G)G.paused=false};
- $('#rj').onclick=e=>{e.stopPropagation();const c=prompt('Code secret :');if(c===null)return;if(c.trim().toLowerCase()=='jojo'){d.hidden=true;d.onclick=null;toEnd()}else alert('Code incorrect.')};$('#rfin').onclick=e=>{e.stopPropagation();d.hidden=true;FinS.gallery(()=>{if(G)G.paused=false})};
+/* v78 : nouvel écran de réglages — sections Son / Affichage / Progression / Système, volumes avec coupure, tuiles lisibles et fermeture par le fond */
+function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;
+ const pl=(n,s)=>n+(n>1?' '+s+'s':' '+s);
+ const okA=AC.L.filter(a=>S.ach&&S.ach[a.id]).length,fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),vol=v=>Math.round((v||0)*100)+' %';
+ const eqn=Object.values(S.eq||{}).filter(Boolean).length;
+ let h='<div class="box rg"><div class=rghd><h3>Réglages</h3><button id=rc class=rgx aria-label="Fermer">✕</button></div>'
+  +'<p class=rgmeta>Niv '+S.lvl+' · ● '+fmt(S.gold||0)+' · '+okA+' / '+AC.L.length+' succès</p>'
+  +'<h4 class=rgs>Son</h4>'
+  +'<div class=rgr><i class=ri>♪</i><div class=rb><div class=rbl><b>Musique</b><u id=rmv>'+vol(S.music)+'</u></div><input type=range id=rm min=0 max=1 step=.05 value='+(S.music||0)+' aria-label="Volume de la musique"></div><button class="rgm'+(S.music?'':' off')+'" id=rmm aria-label="Couper la musique">'+(S.music?'🔊':'🔇')+'</button></div>'
+  +'<div class=rgr><i class=ri>◈</i><div class=rb><div class=rbl><b>Effets</b><u id=rfv>'+vol(S.sfx)+'</u></div><input type=range id=rf min=0 max=1 step=.05 value='+(S.sfx||0)+' aria-label="Volume des effets"></div><button class="rgm'+(S.sfx?'':' off')+'" id=rfm aria-label="Couper les effets">'+(S.sfx?'🔊':'🔇')+'</button></div>'
+  +'<h4 class=rgs>Affichage</h4>'
+  +'<button class="rglb" id=rfs><i>⛶</i><span><b>Plein écran</b><small>'+(fsOn()?'Le jeu occupe tout l\'écran':'Afficher le jeu en plein écran')+'</small></span><u id=rfsv>'+(fsOn()?'Activé':'Inactif')+'</u></button>'
+  +'<h4 class=rgs>Progression</h4><div class=rgg>'
+  +'<button class=rgt id=ri><i>▣</i><b>Inventaire</b><u>'+pl((S.inv||[]).length,'objet')+' · '+pl(eqn,'équipé')+'</u></button>'
+  +'<button class=rgt id=rk><i>★</i><b>Succès</b><u>'+okA+' / '+AC.L.length+' débloqués</u></button>'
+  +'<button class=rgt id=rbs><i>☠</i><b>Bestiaire</b><u>'+(Best.nb()+Best.nm())+' / '+Best.total()+' vaincues</u></button>'
+  +'<button class=rgt id=rj><i>❧</i><b>Journal</b><u>L\'histoire du Fil</u></button>'
+  +'</div>'
+  +'<button class=rglb id=rfin><i>⚑</i><span><b>Galerie des fins</b><small>Les issues possibles de la timeline</small></span><u>'+FinS.n()+' / '+FinS.all().length+'</u></button>'
+  +'<h4 class=rgs>Système</h4>'
+  +'<button class=rglb id=rj2><i>✦</i><span><b>Code secret</b><small>Débloquer la fin cachée</small></span><u>›</u></button>'
+  +(hasPre()?'<button class=rglb id=ru><i>↶</i><span><b>Annuler le code secret</b><small>Revenir à l\'état d\'avant</small></span><u>›</u></button>':'')
+  +'<button class="rglb dg" id=rr><i>↺</i><span><b>Recommencer la timeline</b><small>La sauvegarde actuelle est copiée avant</small></span><u>›</u></button>'
+  +(S.clr?'<button class="rglb dg" id=rp><i>↺</i><span><b>Timeline +</b><small>10 fois plus dure, donjons mélangés</small></span><u>›</u></button>':'')
+  +(inGame?'<h4 class=rgs>Partie en cours</h4><button class="rglb dg" id=rq><i>⎋</i><span><b>Quitter le donjon</b><small>La progression de la salle est perdue</small></span><u>›</u></button>':'')
+  +'<button class=rgf id=rcf>Fermer</button><p class=rgz>Échap ouvre et ferme ce menu en jeu</p></div>';
+ d.innerHTML=h;
+ const close=()=>{d.hidden=true;d.onclick=null;if(G)G.paused=false};
+ let pvM=S.music||0,pvF=S.sfx||0;
+ const mset=(k,v)=>{S[k]=v;Save.write(S);const sl=$(k=='music'?'#rm':'#rf'),rd=$(k=='music'?'#rmv':'#rfv'),bt=$(k=='music'?'#rmm':'#rfm');sl.value=v;rd.textContent=vol(v);bt.textContent=v?'🔊':'🔇';bt.classList.toggle('off',!v)};
+ $('#rm').oninput=e=>mset('music',+e.target.value);$('#rf').oninput=e=>mset('sfx',+e.target.value);
+ $('#rmm').onclick=e=>{e.stopPropagation();if(S.music>0){pvM=S.music;mset('music',0)}else mset('music',pvM||.6)};
+ $('#rfm').onclick=e=>{e.stopPropagation();if(S.sfx>0){pvF=S.sfx;mset('sfx',0)}else mset('sfx',pvF||.8)};
+ const fsUpd=()=>{const b=$('#rfs'),v=$('#rfsv');if(!b||!v)return;const on=fsOn();b.classList.toggle('on',on);v.textContent=on?'Activé':'Inactif'};
+ $('#rfs').onclick=e=>{e.stopPropagation();toggleFS();setTimeout(fsUpd,150);setTimeout(fsUpd,700)};
+ $('#ri').onclick=e=>{e.stopPropagation();openInv()};$('#rk').onclick=e=>{e.stopPropagation();showAch()};
+ $('#rbs').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;Best.show(()=>{if(G)G.paused=false})};
+ $('#rj').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;showJournal()};
+ $('#rfin').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;FinS.gallery(()=>{if(G)G.paused=false})};
+ $('#rj2').onclick=e=>{e.stopPropagation();const c=prompt('Code secret :');if(c===null)return;if(c.trim().toLowerCase()=='jojo'){d.hidden=true;d.onclick=null;toEnd()}else alert('Code incorrect.')};
  const ru=$('#ru');if(ru)ru.onclick=e=>{e.stopPropagation();if(confirm('Revenir à l\'état d\'avant le code secret (donjons, argent, succès) ?'))undoCode()};
- $('#rr').onclick=()=>{if(confirm('Recommencer la timeline ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(0)};
- const rp=$('#rp');if(rp)rp.onclick=()=>{if(confirm('Commencer la Timeline + (10 fois plus dure, ordre des donjons aléatoire) ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(1)};
- if(inGame)$('#rq').onclick=()=>{quit();d.hidden=true;showTL()}}
+ $('#rr').onclick=e=>{e.stopPropagation();if(confirm('Recommencer la timeline ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(0)};
+ const rp=$('#rp');if(rp)rp.onclick=e=>{e.stopPropagation();if(confirm('Commencer la Timeline + (10 fois plus dure, ordre des donjons aléatoire) ? L\'ancienne sauvegarde sera conservée en copie.'))newTL(1)};
+ if(inGame)$('#rq').onclick=e=>{e.stopPropagation();quit();d.hidden=true;d.onclick=null;showTL()};
+ $('#rcf').onclick=e=>{e.stopPropagation();close()};
+ /* fermer en touchant le fond sombre */
+ d.onclick=e=>{if(e.target===d)close()};
+}
 const pd=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();A.init();f()});
 pd('#bA',()=>{inp.tx=null;inp.a=1});pd('#bH',()=>{inp.tx=null;inp.h=1});pd('#bD',()=>inp.dash=1);pd('#bE',()=>inp.use=1);pd('#bP',()=>panel(true));pd('#bQ',()=>inp.q=1);pd('#bX',()=>inp.sk=1);
 /* v26 : joystick fixe en bas à gauche, mais qui vient se placer sous le doigt quand on appuie n'importe où sur la moitié gauche de l'écran */
@@ -47,7 +86,7 @@ jz.addEventListener('pointerdown',e=>{if(jid!=null)return;A.init();jid=e.pointer
 jz.addEventListener('pointermove',e=>{if(e.pointerId==jid)jm(e)});
 const ju=e=>{if(e.pointerId==jid){jid=null;joy.x=joy.y=0;jhome()}};jz.addEventListener('pointerup',ju);jz.addEventListener('pointercancel',ju);
 C.addEventListener('pointerdown',e=>{A.init();if(G&&G.cin){if(G.cin.k!='kill'&&G.cin.k!='bkill')G.cin.sk=1;return}if(G&&!G.paused)aimAt(e.clientX,e.clientY,e.button==2)});C.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(k==' '||k=='q'){inp.dash=1;e.preventDefault();if(!e.repeat)setMode('pc')}if(k=='w'||k=='a'||k=='s'||k=='d'||k.startsWith('arrow'))setMode('pc');if(k=='e')inp.use=1;if(k=='x')inp.sk=1;if(k=='h')inp.q=1;if(k=='i'&&G)openInv();if(k=='f'){inp.tx=null;inp.h=1}if(k=='escape'&&G)panel(true)});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(k==' '||k=='q'){inp.dash=1;e.preventDefault();if(!e.repeat)setMode('pc')}if(k=='w'||k=='a'||k=='s'||k=='d'||k.startsWith('arrow'))setMode('pc');if(k=='e')inp.use=1;if(k=='x')inp.sk=1;if(k=='h')inp.q=1;if(k=='i'&&G)openInv();if(k=='f'){inp.tx=null;inp.h=1}if(k=='escape'&&G){const d=$('#dlg'),b=d.firstElementChild;if(!d.hidden&&b&&b.classList&&b.classList.contains('rg')){d.hidden=true;d.onclick=null;G.paused=false}else panel(true)}});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 /* v25 : détection de l'appareil — PC = clavier + souris, téléphone/tablette = joystick + boutons */
 function setMode(m){const h=document.documentElement;if(h.classList.contains(m))return;h.classList.remove('pc','touch');h.classList.add(m);if(m=='pc'){joy.x=joy.y=0}}

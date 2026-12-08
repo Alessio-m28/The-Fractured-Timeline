@@ -2,6 +2,15 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v78 — Nouvel écran de réglages
+- **Menu refait** : l'ancienne liste de boutons devient un écran à sections — **Son**, **Affichage**, **Progression**, **Système**, plus **Partie en cours** en jeu. En-tête avec le niveau, les pièces et l'avancement des succès, croix de fermeture, bouton « Fermer » en bas et fermeture en touchant le fond sombre.
+- **Son** : deux curseurs pleine largeur avec le pourcentage en direct et un bouton pour couper/rétablir chaque piste (le volume précédent est retrouvé). Les valeurs restent dans la sauvegarde.
+- **Affichage** : ligne « Plein écran » avec son état (Activé / Inactif) mis à jour après bascule.
+- **Progression** : quatre tuiles lisibles (Inventaire avec objet et équipés, Succès débloqués, Bestiaire vaincu, Journal) et une ligne vers la galerie des fins avec le compte de fins.
+- **Système** : code secret, annulation du code, recommencer la timeline et Timeline +, ces deux dernières signalées en rouge avec leur conséquence en sous-titre.
+- **Ergonomie** : Échap ouvre **et referme** le menu en jeu (avant, il le rouvrait), fermeture qui rend la main au jeu, cibles tactiles plus grandes, focus clavier visible, mise en page adaptée au téléphone (sous-titres masqués sous 520 px).
+- **Vérifications** : captures en 900 × 860, 390 × 844 et en jeu ; coupure/rétablissement du son, curseurs, ouverture de l'inventaire, des succès et des réglages au clavier testés ; aucune erreur console (hors 404 d'images connus).
+
 ## v77 — Les boss des cinématiques repassent en 3D
 - **Modèles 3D rétablis** : la v76 affichait le sprite du jeu sous forme de panneau 2D dans les cinématiques ; c'est annulé. Le boss redevient un **modèle volumétrique** dans l'arrivée, la transition de phase et la mort, comme le héros, les décors et les effets — les 21 mises en scène, caméras, répliques et particules sont celles de la v75 (modèles par famille : arbre, kraken, golem, robe, ailé, bête, vide), avec la palette du donjon et les couleurs d'yeux du sprite.
 - **Le sprite reste pour le jeu** : combat, timeline et bestiaire continuent d'utiliser le dessin du boss (720 px, v76) ; seule la cinématique repasse en 3D.
