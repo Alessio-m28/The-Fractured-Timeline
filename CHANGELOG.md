@@ -2,6 +2,14 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v86 — Couleurs liées comme un dessin
+- **Lumière chaude, ombre froide** : chaque surface reçoit une petite quantité de lumière chaude proportionnelle à son éclairement, et les zones sombres sont teintées avec la couleur profonde du donjon (`E.sh`). Résultat : le héros, les colonnes, les troncs, les champignons et le boss partagent la même gamme chromatique au lieu d'avoir chacun son aplat — exactement comme les zones d'ombre et de lumière d'un dessin mis en couleurs.
+- **Voile atmosphérique unifié** : toutes les couleurs sont légèrement fondues vers la teinte du donjon (11 % de base, plus avec la distance), ce qui relie les objets proches et lointains dans une seule ambiance.
+- **Saturation resserrée** : la palette du jeu (celle des sprites) est conservée mais légèrement ravivée autour de sa luminance, pour un rendu « encre et gouache » plutôt que délavé.
+- **Pas de contour parasite** : les essais de trait d'encre par facette créaient des rayures sur les toits et les capuchons ; ils ont été retirés, le volume reste lisse.
+- **Perf** : retour à ~58 ms pour la scène de boss (1000 × 625, VM sans GPU) — les traits supprimés coûtaient plus cher que les dégradés.
+- **Vérifications** : les dix types de cinématiques jouées jusqu'au bout sans exception ; captures de la cathédrale, de la forêt et du gros plan de mort du boss.
+
 ## v85 — Toutes les surfaces courbes lissées (dégradé par facette)
 - **Plus de facettes visibles** : chaque quad des primitives courbes (cylindres, sphères, membres du héros) porte maintenant une normale par sommet ; le rendu calcule la lumière aux deux bords de la face et la peint avec un **dégradé continu**, puis redessine le contour avec le même dégradé pour des arêtes antialiasées. Les colonnes, troncs, piliers, capuches, bras, épaulières et la lame ne montrent plus de bandes : ce sont des surfaces qui s'éclairent progressivement, comme un maillage lissé.
 - **Normales transformées** : les normales suivent la rotation du modèle (le héros tourne dans les scènes), donc l'éclairage reste juste dans tous les plans.
