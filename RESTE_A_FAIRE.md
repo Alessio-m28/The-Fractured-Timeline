@@ -1,6 +1,10 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v90. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v91. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+
+## 0 bis. Dash et boucle de jeu (v91)
+- **Corrigé** : le dash ne fige plus la partie (liste d'effets `G.rf` absente au premier dash). Vérifié par 40 dashs dans 4 donjons, dont deux salles de boss ; pas sur un vrai téléphone.
+- **Filet** : la boucle d'images survit maintenant à une exception et l'affiche. Conséquence : une erreur de logique peut laisser la partie dans un état bizarre sans la figer ; si un bandeau d'erreur apparaît en jeu, noter le message et la ligne, c'est un vrai bug à corriger (le bandeau n'est plus un simple gel).
 
 ## 0. Zones de touche des boss (v90)
 - **Vérification partielle** : le dessin recentré et la zone mesurée ont été regardés à l'œil sur 4 des 21 boss (donjons 1, 7, 11 et 21) ; les 17 autres sont couverts par la mesure mais pas par une capture.

@@ -2,6 +2,14 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v91 — Le dash ne fige plus le jeu
+- **Symptôme** : à chaque dash, le jeu s'arrêtait net et une bande rouge « Erreur : … » apparaissait en haut de l'écran. Reproduit à l'identique : `TypeError: Cannot read properties of undefined (reading 'push')`.
+- **Cause** : la traînée du dash écrivait dans la liste d'effets `G.rf` sans la créer (`if(G.p.dash>0)…G.rf.push({k:'ghost',…})`). Cette liste n'était créée que par le premier effet de combat (les autres appels utilisent `G.rf=G.rf||[]`). Tant qu'aucun coup n'avait porté dans la partie, `G.rf` valait `undefined` : le premier dash plantait. La ligne existe depuis la v70, d'où le bug latent.
+- **Pourquoi ça gelait** : l'exception remontait de `upd()` jusqu'à la boucle d'images, qui n'atteignait jamais son `requestAnimationFrame` suivant. Une seule erreur arrêtait donc la boucle pour de bon, jusqu'au rechargement de la page — d'où l'impression de freeze.
+- **Corrections** : la traînée du dash utilise le même garde-fou que les autres effets (`(G.rf=G.rf||[]).push(…)`), et la partie crée la liste d'effets dès le départ (`rf:[]` dans `enter`), donc plus aucun effet ne peut tomber sur une liste absente.
+- **Filet de sécurité** : la boucle d'images attrape désormais une exception, affiche la même bande d'erreur (et l'écrit dans la console) puis **passe à l'image suivante** au lieu de s'arrêter. Un bug ponctuel ne peut plus geler la partie : on peut toujours finir la salle, ouvrir le menu ou relancer.
+- **Vérifications** : `node --check game.js render.js` et `python3 build.py` OK. En jeu : 10 dashs d'affilée sans erreur (traînée de fantômes visible, jeu vivant), puis 40 dashs dans 4 donjons dont deux salles de boss avec charge, sans exception ni bandeau ; aucun message dans la console. Test de robustesse : exception forcée dans le dessin pendant 19 images → bandeau affiché une fois, boucle toujours vivante, jeu fluide après. Pas testé sur un vrai téléphone.
+
 ## v90 — Les boss sont enfin dessinés sur leur zone de touche
 - **La cause du décalage est trouvée** : `rdBossSegG` (le rendu des boss segmentés, donjons 2 à 21) dessinait les pièces dans l'espace du sprite sans recentrer cet espace. Le boss apparaissait donc à **75 px à droite et 75 px en bas** de son ancre — l'endroit où se trouvent pourtant sa hitbox, son ombre, son aura, ses télégraphes, ses projectiles et ses chiffres de dégâts. Seul le Gardien Sylvestre (donjon 1), qui passe par l'autre renderer, était juste. C'est ce que tu voyais comme « les dessins sont décalés ».
 - **Correction** : le composite segmenté est recentré (`translate(-W/2, -H/2)` après la mise à l'échelle) ; le boss est maintenant peint autour de son ancre, dans le cadre de la salle, plus collé au mur de droite.
