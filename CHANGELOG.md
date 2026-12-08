@@ -2,6 +2,21 @@
 
 (Mis à jour à chaque modification : la version la plus récente est en haut.)
 
+## v88 — Talents : un choix à chaque niveau, six voies de progression
+- **Un point par niveau** : à chaque montée de niveau, le jeu met le combat en pause et propose **trois cartes de talent** tirées parmi celles qui ne sont pas encore au maximum. Le choix est immédiat et définitif pour la timeline en cours — deux parties ne se jouent donc plus de la même façon.
+- **Les six talents** (5 rangs chacun, 30 rangs en tout) :
+  - **Puissance** — +12 % de dégâts par rang (jusqu'à +60 %).
+  - **Vitalité** — +20 points de vie maximum par rang, et les PV gagnés sont rendus immédiatement à la prise.
+  - **Célérité** — −6 % de temps entre deux frappes par rang (jusqu'à −30 %).
+  - **Précision** — +5 % de chance de coup critique par rang.
+  - **Aubaine** — +15 % de pièces trouvées par rang (butin, coffres, boss, succès).
+  - **Régénération** — +1 PV toutes les 3 s par rang, à condition de ne pas avoir été touché depuis 3 s.
+- **Où les voir** : une tuile **Talents** dans Réglages → Progression affiche les points en attente et les rangs acquis (`2 points · 10 / 30`) et permet de les dépenser même depuis la timeline ; les points non dépensés sont conservés dans la sauvegarde et réapparaissent au prochain lancement.
+- **Fin de progression** : quand les 30 rangs sont pris, chaque point restant est converti en **75 pièces** avec un bandeau dans le jeu, pour ne jamais bloquer le joueur sur un choix impossible.
+- **Intégration** : la Vitalité soigne réellement à la prise, la Précision apparaît dans la ligne de statistiques de l'inventaire, la Célérité s'applique aussi au coup chargé, l'Aubaine passe par `giveGold` (donc tous les gains d'or du jeu).
+- **Équilibrage** : les valeurs sont volontairement modestes (jamais de rupture : au maximum +60 % de dégâts ou +100 PV pour 30 niveaux de choix cumulés), et les talents fonctionnent à l'identique en Timeline +.
+- **Vérifications** : effets mesurés en jeu — dégâts 31 → 49,6 (+60 % à 5 rangs), PV 185 → 285 (+100), or 100 → 175, recharge d'attaque 0,30 s → 0,21 s, critique 35,8 % ; Vitalité rend bien 20 PV au moment du choix ; régénération soignée toutes les 3 s et plafonnée aux PV max ; un coup reçu remet le compteur de régénération à zéro ; le choix s'ouvre tout seul par la boucle de jeu après une montée de niveau réelle, met le jeu en pause, et le referme en reprenant le combat ; points et rangs retrouvés **après rechargement de la page** ; 30 rangs atteints → points convertis en or ; quatre donjons (dont une salle de boss) joués 4 s chacun avec talents actifs, **aucune exception**.
+
 ## v87 — Réglages de confort : commandes, joystick, vibrations, qualité, daltonisme
 - **Nouvelle section « Confort »** dans les réglages (entre Affichage et Progression), avec cinq réglages réellement appliqués et conservés dans la sauvegarde (ils survivent aussi à « Recommencer la timeline »).
 - **Taille des commandes** : Petite / Normale / Grande. Les trois pastilles de combat et le joystick changent de taille ensemble (joystick 104 / 120 / 146 px, pastilles ×0,88 / ×1 / ×1,15), ancrés en bas à droite ou à gauche pour ne jamais sortir de l'écran. Le bouton de compétence des armes secrètes se décale avec la taille choisie pour ne pas chevaucher « Frappe ».

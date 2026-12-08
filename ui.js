@@ -50,6 +50,7 @@ function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;
   +'<button class=rgt id=rk><i>★</i><b>Succès</b><u>'+okA+' / '+AC.L.length+' débloqués</u></button>'
   +'<button class=rgt id=rbs><i>☠</i><b>Bestiaire</b><u>'+(Best.nb()+Best.nm())+' / '+Best.total()+' vaincues</u></button>'
   +'<button class=rgt id=rj><i>❧</i><b>Journal</b><u>L\'histoire du Fil</u></button>'
+  +'<button class=rgt id=rtal><i>✧</i><b>Talents</b><u>'+(S.talP||0)+' point'+((S.talP||0)>1?'s':'')+' · '+talRanks()+' / 30</u></button>'
   +'</div>'
   +'<button class=rglb id=rfin><i>⚑</i><span><b>Galerie des fins</b><small>Les issues possibles de la timeline</small></span><u>'+FinS.n()+' / '+FinS.all().length+'</u></button>'
   +'<h4 class=rgs>Système</h4>'
@@ -80,6 +81,7 @@ function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;
  $('#ri').onclick=e=>{e.stopPropagation();openInv()};$('#rk').onclick=e=>{e.stopPropagation();showAch()};
  $('#rbs').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;Best.show(()=>{if(G)G.paused=false})};
  $('#rj').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;showJournal()};
+ $('#rtal').onclick=e=>{e.stopPropagation();if(!(S.talP>0)){alert('Aucun point de talent en attente.\n\nTu gagnes un point à chaque niveau : choisis alors l\'amélioration qui te plaît.');return}d.hidden=true;d.onclick=null;talShow(()=>panel(inGame))};
  $('#rfin').onclick=e=>{e.stopPropagation();d.hidden=true;d.onclick=null;FinS.gallery(()=>{if(G)G.paused=false})};
  $('#rsv').onclick=e=>{e.stopPropagation();saveDlg()};
  $('#rj2').onclick=e=>{e.stopPropagation();const c=prompt('Code secret :');if(c===null)return;if(c.trim().toLowerCase()=='jojo'){d.hidden=true;d.onclick=null;toEnd()}else alert('Code incorrect.')};
@@ -91,6 +93,36 @@ function panel(inGame){const d=$('#dlg');if(G)G.paused=true;d.hidden=false;
  /* fermer en touchant le fond sombre */
  d.onclick=e=>{if(e.target===d)close()};
 }
+/* v88 : talents — trois cartes proposées à chaque niveau, effet immédiat et permanent */
+const TALS=[
+ {k:'pw',n:'Puissance',i:'†',d:'+12 % de dégâts par rang'},
+ {k:'vi',n:'Vitalité',i:'✚',d:'+20 points de vie par rang'},
+ {k:'ce',n:'Célérité',i:'»',d:'-6 % de temps entre deux frappes par rang'},
+ {k:'pr',n:'Précision',i:'✦',d:'+5 % de chance de coup critique par rang'},
+ {k:'au',n:'Aubaine',i:'◎',d:'+15 % de pièces trouvées par rang'},
+ {k:'rg',n:'Régénération',i:'❖',d:'+1 PV toutes les 3 s hors combat par rang'}];
+function talRanks(){const t=S.tal||{};let n=0;for(const a of TALS)n+=t[a.k]||0;return n}
+function talShow(back){
+ const d=$('#dlg');if(!S.tal)S.tal={pw:0,vi:0,ce:0,pr:0,au:0,rg:0};
+ if(!(S.talP>0)){if(back)back();else if(G&&!G.cin)G.paused=false;return}
+ const avail=TALS.filter(t=>(S.tal[t.k]||0)<5);
+ if(!avail.length){const g=(S.talP||0)*75;S.talP=0;giveGold(g);Save.write(S);if(G)G.an={t:0,s:'Talents au maximum · +'+fmt(g)+' ●'};if(back)back();else if(G&&!G.cin)G.paused=false;return}
+ if(G)G.paused=true;
+ const pick=[],pool=avail.slice();while(pick.length<Math.min(3,avail.length)&&pool.length)pick.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+ const fin=()=>{d.hidden=true;d.onclick=null;if(S.talP>0)setTimeout(()=>talShow(back),330);else if(back)back();else if(G&&!G.cin)G.paused=false};
+ d.hidden=false;d.onclick=null;
+ d.innerHTML='<div class="box tal"><p class=rgmeta>Niveau '+S.lvl+' · '+S.talP+' point'+(S.talP>1?'s':'')+' à placer</p><h3>Choisis un talent</h3>'
+  +'<div class=tcards>'+pick.map(t=>{const r=S.tal[t.k]||0;return'<button class=tcard data-k='+t.k+'><i>'+t.i+'</i><span><b>'+t.n+'</b><small>'+t.d+'</small><u>Rang '+r+' → '+(r+1)+' / 5 · '+('●'.repeat(r+1)+'○'.repeat(4-r))+'</u></span></button>'}).join('')+'</div>'
+  +'<p class=rgz>Un point par niveau · définitif pour cette timeline</p></div>';
+ const cards=[...d.querySelectorAll('.tcard')];
+ const go=c=>{const k=c.dataset.k;S.tal[k]=(S.tal[k]||0)+1;S.talP=Math.max(0,(S.talP||0)-1);
+  if(k=='vi'&&G&&G.p)G.p.hp=Math.min(maxHp(),G.p.hp+20);
+  Save.write(S);try{A.fx('lvl')}catch(e){}
+  cards.forEach(x=>x.onclick=null);fin()};
+ cards.forEach(c=>c.onclick=e=>{e.stopPropagation();go(c)});
+ d.onclick=e=>{if(e.target===d){}};
+}
+
 /* v82 : export / import de la sauvegarde — un code texte (TFT1:...) ou un fichier, pour retrouver sa partie sur un autre appareil */
 const svEnc=s=>{const b=new TextEncoder().encode(JSON.stringify(s));let t='';for(let i=0;i<b.length;i+=4096)t+=String.fromCharCode.apply(null,b.subarray(i,i+4096));return 'TFT1:'+btoa(t)};
 const svDec=c=>{const g=String(c||'').trim().replace(/\s+/g,'');if(g.slice(0,5)!='TFT1:')throw new Error('prefix');const r=atob(g.slice(5)),b=new Uint8Array(r.length);for(let i=0;i<r.length;i++)b[i]=r.charCodeAt(i);const o=JSON.parse(new TextDecoder().decode(b));if(!o||typeof o!='object'||!Array.isArray(o.done)||typeof o.pro!='number'||typeof o.gold!='number')throw new Error('shape');return o};

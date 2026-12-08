@@ -1,6 +1,6 @@
 # The Fractured Timeline — Ce qu'il reste à faire
 
-État : v87. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
+État : v88. Ce fichier liste honnêtement ce qui n'est PAS fait ou PAS vérifié.
 
 ## 0 bis. Bestiaire (v74) — ce qui reste ouvert
 - **Anciennes sauvegardes** : les monstres ne sont comptés qu'à partir de la v74 ; un joueur qui avait déjà tout tué ouvre un bestiaire de monstres à zéro (les boss, eux, sont rattrapés).
@@ -57,7 +57,7 @@ Point d'attention : le dossier `assets/` n'est pas fourni ; le cache hors ligne 
 ## 3. Améliorations possibles
 - **Effets de combat** : étincelles d'impact, traînée d'épée, éclats à la mort des monstres.
 - **Variété d'ennemis** : chargeur, téléporteur, soigneur et protecteur sont faits (v21). Idées restantes : invocateur, kamikaze, tireur d'élite, ennemi qui se divise ; ennemis spéciaux dans les invocations de boss ; sprites propres à chaque type (ils réutilisent ceux du corps-à-corps et du lanceur, distingués par l'aura et l'icône).
-- **Progression** : arbre de talents, compétences actives, forge ou boutique.
+- ~~**Progression** : arbre de talents~~ : fait en partie (v88, six talents passifs à cinq rangs). Reste ouvert : pas de compétences actives à lancer, pas de respec (un point placé ne se reprend pas), pas d'arbre à embranchements (les six voies sont indépendantes), et l'équilibrage n'a pas été joué sur une partie longue — les valeurs ont été mesurées mais pas éprouvées sur 20 donjons.
 - **Interface** : boutons, barre de vie et menus à harmoniser avec une charte visuelle.
 - **Sons** : voix des boss, musiques d'ambiance supplémentaires.
 - **Réglage des commandes PC** : touches non configurables (W A S D, Q/Espace, E fixes) ; pas de manette.

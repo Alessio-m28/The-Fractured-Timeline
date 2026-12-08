@@ -2,7 +2,7 @@
    Le catalogue compte exactement 63 objets = 21 donjons x 3 places de marché : chaque objet apparaît dans UN seul marché par timeline,
    et la répartition est mélangée avec une graine propre à la timeline (S.seed) : elle change à chaque « Recommencer la timeline ». */
 const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
-function giveGold(n){n=Math.round(n);S.gold=(S.gold||0)+n;AC.dirty=1;return n}
+function giveGold(n){n=Math.round(n*(1+.15*((S.tal&&S.tal.au)||0)));S.gold=(S.gold||0)+n;AC.dirty=1;return n}
 
 /* ---- catalogue ---- */
 const SHA=['Cotte','Plastron','Manteau','Harnais'],SHR=['Anneau','Amulette','Talisman','Pendentif'],SHP=[150,400,1100,2800,6500,14000],SH_FIN=30000;
