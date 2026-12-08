@@ -1,0 +1,14 @@
+{
+  "name": "the-fractured-timeline",
+  "version": "91.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Fractured Timeline — test de fumée du build autonome index.html",
+  "scripts": {
+    "build": "python3 build.py",
+    "smoke": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
